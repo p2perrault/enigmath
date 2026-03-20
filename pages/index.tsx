@@ -357,7 +357,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   <details className="relative" id="lang-menu">
 
     {/* Trigger (circle badge) */}
-    <summary className="list-none cursor-pointer w-11 h-11 rounded-full overflow-hidden bg-white backdrop-blur-md border border-gray-200/50 shadow-md flex items-center justify-center">
+    <summary className="list-none cursor-pointer w-11 h-11 rounded-full overflow-hidden bg-white backdrop-blur-md border border-gray-300 shadow-md flex items-center justify-center">
       <div className="w-9 h-9 rounded-full overflow-hidden">
         <img
           src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
@@ -377,7 +377,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-11 h-11 rounded-full bg-white backdrop-blur-md border border-gray-200/50 flex items-center justify-center"
+          className="w-11 h-11 rounded-full bg-white backdrop-blur-md border border-gray-300 flex items-center justify-center"
         >
           <div className="w-9 h-9 rounded-full overflow-hidden">
             <img
@@ -396,7 +396,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-11 h-11 rounded-full bg-white backdrop-blur-md border border-gray-200/50 flex items-center justify-center"
+          className="w-11 h-11 rounded-full bg-white backdrop-blur-md border border-gray-300 flex items-center justify-center"
         >
           <div className="w-9 h-9 rounded-full overflow-hidden">
             <img
