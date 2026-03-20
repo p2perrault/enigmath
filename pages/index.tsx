@@ -357,8 +357,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   <details className="relative" id="lang-menu">
 
     {/* Trigger */}
-    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
-      <div className="w-full h-full bg-white rounded-full overflow-hidden">
+    <summary className="list-none cursor-pointer w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 shadow-md transition hover:scale-105">
+      <div className="w-full h-full flex items-center justify-center">
         <img
           src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
           alt="language"
@@ -377,15 +377,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ring-gray-300 hover:ring-gray-400"
+          className="w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 transition hover:scale-105"
         >
-          <div className="w-full h-full bg-white rounded-full overflow-hidden">
-            <img
-              src="/flags/fr.png"
-              alt="FR"
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <img
+            src="/flags/fr.png"
+            alt="FR"
+            className="w-full h-full object-cover"
+          />
         </button>
       )}
 
@@ -396,15 +394,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ring-gray-300 hover:ring-gray-400"
+          className="w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 transition hover:scale-105"
         >
-          <div className="w-full h-full bg-white rounded-full overflow-hidden">
-            <img
-              src="/flags/en.png"
-              alt="EN"
-              className="w-full h-full object-cover"
-            />
-          </div>
+          <img
+            src="/flags/en.png"
+            alt="EN"
+            className="w-full h-full object-cover"
+          />
         </button>
       )}
 
