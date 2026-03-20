@@ -357,27 +357,24 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   <details className="relative" id="lang-menu">
     
     {/* Trigger */}
-<summary
-  className={`list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden transition ring-2 ${
-    lang === "fr" || lang === "en"
-      ? "ring-yellow-400"
-      : "ring-gray-300"
-  }`}
->
-  <img
-    src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-    alt="language"
-    className="w-full h-full object-cover"
-  />
-</summary>
+    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
+      <div className="w-full h-full bg-white rounded-full overflow-hidden">
+        <img
+          src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+          alt="language"
+          className="w-full h-full object-cover"
+        />
+      </div>
+    </summary>
 
     {/* Dropdown */}
     <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-2 z-50">
 
+      {/* FR */}
       <button
-        onClick={() => {
+        onClick={(e) => {
           setLanguageInURL("fr");
-          document.getElementById("lang-menu")?.removeAttribute("open");
+          (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
         }}
         className={`w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ${
           lang === "fr"
@@ -385,13 +382,20 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             : "ring-gray-300 hover:ring-gray-400"
         }`}
       >
-        <img src="/flags/fr.png" alt="FR" className="w-full h-full object-cover" />
+        <div className="w-full h-full bg-white rounded-full overflow-hidden">
+          <img
+            src="/flags/fr.png"
+            alt="FR"
+            className="w-full h-full object-cover"
+          />
+        </div>
       </button>
 
+      {/* EN */}
       <button
-        onClick={() => {
+        onClick={(e) => {
           setLanguageInURL("en");
-          document.getElementById("lang-menu")?.removeAttribute("open");
+          (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
         }}
         className={`w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ${
           lang === "en"
@@ -399,7 +403,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             : "ring-gray-300 hover:ring-gray-400"
         }`}
       >
-        <img src="/flags/en.png" alt="EN" className="w-full h-full object-cover" />
+        <div className="w-full h-full bg-white rounded-full overflow-hidden">
+          <img
+            src="/flags/en.png"
+            alt="EN"
+            className="w-full h-full object-cover"
+          />
+        </div>
       </button>
 
     </div>
