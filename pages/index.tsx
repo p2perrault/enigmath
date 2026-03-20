@@ -353,28 +353,22 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
 
           {/* Language */}
-          <div className="flex items-center gap-2 ml-auto">
-          <button
-            onClick={() => setLanguageInURL("fr")}
-            className={`px-2 py-1 rounded ${
-              lang === "fr" ? "bg-black text-white" : "bg-gray-200"
-            }`}
-          >
-            FR
-          </button>
+{/* Language dropdown */}
+<div className="relative ml-auto">
+  <select
+    value={lang}
+    onChange={(e) => setLanguageInURL(e.target.value as "fr" | "en")}
+    className="h-10 px-3 pr-10 rounded border border-gray-300 bg-white appearance-none cursor-pointer"
+  >
+    <option value="fr">🇫🇷 Français</option>
+    <option value="en">🇬🇧 English</option>
+  </select>
 
-          <button
-            onClick={() => setLanguageInURL("en")}
-            className={`px-2 py-1 rounded ${
-              lang === "en" ? "bg-black text-white" : "bg-gray-200"
-            }`}
-          >
-            EN
-          </button>
-          </div>
-
-
-        </div>
+  {/* custom arrow */}
+  <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-500">
+    ▾
+  </div>
+</div>
 
         {/* ---------------- Gallery ---------------- */}
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
