@@ -358,6 +358,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     
     {/* Trigger */}
     <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
+      {/* Selected flag always has white background */}
       <div className="w-full h-full bg-white rounded-full overflow-hidden">
         <img
           src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
@@ -368,7 +369,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     </summary>
 
     {/* Dropdown */}
-    <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-2 z-50">
+    <div className="absolute left-1/2 -translate-x-1/2 mt-3 border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-2 z-50">
 
       {lang !== "fr" && (
         <button
