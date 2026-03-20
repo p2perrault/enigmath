@@ -355,7 +355,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           {/* Language */}
 <div className="relative ml-auto">
   <details className="relative" id="lang-menu">
-    
+
     {/* Trigger */}
     <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
       <div className="w-full h-full bg-white rounded-full overflow-hidden">
@@ -368,13 +368,14 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     </summary>
 
     {/* Dropdown */}
-    <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-2 z-50">
+    <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white/90 backdrop-blur-md border border-gray-200/50 rounded-xl shadow-lg p-1 flex flex-col gap-1 z-50">
 
       {lang !== "fr" && (
         <button
           onClick={(e) => {
             setLanguageInURL("fr");
-            (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
+            (e.currentTarget.closest("details") as HTMLDetailsElement)
+              ?.removeAttribute("open");
           }}
           className="w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ring-gray-300 hover:ring-gray-400"
         >
@@ -392,7 +393,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         <button
           onClick={(e) => {
             setLanguageInURL("en");
-            (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
+            (e.currentTarget.closest("details") as HTMLDetailsElement)
+              ?.removeAttribute("open");
           }}
           className="w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ring-gray-300 hover:ring-gray-400"
         >
@@ -409,6 +411,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     </div>
   </details>
 </div>
+
         </div>
 
         {/* ---------------- Gallery ---------------- */}
