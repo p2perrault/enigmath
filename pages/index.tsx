@@ -353,30 +353,41 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
 
           {/* Language */}
-<div className="ml-auto flex items-center gap-2">
-  <div className="flex items-center bg-gray-100 rounded-full p-1 shadow-sm">
+<div className="relative ml-auto">
+  <details className="relative">
     
-    {/* French */}
-    <button
-      onClick={() => setLanguageInURL("fr")}
-      className={`w-9 h-9 flex items-center justify-center rounded-full transition
-        ${lang === "fr" ? "bg-white shadow" : "opacity-50 hover:opacity-100"}`}
-      title="Français"
-    >
-      <span className="text-lg leading-none">🇫🇷</span>
-    </button>
+    {/* Trigger button */}
+    <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 shadow-sm">
+      <span className="text-xl leading-none">
+        {lang === "fr" ? "🇫🇷" : "🇬🇧"}
+      </span>
+    </summary>
 
-    {/* English */}
-    <button
-      onClick={() => setLanguageInURL("en")}
-      className={`w-9 h-9 flex items-center justify-center rounded-full transition
-        ${lang === "en" ? "bg-white shadow" : "opacity-50 hover:opacity-100"}`}
-      title="English"
-    >
-      <span className="text-lg leading-none">🇬🇧</span>
-    </button>
+    {/* Dropdown menu */}
+    <div className="absolute right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-1 z-50">
 
-  </div>
+      <button
+        onClick={() => setLanguageInURL("fr")}
+        className={`w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition ${
+          lang === "fr" ? "bg-gray-100" : ""
+        }`}
+        title="Français"
+      >
+        <span className="text-xl">🇫🇷</span>
+      </button>
+
+      <button
+        onClick={() => setLanguageInURL("en")}
+        className={`w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition ${
+          lang === "en" ? "bg-gray-100" : ""
+        }`}
+        title="English"
+      >
+        <span className="text-xl">🇬🇧</span>
+      </button>
+
+    </div>
+  </details>
 </div>
 
 
