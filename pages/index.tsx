@@ -353,74 +353,60 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
 
           {/* Language */}
-{/* Language */}
-<div className="relative ml-auto flex items-start h-12">
-  <details id="lang-menu" className="relative group h-12">
-
-    {/* Background (UNCHANGED from your previous good version) */}
-    <div
-      className="
-        absolute top-0 left-1/2 -translate-x-1/2
-        w-10 h-10
-        flex items-center justify-center
-        bg-white border border-gray-300
-        rounded-full
-        shadow-sm
-        overflow-hidden
-        transition-all duration-200 ease-out
-
-        group-open:w-max
-        group-open:min-w-[60px]
-        group-open:h-auto
-        group-open:rounded-2xl
-        group-open:flex-col
-        group-open:items-center
-        group-open:pt-14
-        group-open:pb-2
-        group-open:gap-2
-        group-open:shadow-lg
-      "
-    >
-      <div className="hidden group-open:flex flex-col items-center gap-2">
-        {lang !== "fr" && (
-          <button
-            onClick={(e) => {
-              setLanguageInURL("fr");
-              (e.currentTarget.closest("details") as HTMLDetailsElement)
-                ?.removeAttribute("open");
-            }}
-            className="w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ring-gray-300 hover:ring-gray-400"
-          >
-            <img src="/flags/fr.png" alt="FR" className="w-full h-full object-cover" />
-          </button>
-        )}
-
-        {lang !== "en" && (
-          <button
-            onClick={(e) => {
-              setLanguageInURL("en");
-              (e.currentTarget.closest("details") as HTMLDetailsElement)
-                ?.removeAttribute("open");
-            }}
-            className="w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ring-gray-300 hover:ring-gray-400"
-          >
-            <img src="/flags/en.png" alt="EN" className="w-full h-full object-cover" />
-          </button>
-        )}
+<div className="relative ml-auto">
+  <details className="relative" id="lang-menu">
+    
+    {/* Trigger */}
+    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
+      <div className="w-full h-full bg-white rounded-full overflow-hidden">
+        <img
+          src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+          alt="language"
+          className="w-full h-full object-cover"
+        />
       </div>
+    </summary>
+
+    {/* Dropdown */}
+    <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-2 z-50">
+
+      {lang !== "fr" && (
+        <button
+          onClick={(e) => {
+            setLanguageInURL("fr");
+            (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
+          }}
+          className="w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ring-gray-300 hover:ring-gray-400"
+        >
+          <div className="w-full h-full bg-white rounded-full overflow-hidden">
+            <img
+              src="/flags/fr.png"
+              alt="FR"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </button>
+      )}
+
+      {lang !== "en" && (
+        <button
+          onClick={(e) => {
+            setLanguageInURL("en");
+            (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
+          }}
+          className="w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ring-gray-300 hover:ring-gray-400"
+        >
+          <div className="w-full h-full bg-white rounded-full overflow-hidden">
+            <img
+              src="/flags/en.png"
+              alt="EN"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </button>
+      )}
+
     </div>
-
-{/* Trigger (final micro alignment fix) */}
-<summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center relative z-50">
-  <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition translate-y-[3px]">
-    <img
-      src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-      alt="language"
-      className="w-full h-full object-cover"
-    />
-  </div>
-</summary>
-
   </details>
 </div>
         </div>
