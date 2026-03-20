@@ -353,19 +353,29 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
 
           {/* Language */}
-<div className="relative ml-auto">
-  <select
-    value={lang}
-    onChange={(e) => setLanguageInURL(e.target.value as "fr" | "en")}
-    className="h-10 px-3 pr-10 rounded border border-gray-300 bg-white appearance-none cursor-pointer"
-  >
-    <option value="fr">🇫🇷 Français</option>
-    <option value="en">🇬🇧 English</option>
-  </select>
+<div className="ml-auto flex items-center gap-2">
+  <div className="flex items-center bg-gray-100 rounded-full p-1 shadow-sm">
+    
+    {/* French */}
+    <button
+      onClick={() => setLanguageInURL("fr")}
+      className={`w-9 h-9 flex items-center justify-center rounded-full transition
+        ${lang === "fr" ? "bg-white shadow" : "opacity-50 hover:opacity-100"}`}
+      title="Français"
+    >
+      <span className="text-lg leading-none">🇫🇷</span>
+    </button>
 
-  {/* custom arrow */}
-  <div className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-500">
-    ▾
+    {/* English */}
+    <button
+      onClick={() => setLanguageInURL("en")}
+      className={`w-9 h-9 flex items-center justify-center rounded-full transition
+        ${lang === "en" ? "bg-white shadow" : "opacity-50 hover:opacity-100"}`}
+      title="English"
+    >
+      <span className="text-lg leading-none">🇬🇧</span>
+    </button>
+
   </div>
 </div>
 
