@@ -357,13 +357,19 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   <details className="relative" id="lang-menu">
     
     {/* Trigger */}
-    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden shadow-sm ring-2 ring-gray-300 hover:ring-gray-400 transition">
-      <img
-        src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-        alt="language"
-        className="w-full h-full object-cover block"
-      />
-    </summary>
+<summary
+  className={`list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden transition ring-2 ${
+    lang === "fr" || lang === "en"
+      ? "ring-yellow-400"
+      : "ring-gray-300"
+  }`}
+>
+  <img
+    src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+    alt="language"
+    className="w-full h-full object-cover"
+  />
+</summary>
 
     {/* Dropdown */}
     <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-2 z-50">
