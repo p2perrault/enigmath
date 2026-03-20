@@ -32,7 +32,6 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const [downloading, setDownloading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
-  const [language, setLanguage] = useState<"fr" | "en">("fr");
   const t = {
     fr: {
       search: "Rechercher...",
@@ -59,11 +58,23 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       on: "on",
     },
   };
+  const getLanguageFromURL = (): "fr" | "en" => {
+    if (typeof window === "undefined") return "fr";
 
+    const url = new URL(window.location.href);
+    const lang = url.searchParams.get("lang");
 
+    return lang === "en" ? "en" : "fr";
+  };
 
+  const setLanguageInURL = (lang: "fr" | "en") => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", lang);
+    window.history.replaceState({}, "", url.toString());
 
-
+    window.dispatchEvent(new Event("popstate"));
+  };
+  const [, forceUpdate] = useState(0);
 
 
 
@@ -77,7 +88,6 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       .replace(/[^a-z0-9\s]/g, " ")     // remove punctuation
       .replace(/\s+/g, " ")             // collapse spaces
       .trim();
-
 
   // ---------------- Download solution ----------------
   const triggerDownload = (blob: Blob, filename: string) => {
@@ -97,8 +107,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     const folder = activeEnigma.folderName;
     const isIntro = folder === "Introduction";
     const url = isIntro
-      ? `/Introduction/${language}/template.zip`
-      : `/enigmas/${encodeURIComponent(folder)}/${language}/solution.pdf`;
+      ? `/Introduction/${lang}/template.zip`
+      : `/enigmas/${encodeURIComponent(folder)}/${lang}/solution.pdf`;
 
     const response = await fetch(url);
     const total = Number(response.headers.get("Content-Length"));
@@ -133,35 +143,34 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const loadEnigma = async (
     folderName: string,
     pushHistory = true,
-    langOverride?: "fr" | "en"
   ) => {
-    const lang = langOverride ?? language;
     if (!folderName) return;
-
+    
+    const lang = getLanguageFromURL();
     try {
       const basePath =
-        folderName === "Introduction"
-          ? `/${encodeURIComponent(folderName)}`
-          : `/enigmas/${encodeURIComponent(folderName)}`;
-
+      folderName === "Introduction"
+      ? `/${encodeURIComponent(folderName)}`
+      : `/enigmas/${encodeURIComponent(folderName)}`;
+      
       const textResponse = await fetch(`${basePath}/${lang}/text.md`);
       const text = await textResponse.text();
-
+      
       const srcJpg = `${basePath}/image.jpg`;
       const srcPng = `${basePath}/image.png`;
-
+      
       const src =
-        (await fetch(srcJpg, { method: "HEAD" }).then(res => res.ok).catch(() => false))
+      (await fetch(srcJpg, { method: "HEAD" }).then(res => res.ok).catch(() => false))
           ? srcJpg
           : srcPng;
-
-      /* ---------- tags.txt ---------- */
-      let title: string | undefined;
-      let author: string | undefined;
-      let date: string | undefined;
-      let difficulty = 0;
-      let computer = 0;
-
+          
+          /* ---------- tags.txt ---------- */
+          let title: string | undefined;
+          let author: string | undefined;
+          let date: string | undefined;
+          let difficulty = 0;
+          let computer = 0;
+          
       try {
         const tagsResponse = await fetch(`${basePath}/${lang}/tags.txt`);
         if (tagsResponse.ok) {
@@ -229,30 +238,11 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   // ---------------- Open from URL hash + URL language init ----------------
   useEffect(() => {
     const hash = decodeURIComponent(window.location.hash.replace("#", ""));
-    const url = new URL(window.location.href);
-    const urlLang = url.searchParams.get("lang");
-
-    let lang: "fr" | "en" = "fr";
-
-    if (urlLang === "fr" || urlLang === "en") {
-      lang = urlLang;
-      setLanguage(urlLang);
-      localStorage.setItem("lang", urlLang);
-    }
 
     if (hash) {
-      loadEnigma(hash, false, lang); // ✅ pass correct lang
+      loadEnigma(hash, false);
     }
   }, []);
-
-  useEffect(() => {
-    const url = new URL(window.location.href);
-
-    if (url.searchParams.get("lang") !== language) {
-      url.searchParams.set("lang", language);
-      window.history.replaceState({}, "", url.toString());
-    }
-  }, [language]);
 
   // ---------------- Overlay / body scroll management ----------------
   useEffect(() => {
@@ -270,16 +260,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   // ---------------- Back navigation ----------------
   useEffect(() => {
     const handlePopState = () => {
+      // force re-render
+      forceUpdate((x) => x + 1);
+
+      // reload enigma
       const url = new URL(window.location.href);
-
-      // Restore language
-      const urlLang = url.searchParams.get("lang");
-      if (urlLang === "fr" || urlLang === "en") {
-        setLanguage(urlLang);
-      }
-
-      // Restore enigma
       const hash = decodeURIComponent(url.hash.replace("#", ""));
+
       if (hash) {
         loadEnigma(hash, false);
       } else {
@@ -312,10 +299,10 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     if (!normalizedQuery) return true;
 
     const titleMatch =
-      img[language].title && normalize(img[language].title).includes(normalizedQuery);
+      img[lang].title && normalize(img[lang].title).includes(normalizedQuery);
 
     const tagsMatch =
-      img[language].tags?.some((tag) =>
+      img[lang].tags?.some((tag) =>
         normalize(tag).includes(normalizedQuery)
       ) ?? false;
 
@@ -355,7 +342,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           {/* Search */}
           <input
             type="text"
-            placeholder={t[language].search}
+            placeholder={t[lang].search}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full p-2 border border-gray-300 rounded h-12"
@@ -364,22 +351,23 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
           {/* Language */}
           <div className="flex items-center gap-2 ml-auto">
-            <button
-              onClick={() => setLanguage("fr")}
-              className={`px-2 py-1 rounded ${
-                language === "fr" ? "bg-black text-white" : "bg-gray-200"
-              }`}
-            >
-              FR
-            </button>
-            <button
-              onClick={() => setLanguage("en")}
-              className={`px-2 py-1 rounded ${
-                language === "en" ? "bg-black text-white" : "bg-gray-200"
-              }`}
-            >
-              EN
-            </button>
+          <button
+            onClick={() => setLanguageInURL("fr")}
+            className={`px-2 py-1 rounded ${
+              lang === "fr" ? "bg-black text-white" : "bg-gray-200"
+            }`}
+          >
+            FR
+          </button>
+
+          <button
+            onClick={() => setLanguageInURL("en")}
+            className={`px-2 py-1 rounded ${
+              lang === "en" ? "bg-black text-white" : "bg-gray-200"
+            }`}
+          >
+            EN
+          </button>
           </div>
 
 
@@ -415,13 +403,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
     {/* Title with padding to avoid overlap */}
     <div className="pr-20 text-lg font-semibold leading-tight line-clamp-2">
-      {img[language].title}
+      {img[lang].title}
     </div>
 
   </div>
 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-1 flex flex-wrap gap-1 bg-black/40 text-white text-xs z-10">
-                  {img[language].tags?.map((tag) => (
+                  {img[lang].tags?.map((tag) => (
                     <span key={tag} className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm">
                       {tag}
                     </span>
@@ -463,8 +451,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             text-white rounded-full font-bold transition text-2xl`}
           title={
             activeEnigma.folderName === "Introduction"
-              ? t[language].downloadTemplate
-              : t[language].downloadSolution
+              ? t[lang].downloadTemplate
+              : t[lang].downloadSolution
           }
         >
           ⤓
@@ -500,19 +488,19 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       <a
         href={`mailto:contact.enigmath@proton.me?subject=${encodeURIComponent(
           activeEnigma.folderName === "Introduction"
-            ? t[language].submitEnigma
+            ? t[lang].submitEnigma
             : activeEnigma.title
         )}&body=${activeEnigma.folderName === "Introduction"
 
-            ? t[language].submitEnigma_mail
-            : t[language].submitQA_mail
+            ? t[lang].submitEnigma_mail
+            : t[lang].submitQA_mail
         }`}
         className="w-12 h-12 flex items-center justify-center bg-blue-500 hover:bg-blue-600 text-white rounded font-semibold transition text-2xl"
         title={
 
           activeEnigma.folderName === "Introduction"
-            ? t[language].submitEnigma
-            : t[language].submitQA
+            ? t[lang].submitEnigma
+            : t[lang].submitQA
         }
       >
         ➤
@@ -522,7 +510,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       <button
         onClick={closeEnigma}
         className="w-12 h-12 flex items-center justify-center bg-gray-200 hover:bg-gray-300 rounded text-gray-700 font-semibold transition text-2xl"
-        title={t[language].close}
+        title={t[lang].close}
       >
         ✕
       </button>
@@ -535,9 +523,9 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           <div className="pt-28 max-w-4xl mx-auto px-6 py-6 flex flex-col gap-6">
 {activeEnigma.folderName !== "Introduction" && (
   <div className="w-full text-xs text-gray-500 text-center">
-    <span>{t[language].by} </span>
+    <span>{t[lang].by} </span>
     <span className="font-bold">{activeEnigma.author}</span>
-    {`, ${t[language].on} `}{activeEnigma.date}
+    {`, ${t[lang].on} `}{activeEnigma.date}
   </div>
 )}
             {/* Image */}
