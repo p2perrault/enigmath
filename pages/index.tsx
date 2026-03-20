@@ -112,7 +112,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       : `/enigmas/${encodeURIComponent(folder)}/${lang}/solution.pdf`;
 
     const response = await fetch(url);
-    const total = Number(response.headers.get("Content-Length"));
+    const total = Number(response.headers.get("Content-Length"))  || 0;
 
     if (!response.body) {
       const blob = await response.blob();
@@ -130,10 +130,12 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       if (done) break;
       chunks.push(value);
       received += value.length;
-      setProgress(Math.round((received / total) * 100));
+      if (total > 0) {
+        setProgress(Math.round((received / total) * 100));
+      }
     }
 
-    const blob = new Blob(chunks, { type: isIntro ? "application/zip" : "application/pdf" });
+    const blob = new Blob(chunks as BlobPart[], { type: isIntro ? "application/zip" : "application/pdf" });
     triggerDownload(blob, isIntro ? "template.zip" : `${folder}-solution.pdf`);
 
     setDownloading(false);
@@ -213,9 +215,9 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         src,
         text,
         folderName,
-        title,
-        author,
-        date,
+        title: title ?? "",
+        author: author ?? "",
+        date: date ?? "",
         difficulty,
         computer,
       });
@@ -377,7 +379,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         {/* ---------------- Gallery ---------------- */}
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
           {filteredImages
-            .sort((a, b) => a.folderName.localeCompare(b.folderName))
+            .sort((a, b) => (a.folderName ?? "").localeCompare(b.folderName ?? ""))
             .map((img) => (
               <div
                 key={img.id}
