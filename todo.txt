@@ -1,5 +1,4 @@
 proof read the english versions
 Search by author
 make code english only (when printing)
-use round flag for languages
 make en=default when arriving on the url
