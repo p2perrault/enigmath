@@ -357,14 +357,12 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   <details className="relative" id="lang-menu">
 
     {/* Trigger */}
-    <summary className="list-none cursor-pointer w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 shadow-md transition hover:scale-105">
-      <div className="w-full h-full flex items-center justify-center">
-        <img
-          src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-          alt="language"
-          className="w-full h-full object-cover"
-        />
-      </div>
+    <summary className="list-none cursor-pointer w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 shadow-md transition">
+      <img
+        src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+        alt="language"
+        className="w-full h-full object-cover"
+      />
     </summary>
 
     {/* Dropdown */}
@@ -377,7 +375,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 transition hover:scale-105"
+          className="w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 transition"
         >
           <img
             src="/flags/fr.png"
@@ -394,7 +392,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 transition hover:scale-105"
+          className="w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 transition"
         >
           <img
             src="/flags/en.png"
