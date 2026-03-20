@@ -356,8 +356,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 <div className="relative ml-auto">
   <details className="relative" id="lang-menu">
 
-    {/* Trigger */}
-    <summary className="list-none cursor-pointer w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 shadow-md transition">
+    {/* Trigger (CIRCLE) */}
+    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 shadow-md transition">
       <img
         src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
         alt="language"
@@ -365,7 +365,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       />
     </summary>
 
-    {/* Dropdown */}
+    {/* Dropdown (SQUARES) */}
     <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white/90 backdrop-blur-md border border-gray-200/50 rounded-xl shadow-lg p-1 flex flex-col gap-1 z-50">
 
       {lang !== "fr" && (
