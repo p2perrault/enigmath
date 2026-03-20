@@ -410,9 +410,9 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       </div>
     </div>
 
-{/* Trigger (slightly pushed down only) */}
+{/* Trigger (final micro alignment fix) */}
 <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center relative z-50">
-  <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition translate-y-[2px]">
+  <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition translate-y-[3px]">
     <img
       src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
       alt="language"
