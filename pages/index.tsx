@@ -295,10 +295,10 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
   // ---------------- Filter images ----------------
   const normalizedQuery = normalize(searchQuery);
-
+  const lang = getLanguageFromURL();
   const filteredImages = images.filter((img) => {
     if (!normalizedQuery) return true;
-
+    
     const titleMatch =
       img[lang].title && normalize(img[lang].title).includes(normalizedQuery);
 
