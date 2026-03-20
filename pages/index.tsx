@@ -354,13 +354,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
           {/* Language */}
 {/* Language */}
-<div className="relative ml-auto flex items-start h-12">
-  <details id="lang-menu" className="relative group h-12">
+<div className="relative ml-auto flex items-center h-12">
+  <details id="lang-menu" className="relative group h-12 flex items-center">
 
-    {/* Expanding background anchored to trigger center */}
+    {/* Expanding background */}
     <div
       className="
-        absolute top-0 left-1/2 -translate-x-1/2
+        absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
         w-10 h-10
         flex items-center justify-center
         bg-white border border-gray-300
@@ -411,8 +411,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       </div>
     </div>
 
-    {/* Trigger (now same size as dropdown flags) */}
-    <summary className="list-none cursor-pointer w-10 h-10 relative z-50">
+    {/* Trigger (perfectly centered with search bar now) */}
+    <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center relative z-50">
       <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
         <img
           src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
