@@ -367,8 +367,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       </div>
     </summary>
 
-    {/* Dropdown */}
-    <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white/90 backdrop-blur-md border border-gray-200/50 rounded-2xl shadow-lg p-1 flex flex-col gap-1 z-50">
+    {/* Dropdown (NO rectangle container anymore) */}
+    <div className="absolute left-1/2 -translate-x-1/2 mt-3 flex flex-col gap-2 z-50">
 
       {lang !== "fr" && (
         <button
@@ -377,7 +377,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/50 flex items-center justify-center transition"
+          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/50 flex items-center justify-center"
         >
           <div className="w-9 h-9 rounded-full overflow-hidden">
             <img
@@ -396,7 +396,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/50 flex items-center justify-center transition"
+          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/50 flex items-center justify-center"
         >
           <div className="w-9 h-9 rounded-full overflow-hidden">
             <img
