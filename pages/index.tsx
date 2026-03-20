@@ -353,7 +353,6 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
 
           {/* Language */}
-{/* Language dropdown */}
 <div className="relative ml-auto">
   <select
     value={lang}
@@ -369,6 +368,9 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     ▾
   </div>
 </div>
+
+
+        </div>
 
         {/* ---------------- Gallery ---------------- */}
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
