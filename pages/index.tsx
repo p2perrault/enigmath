@@ -354,12 +354,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
           {/* Language */}
 <div className="relative ml-auto">
-  <details
-    ref={detailsRef}
-    open={langOpen}
-    onToggle={(e) => setLangOpen((e.target as HTMLDetailsElement).open)}
-    className="relative"
-  >
+  <details className="relative" id="lang-menu">
     
     {/* Trigger */}
     <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 shadow-sm">
@@ -374,7 +369,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       <button
         onClick={() => {
           setLanguageInURL("fr");
-          setLangOpen(false); // 👈 auto-close
+          document.getElementById("lang-menu")?.removeAttribute("open");
         }}
         className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition"
       >
@@ -384,7 +379,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       <button
         onClick={() => {
           setLanguageInURL("en");
-          setLangOpen(false); // 👈 auto-close
+          document.getElementById("lang-menu")?.removeAttribute("open");
         }}
         className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition"
       >
