@@ -361,7 +361,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     <div
       className="
         absolute top-0 left-1/2 -translate-x-1/2
-        h-12 w-12
+        w-10 h-10
         flex items-center justify-center
         bg-white border border-gray-300
         rounded-full
@@ -411,9 +411,9 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       </div>
     </div>
 
-    {/* Trigger */}
-    <summary className="list-none cursor-pointer h-12 w-12 relative z-50">
-      <div className="h-12 w-12 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
+    {/* Trigger (now same size as dropdown flags) */}
+    <summary className="list-none cursor-pointer w-10 h-10 relative z-50">
+      <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
         <img
           src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
           alt="language"
