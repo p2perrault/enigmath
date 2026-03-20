@@ -356,53 +356,47 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 <div className="relative ml-auto">
   <details
     id="lang-menu"
-    className="group relative"
+    className="w-10 open:w-10"
   >
     
-    {/* Expanding background */}
-    <div className="absolute inset-0 bg-white rounded-2xl shadow-lg border border-gray-200 transition-all duration-200 group-open:h-[110px] h-10 w-10" />
+    {/* Container */}
+    <div className="bg-white border border-gray-200 rounded-2xl shadow-md p-1 flex flex-col items-center gap-1">
 
-    {/* Trigger */}
-    <summary className="relative z-10 list-none cursor-pointer w-10 h-10 flex items-center justify-center">
-      <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 group-open:ring-yellow-400 transition">
-        <img
-          src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-          alt="language"
-          className="w-full h-full object-cover"
-        />
-      </div>
-    </summary>
+      {/* Trigger (current language) */}
+      <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-yellow-400">
+          <img
+            src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+            alt="language"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </summary>
 
-    {/* Dropdown content */}
-    <div className="relative z-10 mt-2 flex flex-col items-center gap-2 pb-2 opacity-0 scale-95 pointer-events-none transition-all duration-200 group-open:opacity-100 group-open:scale-100 group-open:pointer-events-auto">
+      {/* Only show the OTHER language */}
+      {lang !== "fr" && (
+        <button
+          onClick={(e) => {
+            setLanguageInURL("fr");
+            (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
+          }}
+          className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition"
+        >
+          <img src="/flags/fr.png" className="w-full h-full object-cover" />
+        </button>
+      )}
 
-      <button
-        onClick={(e) => {
-          setLanguageInURL("fr");
-          (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
-        }}
-        className={`w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ${
-          lang === "fr"
-            ? "ring-yellow-400"
-            : "ring-gray-300 hover:ring-gray-400"
-        }`}
-      >
-        <img src="/flags/fr.png" className="w-full h-full object-cover" />
-      </button>
-
-      <button
-        onClick={(e) => {
-          setLanguageInURL("en");
-          (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
-        }}
-        className={`w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ${
-          lang === "en"
-            ? "ring-yellow-400"
-            : "ring-gray-300 hover:ring-gray-400"
-        }`}
-      >
-        <img src="/flags/en.png" className="w-full h-full object-cover" />
-      </button>
+      {lang !== "en" && (
+        <button
+          onClick={(e) => {
+            setLanguageInURL("en");
+            (e.currentTarget.closest("details") as HTMLDetailsElement)?.removeAttribute("open");
+          }}
+          className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition"
+        >
+          <img src="/flags/en.png" className="w-full h-full object-cover" />
+        </button>
+      )}
 
     </div>
   </details>
