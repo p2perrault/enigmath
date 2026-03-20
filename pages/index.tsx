@@ -309,7 +309,10 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         normalize(tag).includes(normalizedQuery)
       ) ?? false;
 
-    return titleMatch || tagsMatch;
+    const authorMatch =
+      img.author && normalize(img.author).includes(normalizedQuery);
+
+    return titleMatch || tagsMatch || authorMatch;
   });
 
   return (
@@ -353,64 +356,64 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
 
           {/* Language */}
-<div className="relative ml-auto">
-  <details className="relative" id="lang-menu">
+          <div className="relative ml-auto">
+            <details className="relative" id="lang-menu">
 
-    {/* Trigger (circle badge) */}
-    <summary className="list-none cursor-pointer w-11 h-11 rounded-full overflow-hidden bg-white backdrop-blur-md border border-gray-300 shadow-md flex items-center justify-center">
-      <div className="w-9 h-9 rounded-full overflow-hidden">
-        <img
-          src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-          alt="language"
-          className="w-full h-full object-cover"
-        />
-      </div>
-    </summary>
+              {/* Trigger (circle badge) */}
+              <summary className="list-none cursor-pointer w-11 h-11 rounded-full overflow-hidden bg-white backdrop-blur-md border border-gray-300 shadow-md flex items-center justify-center">
+                <div className="w-9 h-9 rounded-full overflow-hidden">
+                  <img
+                    src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+                    alt="language"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </summary>
 
-    {/* Dropdown */}
-    <div className="absolute left-1/2 -translate-x-1/2 mt-3 flex flex-col gap-2 z-50">
+              {/* Dropdown */}
+              <div className="absolute left-1/2 -translate-x-1/2 mt-3 flex flex-col gap-2 z-50">
 
-      {lang !== "fr" && (
-        <button
-          onClick={(e) => {
-            setLanguageInURL("fr");
-            (e.currentTarget.closest("details") as HTMLDetailsElement)
-              ?.removeAttribute("open");
-          }}
-          className="w-11 h-11 rounded-full bg-white backdrop-blur-md border border-gray-300 flex items-center justify-center"
-        >
-          <div className="w-9 h-9 rounded-full overflow-hidden">
-            <img
-              src="/flags/fr.png"
-              alt="FR"
-              className="w-full h-full object-cover"
-            />
+                {lang !== "fr" && (
+                  <button
+                    onClick={(e) => {
+                      setLanguageInURL("fr");
+                      (e.currentTarget.closest("details") as HTMLDetailsElement)
+                        ?.removeAttribute("open");
+                    }}
+                    className="w-11 h-11 rounded-full bg-white backdrop-blur-md border border-gray-300 flex items-center justify-center"
+                  >
+                    <div className="w-9 h-9 rounded-full overflow-hidden">
+                      <img
+                        src="/flags/fr.png"
+                        alt="FR"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </button>
+                )}
+
+                {lang !== "en" && (
+                  <button
+                    onClick={(e) => {
+                      setLanguageInURL("en");
+                      (e.currentTarget.closest("details") as HTMLDetailsElement)
+                        ?.removeAttribute("open");
+                    }}
+                    className="w-11 h-11 rounded-full bg-white backdrop-blur-md border border-gray-300 flex items-center justify-center"
+                  >
+                    <div className="w-9 h-9 rounded-full overflow-hidden">
+                      <img
+                        src="/flags/en.png"
+                        alt="EN"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </button>
+                )}
+
+              </div>
+            </details>
           </div>
-        </button>
-      )}
-
-      {lang !== "en" && (
-        <button
-          onClick={(e) => {
-            setLanguageInURL("en");
-            (e.currentTarget.closest("details") as HTMLDetailsElement)
-              ?.removeAttribute("open");
-          }}
-          className="w-11 h-11 rounded-full bg-white backdrop-blur-md border border-gray-300 flex items-center justify-center"
-        >
-          <div className="w-9 h-9 rounded-full overflow-hidden">
-            <img
-              src="/flags/en.png"
-              alt="EN"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </button>
-      )}
-
-    </div>
-  </details>
-</div>
 
         </div>
 
