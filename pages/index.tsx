@@ -354,34 +354,39 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
           {/* Language */}
 <div className="relative ml-auto">
-  <details className="relative">
+  <details
+    ref={detailsRef}
+    open={langOpen}
+    onToggle={(e) => setLangOpen((e.target as HTMLDetailsElement).open)}
+    className="relative"
+  >
     
-    {/* Trigger button */}
+    {/* Trigger */}
     <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 shadow-sm">
       <span className="text-xl leading-none">
         {lang === "fr" ? "🇫🇷" : "🇬🇧"}
       </span>
     </summary>
 
-    {/* Dropdown menu */}
+    {/* Dropdown */}
     <div className="absolute right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-1 z-50">
 
       <button
-        onClick={() => setLanguageInURL("fr")}
-        className={`w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition ${
-          lang === "fr" ? "bg-gray-100" : ""
-        }`}
-        title="Français"
+        onClick={() => {
+          setLanguageInURL("fr");
+          setLangOpen(false); // 👈 auto-close
+        }}
+        className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition"
       >
         <span className="text-xl">🇫🇷</span>
       </button>
 
       <button
-        onClick={() => setLanguageInURL("en")}
-        className={`w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition ${
-          lang === "en" ? "bg-gray-100" : ""
-        }`}
-        title="English"
+        onClick={() => {
+          setLanguageInURL("en");
+          setLangOpen(false); // 👈 auto-close
+        }}
+        className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition"
       >
         <span className="text-xl">🇬🇧</span>
       </button>
@@ -389,7 +394,6 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     </div>
   </details>
 </div>
-
 
         </div>
 
