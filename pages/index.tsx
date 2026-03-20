@@ -106,6 +106,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
     const folder = activeEnigma.folderName;
     const isIntro = folder === "Introduction";
+    const lang = getLanguageFromURL();
     const url = isIntro
       ? `/Introduction/${lang}/template.zip`
       : `/enigmas/${encodeURIComponent(folder)}/${lang}/solution.pdf`;
