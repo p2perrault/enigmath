@@ -356,17 +356,19 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 <div className="relative ml-auto">
   <details className="relative" id="lang-menu">
 
-    {/* Trigger (CIRCLE) */}
-    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 shadow-md transition">
-      <img
-        src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-        alt="language"
-        className="w-full h-full object-cover"
-      />
+    {/* Trigger (circle badge) */}
+    <summary className="list-none cursor-pointer w-11 h-11 rounded-full overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 shadow-md flex items-center justify-center">
+      <div className="w-9 h-9 rounded-full overflow-hidden">
+        <img
+          src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+          alt="language"
+          className="w-full h-full object-cover"
+        />
+      </div>
     </summary>
 
-    {/* Dropdown (SQUARES) */}
-    <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white/90 backdrop-blur-md border border-gray-200/50 rounded-xl shadow-lg p-1 flex flex-col gap-1 z-50">
+    {/* Dropdown */}
+    <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white/90 backdrop-blur-md border border-gray-200/50 rounded-2xl shadow-lg p-1 flex flex-col gap-1 z-50">
 
       {lang !== "fr" && (
         <button
@@ -375,13 +377,15 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 transition"
+          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/50 flex items-center justify-center transition"
         >
-          <img
-            src="/flags/fr.png"
-            alt="FR"
-            className="w-full h-full object-cover"
-          />
+          <div className="w-9 h-9 rounded-full overflow-hidden">
+            <img
+              src="/flags/fr.png"
+              alt="FR"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </button>
       )}
 
@@ -392,13 +396,15 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             (e.currentTarget.closest("details") as HTMLDetailsElement)
               ?.removeAttribute("open");
           }}
-          className="w-10 h-10 rounded-xl overflow-hidden bg-white/90 backdrop-blur-md border border-gray-200/50 transition"
+          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-gray-200/50 flex items-center justify-center transition"
         >
-          <img
-            src="/flags/en.png"
-            alt="EN"
-            className="w-full h-full object-cover"
-          />
+          <div className="w-9 h-9 rounded-full overflow-hidden">
+            <img
+              src="/flags/en.png"
+              alt="EN"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </button>
       )}
 
