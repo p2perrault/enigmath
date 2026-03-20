@@ -357,14 +357,12 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   <details className="relative" id="lang-menu">
     
     {/* Trigger */}
-    <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 shadow-sm">
-      <span className="w-6 h-6 rounded-full overflow-hidden block">
-        <img
-          src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-          alt="language"
-          className="w-full h-full object-cover"
-        />
-      </span>
+    <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 shadow-sm overflow-hidden">
+      <img
+        src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+        alt="language"
+        className="w-full h-full object-cover"
+      />
     </summary>
 
     {/* Dropdown */}
@@ -375,14 +373,14 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           setLanguageInURL("fr");
           document.getElementById("lang-menu")?.removeAttribute("open");
         }}
-        className={`w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition ${
-          lang === "fr" ? "bg-gray-100" : ""
+        className={`w-10 h-10 rounded-full overflow-hidden hover:scale-105 transition ${
+          lang === "fr" ? "ring-2 ring-gray-300" : ""
         }`}
       >
         <img
           src="/flags/fr.png"
           alt="FR"
-          className="w-6 h-6 rounded-full object-cover"
+          className="w-full h-full object-cover"
         />
       </button>
 
@@ -391,14 +389,14 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           setLanguageInURL("en");
           document.getElementById("lang-menu")?.removeAttribute("open");
         }}
-        className={`w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition ${
-          lang === "en" ? "bg-gray-100" : ""
+        className={`w-10 h-10 rounded-full overflow-hidden hover:scale-105 transition ${
+          lang === "en" ? "ring-2 ring-gray-300" : ""
         }`}
       >
         <img
           src="/flags/en.png"
           alt="EN"
-          className="w-6 h-6 rounded-full object-cover"
+          className="w-full h-full object-cover"
         />
       </button>
 
