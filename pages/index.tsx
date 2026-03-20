@@ -353,32 +353,35 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
 
           {/* Language */}
-{/* Language */}
-<div className="relative ml-auto flex items-center">
-  <details id="lang-menu" className="relative group">
+<div className="relative ml-auto flex items-start h-12">
+  <details id="lang-menu" className="relative group h-12">
 
-    {/* Background pill (always visible, shrinks when closed) */}
+    {/* Base pill that is ALWAYS visible */}
     <div
       className="
-        absolute right-0 top-1/2 -translate-y-1/2
+        absolute right-0 top-0
+        h-12 w-12
         flex items-center justify-center
-        bg-white border border-gray-200 shadow-sm
-        rounded-full overflow-hidden
+        bg-white border border-gray-300
+        rounded-full
+        shadow-sm
+        overflow-hidden
         transition-all duration-200 ease-out
-        group-open:rounded-2xl
-        group-open:shadow-lg
-        group-open:py-2
-        group-open:pt-12
-        group-open:flex-col
-        group-open:items-center
-        w-10 h-10
+
         group-open:w-max
         group-open:min-w-[60px]
-        z-40
+        group-open:h-auto
+        group-open:rounded-2xl
+        group-open:flex-col
+        group-open:items-center
+        group-open:pt-14
+        group-open:pb-2
+        group-open:gap-2
+        group-open:shadow-lg
       "
     >
-      {/* Dropdown items (only other language) */}
-      <div className="hidden group-open:flex flex-col items-center gap-2 px-2">
+      {/* Dropdown items (only when open) */}
+      <div className="hidden group-open:flex flex-col items-center gap-2">
         {lang !== "fr" && (
           <button
             onClick={(e) => {
@@ -407,18 +410,19 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       </div>
     </div>
 
-    {/* Trigger (always centered inside pill) */}
-    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden relative z-50">
-      <img
-        src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
-        alt="language"
-        className="w-full h-full object-cover"
-      />
+    {/* Trigger (always visible inside the 12px bar) */}
+    <summary className="list-none cursor-pointer h-12 w-12 relative z-50">
+      <div className="h-12 w-12 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
+        <img
+          src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
+          alt="language"
+          className="w-full h-full object-cover"
+        />
+      </div>
     </summary>
 
   </details>
 </div>
-
         </div>
 
         {/* ---------------- Gallery ---------------- */}
