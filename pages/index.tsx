@@ -357,7 +357,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   <details className="relative" id="lang-menu">
     
     {/* Trigger */}
-    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden shadow-sm ring-1 ring-gray-300 hover:ring-gray-400 transition">
+    <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden shadow-sm ring-2 ring-gray-300 hover:ring-gray-400 transition">
       <img
         src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
         alt="language"
@@ -373,8 +373,10 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           setLanguageInURL("fr");
           document.getElementById("lang-menu")?.removeAttribute("open");
         }}
-        className={`w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-1 ring-gray-300 ${
-          lang === "fr" ? "ring-2 ring-black" : ""
+        className={`w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ${
+          lang === "fr"
+            ? "ring-yellow-400"
+            : "ring-gray-300 hover:ring-gray-400"
         }`}
       >
         <img
@@ -389,8 +391,10 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           setLanguageInURL("en");
           document.getElementById("lang-menu")?.removeAttribute("open");
         }}
-        className={`w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-1 ring-gray-300 ${
-          lang === "en" ? "ring-2 ring-black" : ""
+        className={`w-10 h-10 rounded-full overflow-hidden transition hover:scale-105 ring-2 ${
+          lang === "en"
+            ? "ring-yellow-400"
+            : "ring-gray-300 hover:ring-gray-400"
         }`}
       >
         <img
