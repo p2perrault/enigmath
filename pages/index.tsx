@@ -366,7 +366,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     </summary>
 
     {/* Dropdown */}
-    <div className="absolute right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-1 z-50">
+    <div className="absolute left-1/2 -translate-x-1/2 mt-3 bg-white border border-gray-200 rounded-xl shadow-lg p-2 flex flex-col gap-2 z-50">
 
       <button
         onClick={() => {
@@ -379,11 +379,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             : "ring-gray-300 hover:ring-gray-400"
         }`}
       >
-        <img
-          src="/flags/fr.png"
-          alt="FR"
-          className="w-full h-full object-cover"
-        />
+        <img src="/flags/fr.png" alt="FR" className="w-full h-full object-cover" />
       </button>
 
       <button
@@ -397,11 +393,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             : "ring-gray-300 hover:ring-gray-400"
         }`}
       >
-        <img
-          src="/flags/en.png"
-          alt="EN"
-          className="w-full h-full object-cover"
-        />
+        <img src="/flags/en.png" alt="EN" className="w-full h-full object-cover" />
       </button>
 
     </div>
