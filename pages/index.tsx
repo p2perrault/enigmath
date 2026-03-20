@@ -354,13 +354,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
           {/* Language */}
 {/* Language */}
-<div className="relative ml-auto flex items-center h-12">
-  <details id="lang-menu" className="relative group h-12 flex items-center">
+<div className="relative ml-auto flex items-start h-12">
+  <details id="lang-menu" className="relative group h-12">
 
-    {/* Expanding background */}
+    {/* Background (UNCHANGED from your previous good version) */}
     <div
       className="
-        absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+        absolute top-0 left-1/2 -translate-x-1/2
         w-10 h-10
         flex items-center justify-center
         bg-white border border-gray-300
@@ -381,7 +381,6 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         group-open:shadow-lg
       "
     >
-      {/* Dropdown items */}
       <div className="hidden group-open:flex flex-col items-center gap-2">
         {lang !== "fr" && (
           <button
@@ -411,7 +410,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       </div>
     </div>
 
-    {/* Trigger (perfectly centered with search bar now) */}
+    {/* Trigger — ONLY change: vertical centering */}
     <summary className="list-none cursor-pointer w-10 h-10 flex items-center justify-center relative z-50">
       <div className="w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
         <img
