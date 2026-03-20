@@ -130,7 +130,12 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   };
 
   // ---------------- Load an enigma ----------------
-  const loadEnigma = async (folderName: string, pushHistory = true) => {
+  const loadEnigma = async (
+    folderName: string,
+    pushHistory = true,
+    langOverride?: "fr" | "en"
+  ) => {
+    const lang = langOverride ?? language;
     if (!folderName) return;
 
     try {
@@ -139,7 +144,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           ? `/${encodeURIComponent(folderName)}`
           : `/enigmas/${encodeURIComponent(folderName)}`;
 
-      const textResponse = await fetch(`${basePath}/${language}/text.md`);
+      const textResponse = await fetch(`${basePath}/${lang}/text.md`);
       const text = await textResponse.text();
 
       const srcJpg = `${basePath}/image.jpg`;
@@ -158,7 +163,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       let computer = 0;
 
       try {
-        const tagsResponse = await fetch(`${basePath}/${language}/tags.txt`);
+        const tagsResponse = await fetch(`${basePath}/${lang}/tags.txt`);
         if (tagsResponse.ok) {
           const raw = await tagsResponse.text();
 
@@ -224,19 +229,19 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   // ---------------- Open from URL hash + URL language init ----------------
   useEffect(() => {
     const hash = decodeURIComponent(window.location.hash.replace("#", ""));
-
     const url = new URL(window.location.href);
     const urlLang = url.searchParams.get("lang");
 
-    // 1. Initialize language from URL first (highest priority)
+    let lang: "fr" | "en" = "fr";
+
     if (urlLang === "fr" || urlLang === "en") {
+      lang = urlLang;
       setLanguage(urlLang);
       localStorage.setItem("lang", urlLang);
     }
 
-    // 2. If hash exists → load enigma
     if (hash) {
-      loadEnigma(hash, false);
+      loadEnigma(hash, false, lang); // ✅ pass correct lang
     }
   }, []);
 
