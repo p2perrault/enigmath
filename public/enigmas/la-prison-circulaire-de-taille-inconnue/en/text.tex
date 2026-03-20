@@ -1,0 +1,139 @@
+% computer science
+% graph theory
+\mysection{The Circular Prison of Unknown Size}{Enigmath}{7 January 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+You are all imprisoned in a perfect circular prison consisting of $n$ cells (you do not know $n$), all identical, isolated, and each containing exactly one prisoner.
+
+Each cell contains a switch and a light bulb, but the wiring was clearly designed by a mad engineer.
+At exactly noon, if the switch in a cell is in the "on" position, then the light in the next cell clockwise flashes briefly. Otherwise, the light remains off.
+
+To prevent any communication, each night at midnight the guard anesthetizes everyone, resets all switches to "off", and randomly rearranges the prisoners (one per cell).
+
+One day, the guard enters your cell and gives you a challenge. To gain freedom --- for yourself and all others --- there is only one rule:
+at any time, any prisoner may shout: "We are $n$ prisoners!"
+If correct: everyone is freed.
+If wrong: everyone is executed.
+
+The guard allows you to send a single written message to all other prisoners, in which you may explain the rules and propose a strategy. They cannot reply.
+Naturally, the guard will carefully read your note... and then reshuffle the prisoners as much as needed to try to break your strategy.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item \indicators{2.2}{0} Assume prisoners can flip coins, allowing them to make random decisions that the guard cannot predict, even if he knows their strategy. Describe a strategy allowing the prisoners to determine $n$ (almost surely).
+
+\item \indicators{2.9}{0} Give a deterministic solution that guarantees termination in a fixed number of days.
+
+\item \indicators{3.0}{0} Now assume the prison is no longer circular, but is instead a strongly connected directed graph. Each cell contains at least one switch and one light, and each light is controlled by exactly one switch located in another cell. Describe a strategy allowing the prisoners to determine $n$.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item It is crucial that you are designated by the guard, as this breaks symmetry between you and the others, allowing you to act as the group's captain.
+
+\begin{lemma}[Finding an upper bound]
+We proceed in rounds (round 1, round 2, etc.), each consisting of a \emph{growth phase} and a \emph{decay phase}. Within a round, prisoners are either \emph{active} (they will toggle their switch that day) or \emph{inactive}.
+
+The growth phase of round $k$ lasts $k$ days:
+\begin{itemize}
+    \item At the start, the captain is active and all others are inactive.
+    \item During this phase, any prisoner who sees a flash becomes active and remains active for the rest of the phase.
+\end{itemize}
+
+The decay phase lasts $2^k$ days:
+\begin{itemize}
+    \item Prisoners keep their status from the growth phase.
+    \item If a prisoner sees no flash on a given day, they become inactive and remain so for the rest of the phase.
+\end{itemize}
+
+At the end of round $k$, either all prisoners are active or all are inactive. If all are active, then $n \le 2^k$.
+\end{lemma}
+
+\begin{proof}
+Consider the number of active prisoners at the end of the growth phase. Each active prisoner can activate at most one other prisoner per day; thus the number of active prisoners can at most double each day. Since the phase lasts $k$ days, there are at most $2^k$ active prisoners at the end.
+
+Now consider the decay phase.
+
+\emph{Case 1:} all prisoners are active at the end of the growth phase. Then we immediately have $n \le 2^k$, and no one ever becomes inactive.
+
+\emph{Case 2:} at least one prisoner is inactive at the end of the growth phase. Then there exists a boundary between active and inactive prisoners. Each day, this boundary reduces the number of active prisoners by at least one. Since there are at most $2^k$ active prisoners, after $2^k$ days all prisoners become inactive.
+
+Thus, in all cases, at the end of round $k$, the system is either fully active or fully inactive.
+\end{proof}
+
+\begin{remark}
+This process necessarily terminates: during round $k$, there are at least $k$ active prisoners at the end of the growth phase, so termination occurs by round $n$.
+\end{remark}
+
+The core mechanism relies on what we call an \emph{announcement}.
+
+\begin{definition}[Announcement]
+For a predicate $P$, an announcement is a procedure that publicly reveals whether at least one prisoner satisfies $P$.
+
+The announcement phase lasts $B$ days, where $B$ is an upper bound on $n$.
+
+\begin{itemize}
+    \item Any prisoner satisfying $P$ remains active.
+    \item All others become active upon seeing a flash and remain active thereafter.
+\end{itemize}
+
+At the end, either all prisoners are active (if $P$ holds for someone), or all are inactive.
+\end{definition}
+
+\paragraph{Randomized strategy.}
+We assign labels $1$ to $n$ progressively. At any time, labels $1$ to $d$ are assigned.
+
+\begin{enumerate}
+    \item \textbf{Announcement phase ($B$ days):} check whether there exists an unlabelled prisoner. If none exist, $n$ is known.
+
+    \item \textbf{Selection day:} each labelled prisoner flips a coin; heads means activating their switch. Those who see a flash are candidates.
+
+    \item \textbf{Counting phase ($dB$ days):} each labelled prisoner announces whether they saw heads, allowing everyone to count candidates.
+
+    \item \textbf{Final announcement ($B$ days):} if exactly one unlabelled candidate exists, they receive label $d+1$.
+\end{enumerate}
+
+Repeating this process eventually labels all prisoners almost surely.
+
+A Python simulation is provided in the accompanying code.
+
+\item We first establish an upper bound $B$ on $n$, then iteratively refine a partition $\mathcal{S}=(S_1,\dots,S_k)$ known to all prisoners.
+
+Initially $S_1=\{\text{captain}\}$ and $S_2=\{\text{others}\}$.
+
+The refinement procedure repeatedly splits sets using visibility patterns of light flashes:
+\begin{enumerate}
+  \item Activate subsets and observe resulting flash set $T$.
+  \item Use announcements to determine whether each $S_i$ intersects $T$ or not.
+  \item If a set is split by $T$, replace it by the two intersections.
+\end{enumerate}
+
+If no split occurs, the system yields linear constraints on sizes $x_i=|S_i|$, derived from observed patterns.
+
+Because the graph is strongly connected, these constraints uniquely determine all $x_i$, hence $n=\sum_i x_i$.
+
+\item We extend the bound argument to directed strongly connected graphs.
+
+A key lemma shows that the number of reachable prisoners after $t$ steps is at most $t!$.
+
+We then bound fan-out degrees via repeated announcements, allowing us to classify each prisoner by:
+\begin{itemize}
+  \item number of switches they activated,
+  \item number of flashes they observed.
+\end{itemize}
+
+Partition refinement yields a system of equations whose unique solution gives the sizes of all classes, hence $n$.
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+This puzzle is known in the literature as “The Cyclic Prisoners”. It was first published with a full solution by Peter Winkler \cite{winkler2017cyclic}. Winkler attributes the original idea to Nathan Bowler (Universität Hamburg). The problem has also circulated widely online, including on StackExchange \cite{circular_prison_stackexchange}.
+
+It belongs to the broader study of anonymous distributed systems, where identical agents must coordinate under symmetry and adversarial rearrangements. This area has been extensively studied in distributed computing, notably in work by Angluin, Fich, and Peleg.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

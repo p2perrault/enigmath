@@ -1,0 +1,333 @@
+%informatique
+%graphe
+\mysection{La prison circulaire de taille inconnue}{Enigmath}{7 janvier 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Vous avez été enfermés dans une prison formant un anneau parfait de $n$ cellules (vous ne connaissez pas $n$), toutes identiques, isolées, et chacune contenant exactement un prisonnier.
+Dans chaque cellule se trouvent un interrupteur et une ampoule, mais le câblage a été manifestement conçu par un ingénieur fou.
+Si, à midi pile, l’interrupteur d'une cellule est en position "on", alors l’ampoule de la cellule voisine (dans le sens horaire) émet un bref flash. Sinon, la lampe reste éteinte.
+
+Afin d’empêcher toute forme de communication, chaque nuit à minuit, le gardien diffuse du gaz anesthésiant dans tout l’anneau, remet tous les interrupteurs sur "off", et réarrange les prisonniers comme bon lui semble (une personne par cellule).
+
+Un jour, le gardien entre dans votre cellule et vous lance un défi. Pour gagner votre liberté --- et celle de tous les autres --- une seule règle :
+à n’importe quel moment, n’importe quel prisonnier peut crier "Nous sommes $n$ prisonniers !"
+S’il dit vrai : tout le monde est libre.
+S’il se trompe : tout le monde est exécuté.
+
+Le gardien vous autorise à envoyer un unique message écrit à tous les autres prisonniers, dans lequel vous pouvez expliquer les règles et proposer un plan. Eux n’ont pas le droit de répondre.
+Naturellement, le gardien lira soigneusement votre note... et ensuite, il mélangera les prisonniers autant que nécessaire pour tenter de faire échouer votre stratégie.
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{2.2}{0} On admet que les prisonniers peuvent lancer des pièces, ce qui leur permet de prendre des décisions aléatoires que le gardien ne peut pas prévoir, même s’il connaît leur stratégie. Décrivez une stratégie permettant aux prisonniers de déterminer $n$ (presque sûrement).
+\item\indicators{2.9}{0} Donnez une solution qui n’utilise aucune forme d’aléatoire et qui garantit d’aboutir en un nombre déterminé de jours.
+\item\indicators{3.0}{0} On suppose que la prison n’est plus circulaire, mais forme un graphe orienté fortement connexe, chaque cellule contenant au moins un interrupteur et une lumière, et chaque lumière étant contrôlée par exactement un interrupteur situé dans une autre cellule. Décrivez une stratégie permettant aux prisonniers de déterminer $n$.
+\end{enumerate}
+
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Il est crucial que vous soyez désigné(e) par le gardien, car cela rompt la symétrie entre vous et les autres, vous permettant ainsi d'agir comme le/la capitaine du groupe.
+\begin{lemma}[Recherche d'une borne supérieure]
+Nous effectuons une suite de tours (tour~1, tour~2, etc.),
+chaque tour étant composé d’une phase de \emph{croissance} et d’une phase
+de \emph{décroissance}. Au sein d’un tour, les prisonniers sont soit
+\emph{actifs} (ils actionneront leur interrupteur ce jour-là), soit
+\emph{inactifs} (ils ne l’actionneront pas).
+
+La phase de croissance du tour $k$ dure $k$ jours :
+\begin{itemize}
+    \item Au début de cette phase, le capitaine commence actif, et tous les autres
+          commencent inactifs.
+    \item Pendant cette phase, tout prisonnier qui voit un flash de lumière
+          devient actif, et le reste pour toute la durée de la phase.
+\end{itemize}
+
+La phase de décroissance du tour $k$ dure $2^k$ jours :
+\begin{itemize}
+    \item Au début de cette phase, les prisonniers conservent leur statut (actif
+          ou inactif) obtenu à la fin de la phase de croissance.
+    \item Si un prisonnier ne voit aucun flash de lumière, il devient
+          immédiatement inactif et le reste pour toute la phase.
+\end{itemize}
+À la fin d'un tour $k$, soit tous les prisonniers sont actifs, soit tous sont inactifs.
+Si tous sont actifs, alors $n \le 2^{k}$.
+\end{lemma}
+
+\begin{proof}
+Considérons d'abord le nombre de prisonniers actifs à la fin de la phase de croissance.
+Chaque prisonnier actif ne peut activer qu'un seul autre prisonnier par jour ; ainsi,
+le nombre de prisonniers actifs peut au plus doubler chaque jour. Comme la phase
+de croissance dure $k$ jours, on en déduit qu'il y a au plus $2^{k}$ prisonniers
+actifs à son terme.
+
+Examinons maintenant la phase de décroissance.  
+
+\emph{Cas 1 :} tous les prisonniers sont actifs à la fin de la phase de croissance (dans ce cas, on obtient
+immédiatement l'inégalité $n \le 2^{k}$).  
+Alors chacun actionne son interrupteur chaque jour ; personne ne devient inactif,
+et le tour se termine avec tout le monde encore actif.
+
+\emph{Cas 2 :} au moins un prisonnier est inactif à la fin de la phase de croissance.  
+Alors il existe une frontière entre un prisonnier actif et un prisonnier inactif.
+Chaque jour, cette frontière fait décroître le nombre de prisonniers actifs d'au
+moins un. Puisqu'il y avait initialement au plus $2^{k}$ prisonniers actifs,
+après $2^k$ jours tous les prisonniers seront devenus inactifs.
+
+Ainsi, dans tous les cas, à la fin du tour $k$, l'ensemble des prisonniers est
+soit entièrement actif, soit entièrement inactif.
+\end{proof}
+
+\begin{remark}
+Ce processus termine nécessairement : lors du $k$-ième tour, il existe au moins
+$k$ prisonniers actifs à la fin de la phase de croissance, et donc, au plus, le
+processus s'achève au tour $n$.
+\end{remark}
+    
+Le mécanisme fondamental des solutions repose sur ce que nous appellerons une \emph{annonce}.
+
+\begin{definition}[Annonce]
+Pour un prédicat $P$, une annonce pour $P$ est une procédure qui rend publique et connue de tous l’information suivante : existe-t-il au moins un prisonnier satisfaisant $P$ ?
+
+La période d’annonce dure $B$ jours, où $B$ est une borne supérieure sur le nombre de prisonniers.
+
+\begin{itemize}
+    \item Tout prisonnier qui satisfait $P$ reste toujours actif (il actionne toujours son interrupteur).
+    \item Les autres prisonniers deviennent actifs dès qu’ils voient un flash, et restent actifs par la suite.
+\end{itemize}
+
+À la fin de la période d’annonce, si au moins un prisonnier satisfait $P$, alors tous les prisonniers sont actifs ; sinon, tous sont inactifs.  
+Ainsi, le fait qu’un prisonnier satisfasse ou non $P$ devient une information publique et connue de tous.
+\end{definition}
+
+\paragraph{Stratégie s’appuyant sur l’aléatoire.}
+Le but est d’assigner à chaque prisonnier un numéro de $1$ à $n$.  
+À chaque instant, les numéros $1$ à $d$ sont déjà attribués, et $d$ est connu de tous.  
+Le capitaine commence avec le numéro $1$, et tous les autres prisonniers sont initialement non numérotés (c’est-à-dire $d=1$).
+On répète la séquence suivante :
+
+\begin{enumerate}
+    \item \textbf{Phase d’annonce (B jours) :}  
+    Effectuer une annonce pour "est non numéroté".  
+    \begin{itemize}
+        \item Si le résultat est négatif, alors tous les prisonniers sont numérotés et chacun connaît $n$ ; la procédure s’arrête.
+        \item Sinon, poursuivre.
+    \end{itemize}
+
+    \item \textbf{Jour de sélection des candidats (1 jour) :}  
+    Ce jour est crucial.  
+    \begin{itemize}
+        \item Chaque prisonnier numéroté lance simultanément une pièce.  
+        \item S’il obtient pile, il actionne son interrupteur aujourd’hui ; sinon, il ne le fait pas.  
+        \item Les prisonniers non numérotés ne touchent pas à leur interrupteur.  
+        \item Tout prisonnier qui voit un flash aujourd’hui est appelé \emph{candidat}.
+    \end{itemize}
+
+    \item \textbf{Phase de comptage des candidats ($d \cdot B$ jours) :}  
+    Pour chaque $i$ de $1$ à $d$, le prisonnier portant le numéro $i$ effectue une annonce pour "a tiré pile".  
+    Après cette phase, tous les prisonniers savent exactement combien de piles ont été obtenues, c’est-à-dire combien de candidats il y a.
+
+    \item \textbf{Annonce finale (B jours) :}  
+    Une annonce est faite pour "est candidat non numéroté".  
+    \begin{itemize}
+        \item Si cette annonce est positive et qu’un seul "pile" a été tirée, alors il existe un unique candidat non numéroté.  
+        \item Ce candidat s’attribue le numéro $d+1$, et tous les prisonniers incrémentent $d$.
+    \end{itemize}
+\end{enumerate}
+
+Répété suffisamment de fois, ce procédé termine presque sûrement.  
+Par exemple, pour numéroter le dernier prisonnier, tous les prisonniers numérotés doivent tirer face, sauf celui adjacent au prisonnier non numéroté. Cela est peu probable mais finit par se produire. La même logique s’applique à toutes les étapes précédentes pour numéroter un prisonnier.
+
+Le gardien peut réarranger les prisonniers comme il le souhaite, mais comme chaque prisonnier numéroté est capable de nommer un candidat, ses actions ne peuvent pas empêcher la procédure de réussir. Sans recours à l’aléatoire, le gardien peut anticiper quel prisonnier tentera de nommer un nouveau candidat et agir pour l’en empêcher.
+
+On peut utiliser le code Python suivant pour simuler la stratégie.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+\item On commence par établir une borne supérieure $B$ sur $n$ (comme pour la première question). Ensuite on travaille par partitions itératives des prisonniers.
+ À tout instant, on dispose d’une partition connue $\mathcal S=(S_1,\dots,S_k)$ telle que chaque prisonnier connaît son indice $j$ ($\text{prisonnier}\in S_j$) et tous connaissent $k$. 
+Initialement $S_1=\{\text{capitaine}\}$ et $S_2=\{\text{autres}\}$.
+
+\medskip
+
+\noindent La procédure de raffinement consiste à « couper » les $S_j$ :
+\begin{enumerate}
+  \item Pour chaque sous-ensemble $I \subset \{1,\dots,k\}$ non trivial ($I\neq\varnothing$ et $I\neq \{1,\dots,k\}$), tous les prisonniers de $\bigcup_{i\in I} S_i$ allument leur lumière pendant 1 jour. Notons $T$ l’ensemble des prisonniers ayant vu la lumière.
+  \item Pour chaque $i=1,\dots,k$, on effectue deux annonces de $B$ jours chacune : 
+    \begin{itemize}
+      \item annonce pour la propriété $S_i \cap T \neq \varnothing$ ;
+      \item annonce pour la propriété $S_i \setminus T \neq \varnothing$.
+    \end{itemize}
+  \item Si $S_i$ est coupé ($S_i \cap T \neq \varnothing$ et $S_i \setminus T \neq \varnothing$), on remplace $S_i$ par $S_i \cap T$ et on ajoute $S_i \setminus T$ comme nouvelle classe. On interrompt et recommence la procédure avec la nouvelle partition.
+  \item Si aucune classe n’est coupée, l’état atteint permet de déduire les tailles des classes.
+\end{enumerate}
+
+Pour montrer ce dernier point, fixons l'un des sous-ensembles $I$. Comme $k$ n'a pas augmenté lors de la dernière tentative, nous savons que $T$ n'a pas pu découper l'un des $S_i$ cette fois-ci. Autrement dit, pour tout $i$, soit tous les prisonniers de $S_i$ ont vu une lumière, soit aucun n'en a vu. 
+
+Notons $I'$ l'ensemble des indices $j$ tels que les prisonniers de $S_j$ ont vu une lumière. Comme le nombre de prisonniers voyant une lumière doit être égal au nombre de prisonniers ayant actionné l'interrupteur, nous obtenons l'équation :
+\[
+|T|=\sum_{i \in I} |S_i| \;=\; \sum_{j \in I'} |S_j|.
+\]
+
+Remarquons que $I'$ ne peut pas être un sous-ensemble de $I$. En effet, la structure circulaire de la prison implique que, sauf lorsque $I$ est l'ensemble total ou l'ensemble vide, il doit exister au moins un prisonnier hors de $I$ qui voit une lumière, ce qui exclut de tels cas dans la procédure.
+
+En posant $x_i = |S_i|$, nous obtenons ainsi un système d'équations portant sur les variables $x_1, \ldots, x_k$. Fait important : les prisonniers connaissent également ces équations. Grâce aux annonces effectuées lors des tentatives de découpage par $T$, ils savent si $S_j \cap T$ ou $S_j \setminus T$ est vide, ce qui leur permet de déterminer $I'$ (ils connaissent aussi $I$, puisqu'ils s'accordent tous sur l'ordre d'itération).
+
+Enfin, ils savent que $S_1$ contient uniquement le capitaine, et donc
+\[
+x_1 = 1.
+\]
+
+
+\begin{lemma}
+Sous ces contraintes, il existe exactement une unique solution. Une fois celle-ci déterminée, les prisonniers connaissent alors la taille exacte de chaque sous-ensemble. Ils peuvent donc gagner en déduisant simplement que 
+\[
+n = \sum_i x_i.
+\]
+\end{lemma}
+
+\begin{proof}
+Soient $x_1,\ldots,x_k$ et $y_1,\ldots,y_k$ deux solutions satisfaisant les contraintes. 
+Posons
+\[
+r \;=\; \min_i \frac{y_i}{x_i},
+\qquad
+z_i \;=\; y_i - r x_i.
+\]
+
+Observons les trois faits suivants :
+\begin{itemize}
+    \item Chaque $z_i \ge 0$, puisque $r \le \frac{y_i}{x_i}$.
+    \item Il existe au moins un indice $i$ tel que $z_i = 0$, car $r = \frac{y_i}{x_i}$ pour au moins un $i$.
+    \item Les $z_i$ constituent également une solution, puisqu'ils sont une combinaison linéaire de solutions.
+\end{itemize}
+
+Supposons par contradiction que certains $z_i$ soient non nuls.  
+Soit 
+\[
+Z = \{\, i \mid z_i = 0 \,\},
+\]
+qui n'est pas, par hypothèse, l'ensemble complet des indices. Considérons maintenant l’équation associée au sous-ensemble $Z$.  
+Il existe un sous-ensemble $Z' \not\subseteq Z$ tel que
+\[
+\sum_{i \in Z} z_i \;=\; \sum_{j \in Z'} z_j.
+\]
+
+Le membre de gauche vaut zéro par définition de $Z$.  
+Le membre de droite comporte au moins un terme $z_j > 0$ puisque $Z' \setminus Z$ est non vide et que tous les $z_j$ sont positifs ou nuls.  
+On obtient donc une contradiction.
+Ainsi, tous les $z_i$ sont nuls, ce qui implique
+\[
+y_i = r x_i \qquad \text{pour tout } i.
+\]
+Comme $x_1 = y_1 = 1$, on en déduit $r = 1$, puis $y_i = x_i$ pour tout $i$.  
+Les deux solutions sont donc identiques.
+\end{proof}
+
+\medskip
+
+\noindent {\bf Complexité temporelle.} 
+Le processus doit finir par s'arrêter, car dans le pire des cas on a $k = n$ et tous les sous-ensembles sont de taille $1$. On peut exécuter la procédure au plus $n-2$ fois avant que tous les sous-ensembles ne soient réduits à des singletons. Il faudra parcourir au plus $2^{n}-2$ sous-ensembles, chacun nécessitant $2B + 1\leq 2^{n+1}+1$ jours. On obtient alors
+\(
+(n-2)\, (2^{n}-2)\, (2^{n+1} + 1) 
+\)
+jours.
+
+On peut modifier la classe \texttt{Prisoner} du code Python précédent comme suit pour implémenter la stratégie.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2.py}
+    
+    
+\item On peut établir une borne supérieure $B$ sur $n$ de la même manière que précédemment.
+
+\begin{lemma}
+On peut contrôler la procédure de façon que, le jour \(t\), chaque prisonnier ayant «\,déjà vu\,» la lumière effectue au plus \(t-1\) transmissions.
+On note \(S_t\) le nombre de prisonniers (distincts) ayant vu la lumière à la fin du jour \(t\) (le capitaine étant considéré comme un prisonnier qui a «\,vu\,» la lumière dès le premier jour, i.e.\ \(S_1=1\)).
+Le nombre de prisonniers pouvant avoir vu la lumière après \(t\) jours de propagation est borné par \(t!\).
+\end{lemma}
+
+\begin{proof}
+On a
+  \[
+  \text{nombre de nouveaux prisonniers atteignables le jour } t \le S_{t-1}\cdot (t-1).
+  \]
+  Ainsi,
+  \[
+  S_t \le S_{t-1} + S_{t-1}\cdot (t-1) = S_{t-1}\cdot t \le \dots \le t!.
+  \]
+\end{proof}
+
+Les prisonniers déterminent
+une borne supérieure \(M\) sur le nombre maximal d'interrupteurs et \(L\) sur le nombre maximal
+de lumières qu’une cellule peut contenir. Pour cela, ils effectuent, pour tout
+\(x = 1,2,\dots\), des annonces successives :
+
+\[
+\text{``As-tu plus de \(x\) interrupteurs ?''}
+\qquad\text{et}\qquad
+\text{``As-tu plus de \(x\) ampoules ?''}
+\]
+
+Initialement, \(k=2\), \(S_1=\{\text{capitaine}\}\) et \(S_2=\{\text{autres}\}\).
+
+\begin{enumerate}
+  \item \textbf{Allumage massif.}  
+        Tous les prisonniers appartenant à 
+        \(\bigcup_{i\in I} S_i\) allument \emph{tous} leurs interrupteurs pendant une journée.  
+        On note \(T_{m,\ell}\) l'ensemble des prisonniers ayant allumé exactement \(m\) interrupteurs et vu exactement \(\ell\) lumières.  
+        
+  \item \textbf{Annonce du nombre de lumières vues et du nombre d’interrupteurs utilisés.}  
+        Pour chaque \(i=1,\dots,k\), \(m=1,\dots,M\) et \(\ell=0,\dots,L\), on effectue l'annonce :
+        \[
+        \text{``As-tu vu exactement \(\ell\) lumières et allumé exactement \(m\) interrupteurs en étant dans \(S_i\) ?''}
+        \]
+
+  \item \textbf{Découpage.}  
+        Si \(S_i\) est coupé pour un couple \((m,\ell)\) (i.e.\ \(S_i \cap T_{m,\ell} \neq \varnothing\) et \(S_i \setminus T_{m,\ell} \neq \varnothing\)),  
+        on remplace \(S_i\) par \(S_i \cap T_{m,\ell}\) et on ajoute \(S_i \setminus T_{m,\ell}\) comme nouvelle classe.  
+        On interrompt alors et on recommence la procédure avec la nouvelle partition.
+
+  \item \textbf{Équation obtenue.}  
+        Si aucune classe n’est coupée, notons \(I'_{m,\ell}\) l'ensemble des indices \(j\) tels que les prisonniers de \(S_j\) ont allumé exactement \(m\) interrupteurs et vu exactement \(\ell\) lumières.  
+        Les prisonniers savent si \(S_j\cap T_{m,\ell}\) ou \(S_j\setminus T_{m,\ell}\) est vide, et connaissent donc \(I'_{m,\ell}\).  
+
+        Pour chaque \(j\), on note \(m_j,\ell_j\) tels que \(S_j\cap T_{m_j,\ell_j} = S_j\).  
+        On obtient alors, avec \(x_i = |S_i|\),
+        \[
+        \sum_{i\in I} x_i \cdot m_i \;=\; \sum_{m,\ell}\;\sum_{j\in I'_{m,\ell}} x_j \cdot \ell.
+        \]
+
+        Comme le graphe est fortement connexe, la solution \((x_i)_i\) est unique (car en ayant allumé tous les interrupteurs de \(\bigcup_{i\in I} S_i\), au moins une lumière s’allume dans \(\bigcup_{i\notin I} S_i\)), et  
+        \[
+        n=\sum_i x_i
+        \]
+        est alors connu de tous les prisonniers.
+\end{enumerate}
+
+
+
+
+
+
+\end{enumerate}
+\subsection*{Notes et références}
+Cette énigme est connue dans la littérature mathématique sous le nom de "The Cyclic Prisoners" (Les prisonniers cycliques). Elle a été publiée pour la première fois (avec sa solution complète) par Peter Winkler \cite{winkler2017cyclic}. Winkler retrace également la provenance de cette énigme : Nathan Bowler de l'Universität Hamburg est crédité comme l'auteur original de cette énigme des prisonniers. Cette énigme a aussi largement circulé sur Internet. Avant et après sa publication officielle, on la retrouve sur des forums de logique, des blogs de mathématiques récréatives et surtout dans des discussions sur StackExchange \cite{circular_prison_stackexchange}, où elle a gagné en popularité. L’énigme de la prison circulaire s’inscrit dans le cadre des réseaux distribués anonymes, un domaine où des agents identiques tentent de se coordonner malgré une symétrie parfaite et un adversaire puissant. Ce type de problème a été largement étudié dans l’algorithmique distribuée, notamment dans les travaux de Angluin, Fich ou Peleg.
+%\href{https://interstices.info/lincroyable-probleme-de-freudenthal/}{un article sur ce genre de problème}. D'ailleurs on pourrait rajouter celle des cocus de Bagdad. D'ailleurs cet page web est sympa, on pourra copier le style. 
+
+%Dans cette ref, ya "la somme des diviseurs" qui est facile et nice. 
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

@@ -1,0 +1,103 @@
+% epistemic logic
+% arithmetic
+\mysection{24 Hours of Reflection}{Enigmath}{February 17, 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+We choose five numbers $a,b,c,d,e$ such that:
+$1 \le a < b < c < d < e \le 10$. 
+We then communicate:
+
+\begin{itemize}
+    \item to Simon: the sum $a+b+c+d+e$;
+    \item to Pierre: the product $abcde$;
+    \item to Clémence: the sum of squares $a^2+b^2+c^2+d^2+e^2$;
+    \item to Valère: the quantity $(a+b+c)(d+e)$.
+\end{itemize}
+
+After one hour of thinking, they simultaneously declare:
+“I do not know the five numbers.”
+
+After a second hour of thinking, they again simultaneously declare:
+“I do not know the five numbers.”
+
+...
+
+After a twenty-third hour of thinking, they still simultaneously declare:
+“I do not know the five numbers.”
+
+After a twenty-fourth hour of thinking, they all exclaim at the same time:
+“This time, I have found it!”
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{0.9}{1.4} Find the five numbers $a,b,c,d,e$.
+\item\indicators{0.9}{1.4} If we modify the constraint to 
+$1 \le a < b < c < d < e \le 8$, how many hours of reasoning are required for them to find the solution?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item The solution is $(a,b,c,d,e)=(2,5,6,7,8)$. The following Python code can be used to show this.
+    
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+\item Running the algorithm from the previous question with the following code shows that they need 3 hours of reasoning.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2.py}
+    
+\end{enumerate}
+
+\subsection*{Notes and references}
+The website \texttt{www.mathpuzzle.com} presents an elaborate variant of the Freudenthal puzzle \cite{freudenthal1969problem, freudenthal1970solution}, designed by Robert Kraus. 
+It involves three people and four secret digits. Whenever multiple participants make a statement, 
+it is assumed that they speak simultaneously: information revealed by one does not affect the statements of the others.
+
+The professor tells Peter, Quinn, and Vince: I have secretly chosen four digits $a, b, c, d$ such that 
+$1 \le a < b < c < d \le 9$. I communicated their product $p = abcd$ to Peter, the sum of their squares 
+$q = a^2 + b^2 + c^2 + d^2$ to Quinn, and the value $v = ab + cd$ to Vince.
+
+The steps are as follows:
+\begin{enumerate}
+  \item Peter, Quinn, and Vince say: “I do not know the digits.”
+  \item Peter, Quinn, and Vince say: “I still do not know the digits.”
+  \item Peter, Quinn, and Vince say: “I still do not know the digits.”
+  \item Peter, Quinn, and Vince say: “Ah! Now I know the digits.” 
+\end{enumerate}
+
+The initial set $Q_0$ contains the 126 possible quadruples $(a, b, c, d)$. 
+After progressive elimination through the first three statements, we obtain the set $Q_3$ of 7 quadruples listed in the following table:
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$abcd$ & $p$ & $q$ & $v$ \\ \hline
+1456 & 120 & 78 & 34 \\
+1467 & 168 & 102 & 46 \\
+1678 & 336 & 150 & 62 \\
+2347 & 168 & 78 & 34 \\
+2358 & 240 & 102 & 46 \\
+2378 & 336 & 126 & 62 \\
+3479 & 756 & 155 & 75
+\end{tabular}
+\end{center}
+
+Vince’s fourth statement implies $v = 75$, which, together with $p = 756$ and $q = 155$, determines 
+the unique solution $(a, b, c, d) = (3, 4, 7, 9)$.
+
+The version presented here corresponds to the generalization developed by Axel Born, Kor Hurkens, and Gerhard Woeginger \cite{born2007freudenthal}, involving four people and five secret numbers.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

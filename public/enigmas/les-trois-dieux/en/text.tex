@@ -1,0 +1,123 @@
+%logic
+\mysection{The Three Gods}{Enigmath}{7 January 2026}
+
+\newtheorem*{lqi}{Lemma of the Included Question}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+You are faced with three gods: Truth, who always tells the truth; Lie, who always lies; and Random, who answers randomly by flipping a coin to decide whether to answer truthfully or falsely.
+
+Your goal is to determine the identity of each god. The gods are indistinguishable in appearance. You may ask a total of three yes/no questions (you may question the same god multiple times). Each question must be answerable by “yes” or “no”. Later questions may depend on earlier answers.
+
+The gods understand French but respond in their own language using “da” or “ja”, and you do not know which word means yes or no. Moreover, each god knows the identities of the others and can anticipate Random’s answers before they are given.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.9}{0} What three questions allow you to determine with certainty the identity of each god?
+
+\item\indicators{0.5}{0} Show that it is impossible to determine the identities with certainty using only two questions, even if the meanings of “da” and “ja” are known.
+
+\item\indicators{2.5}{0} Assuming you may exploit the inability of Truth and Lie to consistently answer certain self-referential questions, identify all three gods with certainty using only two questions.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item
+We first use the following lemma, obtained by analyzing the 8 possible cases.
+
+\begin{lqi*}
+For any yes/no question $Q$, define
+\[
+F(Q) \triangleq \text{“If I asked you } Q, \text{ would you say ‘ja’?”}
+\]
+Then, if $F(Q)$ is asked to either Truth or Lie, the answer is:
+\begin{itemize}
+\item “ja” if the correct answer to $Q$ is yes,
+\item “da” if the correct answer to $Q$ is no.
+\end{itemize}
+\end{lqi*}
+
+Let $A$, $B$, and $C$ denote the three gods.
+
+\begin{itemize}
+    \item Ask $B$ the question:
+    \[
+    F(\text{“Is $A$ Random?”}).
+    \]
+    If $B$ answers “ja”, then either $B$ is Random or $A$ is Random. In both cases, $C$ is not Random. If $B$ answers “da”, then either $B$ is Random or $A$ is not Random; in both cases, $A$ is not Random.
+
+    \item Ask the god known to be non-Random (either $A$ or $C$):
+    \[
+    F(\text{“Are you Truth?”}).
+    \]
+    If the answer is “ja”, the god is Truth; otherwise, Lie.
+
+    \item Ask the same god:
+    \[
+    F(\text{“Is $B$ Random?”}).
+    \]
+    This determines whether $B$ is Random, and by elimination the identities of all three gods follow.
+\end{itemize}
+
+\item There are $3! = 6$ possible assignments of the gods. Identifying the correct one requires
+\[
+\log_2(6) \approx 2.585
+\]
+bits of information.
+
+Each yes/no question provides at most one bit of information. Therefore, two questions provide at most 2 bits, which is insufficient to distinguish among 6 cases. Hence, certainty is impossible with only two questions.
+
+\item We now allow self-referential questions that Truth and Lie may be unable to answer.
+
+\begin{itemize}
+    \item Ask A the following question (1):
+    \begin{align*}
+    F(
+    \text{\og Is it true that }
+    &
+    \text{\og B is not Random and you are Lie, or}\\
+    &\text{\og B is Random and you would answer ‘da’ to question (1)\fg ?\fg})
+    \end{align*}
+
+    \begin{itemize}
+        \item If A cannot answer, then B is Random.
+        \item If A answers “ja”, then either A is Random, or A is Lie and B is Truth.
+        \item If A answers “da”, then either A is Random, or A is Truth and B is Lie.
+    \end{itemize}
+
+    Thus, after question (1), we know that at least one of A or B is not Random.
+
+    \item Ask question (2) to a god known to be non-Random:
+    \begin{align*}
+    F(
+    \text{\og Is it true that }
+    &
+    \text{\og C is not Random and you are Lie, or}\\
+    &\text{\og C is Random and you would answer ‘da’ to question (2)\fg ?\fg})
+    \end{align*}
+
+    \begin{itemize}
+        \item If the god cannot answer, then C is Random, and the identities of A and B follow from (1).
+        \item If the answer is “ja”, then C is not Random; the interrogated god is Lie, so C is Truth.
+        \item If the answer is “da”, then C is not Random; the interrogated god is Truth, so C is Lie.
+    \end{itemize}
+\end{itemize}
+
+Thus, the identities of Truth, Lie, and Random are determined with only two questions.
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+The puzzle \emph{The Hardest Logic Puzzle Ever} was introduced by philosopher George Boolos in \emph{La Repubblica} under the Italian title \emph{L'indovinello più difficile del mondo}, and later published in English under its current name \cite{boolos1996hardest}. It was inspired by the work of Raymond Smullyan.
+
+The solution to the three-question version presented in Question 1 is due to T. S. Roberts \cite{roberts2001some}. In Boolos’ original formulation, the Random god answers either truthfully or falsely in a fixed but unknown way. Brian and Landon Rabern later observed that the structure of the problem allows a simpler analysis under equivalent reformulations \cite{rabern2008simple}.
+
+The two-question self-referential variant in Question 3 is inspired by \cite{uzquiano2010solve}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

@@ -1,0 +1,8 @@
+2.1
+0
+The Devil’s Chessboard
+Enigmath
+January 7, 2026
+computer science
+logic
+graph theory

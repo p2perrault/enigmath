@@ -1,0 +1,68 @@
+%logic
+%combinatorics
+\mysection{The Hat Problem}{Enigmath}{24 February 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+Consider the following game: $n$ players face the devil.  
+The devil places on each player’s head a hat labelled with an integer between $0$ and $n-1$. The numbers may repeat.
+
+Each player can observe all other players’ hats, except their own, and no communication is allowed.
+
+Before the game begins, the players may agree on a common strategy. Then, each player must privately guess the number written on their own hat.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.1}{0.0} Assume the players win if \emph{at least one} player correctly guesses the number on their own hat.  
+Find a strategy that guarantees this victory.
+
+\item\indicators{1.9}{0.0} Can we show that, if hats can take $k$ distinct values, there exists a strategy guaranteeing at least $\left\lfloor \frac{n}{k} \right\rfloor$ correct answers? Is this strategy optimal?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Consider the case of $2$ players.  
+A winning strategy is for the first player to announce the number on the second player’s hat, and for the second player to announce $1$ minus the number on the first player’s hat.  
+If both players wear the same number, the first player is correct.  
+If they wear different numbers, the second player is correct.
+
+In the general case of $n$ players, the $i$-th player can guess as if the sum of all hats (including their own) were congruent to $i \pmod{n}$. In other words, they announce $i$ minus the sum of the other hats modulo $n$.  
+If the actual sum of all hats is $s \pmod{n}$, then player $s$ is correct.
+
+\item We first describe a strategy. Number the players from $1$ to $n$ and the possible hat values from $1$ to $k$.  
+The $i$-th player assumes that the sum of all hats (including their own) is congruent to $i \pmod{k}$, and announces the value that makes this congruence hold.
+
+With this strategy, at least $\left\lfloor \frac{n}{k} \right\rfloor$ players are correct. Indeed, if the actual sum of the hats is congruent to $s \pmod{k}$, then all players $i$ such that $i \equiv s \pmod{k}$ guess correctly. There are at least $\left\lfloor \frac{n}{k} \right\rfloor$ such players.
+
+We now show that this bound is optimal via an averaging argument.  
+Fix a player. For any fixed configuration of the other players’ hats, the player is in one of $k$ possible situations depending on their own hat value, and can be correct in exactly one of these cases.
+
+Since there are $k^{n-1}$ ways to assign hats to the other $n-1$ players, each player is correct in exactly $k^{n-1}$ configurations when considering all $k^n$ possible configurations of hats.
+
+Summing over all $n$ players, the total number of correct answers across all configurations is
+$
+n \, k^{\,n-1}.
+$
+
+Since there are $k^n$ configurations, the average number of correct answers per configuration is
+$
+\frac{n k^{\,n-1}}{k^{\,n}} = \frac{n}{k}.
+$
+
+It follows that there exists at least one configuration in which the number of correct answers is at most $\left\lfloor \frac{n}{k} \right\rfloor$. Therefore, no strategy can guarantee strictly more than $\left\lfloor \frac{n}{k} \right\rfloor$ correct answers in the worst case. The previous strategy is thus optimal.
+\end{enumerate}
+
+\subsection*{Notes and references}
+The hat problem, in its modern form, is a logical and combinatorial puzzle that has attracted interest from mathematicians and puzzle enthusiasts since the late 20th century.  
+It typically involves a group of players each wearing a hat of unknown color or number, which they cannot see, while observing all others. The goal is to deduce one’s own hat value using a shared pre-agreed strategy, without any communication once the game begins.
+
+The problem was popularized in its mathematical form by Todd Ebert \cite{ebert1998applications} in his 1998 PhD thesis, where he introduced a cooperative version of the game that has since been widely disseminated in courses and online discussions.  
+Since then, many variants have been studied, both in combinatorics—linking the problem to graph structures and error-correcting codes such as Hamming codes \cite{lenstra2002hats, butler2009hat}—and as recreational puzzles explored in mathematical puzzle literature \cite{brown2009dozen}.
+
+The hat problem strikingly illustrates how a seemingly simple constraint (not seeing one’s own hat) combined with no communication can still allow for clever strategies based on symmetry, modular arithmetic, or probabilistic arguments. It is now a classic example in cooperative logic problems.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

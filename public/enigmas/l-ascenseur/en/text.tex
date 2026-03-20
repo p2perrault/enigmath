@@ -1,0 +1,95 @@
+% arithmetic
+% number theory
+\mysection{The Elevator}{Enigmath}{March 17, 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+Suppose you are in a building with $N$ floors, where movement between floors $0,\dots,N-1$ is done using a rather unusual elevator. It has only two buttons: \emph{up} and \emph{down}.
+
+If the elevator is at floor $E$ and the \emph{up} button is pressed, it goes up by $8$ floors, provided that $E+8 \le N-1$. If the \emph{down} button is pressed, it goes down by $11$ floors, provided that $E-11 \ge 0$.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{0.9}{0} For $N=66$, show that one can go from floor $65$ to floor $0$.
+\item\indicators{1.1}{0} For $N=66$ and $E \in \{0,\dots,N-2\}$, show that one can go from floor $E$ to floor $E+1$.
+\item\indicators{1.4}{0} Can we determine the number of floors $N$ in this building, given that it is possible to move from any floor to any other, but that if the building had one fewer floor this would no longer be possible?
+\item\indicators{1.8}{0} An architect, interested in this concept, wishes to construct a building with $N=34$ floors equipped with such an elevator, but does not know which values to choose for the \emph{up} and \emph{down} buttons. They want:
+\begin{itemize}
+    \item every floor to be reachable,
+    \item every trajectory in the building to be finite, i.e., no visitor can move indefinitely without returning to the ground floor,
+    \item visitors to be able to travel a maximal distance before returning to the ground floor.
+\end{itemize}
+What values should be chosen? What is this maximal distance? Generalize the problem to an arbitrary number of floors.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item One can do:
+\[
+65 \rightarrow 54 \rightarrow 43 \rightarrow 32 \rightarrow 21 \rightarrow 10
+\rightarrow 18 \rightarrow 26 \rightarrow 34 \rightarrow 42 \rightarrow 50
+\rightarrow 58 \rightarrow 47 \rightarrow 55 \rightarrow 44 \rightarrow 33
+\rightarrow 22 \rightarrow 11 \rightarrow 0.
+\]
+
+\item One can do $10 \rightarrow 11$ using:
+\[
+10 \rightarrow 18 \rightarrow 26 \rightarrow 34 \rightarrow 42 \rightarrow 50
+\rightarrow 58 \rightarrow 47 \rightarrow 55 \rightarrow 44 \rightarrow 33
+\rightarrow 22 \rightarrow 11.
+\]
+One can also obtain $0 \rightarrow 1$, ..., $17 \rightarrow 18$ by shifting this sequence by $i$, with $i \in \{-10,\dots,7\}$. For $E \ge 18$, one can first go $E \rightarrow E - 11k \in \{0,\dots,10\}$, then use the previous argument to reach $E+1 - 8k' \in \{10,\dots,18\}$, and finally reach $E+1$.
+
+\item For $N=18$, one gets stuck at floor $10$, and for $N=19$ one can do:
+\[
+0 \rightarrow 8 \rightarrow 16 \rightarrow 5 \rightarrow 13 \rightarrow 2 \rightarrow 10 \rightarrow 18 \rightarrow 7 \rightarrow 15 \rightarrow 4 \rightarrow 12 \rightarrow 1 \rightarrow 9 \rightarrow 17 \rightarrow 6 \rightarrow 14 \rightarrow 3 \rightarrow 11 \rightarrow 0.
+\]
+
+\item In general, consider an elevator that goes up by $a$ floors and down by $b$ floors.  
+One can see directly that if $N \ge a+b+1$, then a visitor can stay indefinitely in the building before returning to floor $0$. Indeed, just before returning to $0$, they were at floor $b$, and could have gone up instead to reach $a+b \le N-1$.
+
+We now assume $N \le a+b$. A necessary condition to reach all floors is $\gcd(a,b)=1$. However, this is not sufficient: if $N \le a+b-1$, one gets stuck at floor $b-1$.
+
+If $\gcd(a,b)=1$ and $N = a+b$, then all floors are reachable and every path eventually returns to floor $0$. Let $E$ be any floor:
+\begin{itemize}
+    \item If $E \le N-1-a$, one can go up to $E+a$.
+    \item Otherwise, $E \ge N-a \ge b$ and one can go down to $E-b = E+a \pmod{N}$.
+\end{itemize}
+
+Thus, in all cases, one can move from $E$ to $E+a \pmod{N}$. Since $\gcd(a,b)=1$, this transformation generates all of $\{0,\dots,N-1\}$.
+
+The distance traveled before returning to $0$ is then:
+\[
+\sum_{i=0}^{b-1} a + \sum_{i=b}^{N-1} b = 2ab,
+\]
+which is maximal when $a$ and $b$ are as close as possible while remaining coprime.
+
+For example, for $N=34$, one finds $\{a,b\}=\{15,19\}$.
+\end{enumerate}
+
+\subsection*{Notes and references}
+The elevator motion can be modeled by integer combinations of the allowed moves: if $x$ is the number of “up” presses and $y$ the number of “down” presses, then the floor $c$ reached from the origin can be written as
+\[
+ax - by = c.
+\]
+This is a \emph{linear Diophantine equation} \cite{wikipedia_diophantine_equation} in $x$ and $y$, which admits an integer solution if and only if $\gcd(a,b)$ divides $c$. This classical result follows from Bézout’s identity \cite{wikipedia_bezout_identity} and is one of the foundations of elementary number theory.
+
+In the standard version of the puzzle, with $a=8$ and $b=11$, we have $\gcd(8,11)=1$, meaning that integer combinations of $8$ and $-11$ generate all integers. In other words, without boundary constraints, the elevator can reach all of $\mathbb{Z}$.
+
+However, introducing bounds fundamentally changes the problem: valid trajectories must stay within the building limits. This is closely related to classical objects in combinatorial number theory, in particular the \emph{Frobenius problem} (or \emph{coin problem}) \cite{wikipedia_coin_problem}, which studies which integers can be expressed as non-negative linear combinations of two given integers. For example, with generators $3$ and $5$, one obtains
+\[
+\langle 3,5\rangle = \{0,3,5,6,8,9,10,\dots\},
+\]
+which contains all sufficiently large integers. In general, if $m$ and $n$ are coprime, Sylvester showed in 1882 \cite{sylvester1882subvariants} that the largest non-representable integer of the form $mx+ny$ with $x,y \ge 0$ is $mn-m-n$.
+
+Such sets are called \emph{numerical semigroups} \cite{wikipedia_numerical_semigroup}. They are generated by positive integers $n_1,\dots,n_r$ and defined by
+\[
+S = \langle n_1,\dots,n_r \rangle = \{ a_1 n_1 + \cdots + a_r n_r \mid a_1,\dots,a_r \in \mathbb{N} \}.
+\]
+Introduced in the 19th century by Sylvester, these objects remain an active area of research today.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

@@ -1,0 +1,125 @@
+%probability
+%operations research
+%optimization
+\mysection{The Jackpot}{Enigmath}{7 January 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+You are taking part in a rather unusual lottery. There are $n$ scratch tickets, numbered from $1$ to $n$. Among them, exactly one ticket contains the \emph{jackpot}, while all the others yield nothing.
+
+Before purchasing ticket $i$, you can consult two pieces of information written on the back of the ticket:
+\begin{itemize}
+    \item the purchase cost $c_i$ of the ticket,
+    \item the probability $p_i$ that this ticket contains the jackpot.
+\end{itemize}
+
+You may buy and scratch tickets in any order you choose.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.5}{0} In which order should you buy and scratch the $n$ tickets in order to \emph{minimize the expected cost} of obtaining the jackpot?
+
+\item\indicators{2.4}{0} Assuming the same lottery is organized \textbf{every month}, what strategy should you adopt to minimize the expected cost before winning the jackpot at least once?
+
+\item\indicators{1.9}{0} If the jackpot is worth $g$, what strategy should you use to maximize the expected total gain?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Let $d(X,Y)$ denote the Euclidean distance between two points $X$ and $Y$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.7]
+
+% Unit circle
+\draw[thick] (0,0) circle (1);
+\def\px{0}
+\def\py{0.88}
+\def\ax{-0.8}
+\def\ay{-0.3}
+
+% Points
+\fill (0,0) circle (0.5pt) node[above] {$O$};
+\fill (\px,\py) circle (0.5pt) node[below] {$P$};
+\fill (\ax,\ay) circle (0.5pt) node[below] {$A$};
+
+% Segments
+\draw[dashed] (0,0) -- (\ax,\ay) node[midway,below] {$~~~~d(O,A)$};
+\draw[dashed] (\px,\py) -- (\ax,\ay) node[midway,above] {$d(P,A)~~~~~~~~$};
+
+\draw[red, thick]
+  plot[domain=0:360,samples=200]
+  ({0.5*sqrt((2-\py)^2 - \py^2)*cos(\x)},{\py/2+0.5*(2-\py)*sin(\x)});
+
+\end{tikzpicture}
+\end{center}
+
+Assume the island is a unit disk of radius $1$ and center $O$.
+Let $P$ be the water source point and $r$ the Euclidean distance between $P$ and the unit circle. Starting from a point $A$ on the island, we compare two routes:
+\begin{itemize}
+  \item a direct path of length $d(A,P)$;
+  \item a path going through the shore, of length $1 - d(A,O) + r$.
+\end{itemize}
+
+It is more advantageous to use a raft if and only if
+\[
+r + 1 - d(A,O) \le d(A,P).
+\]
+
+This inequality describes the exterior of an ellipse with foci $O$ and $P$.
+
+\item Let $r$ be the minimal Euclidean distance between the unit circle (centered at $O$) and the small circle representing the water source, centered at $P$ with radius $p$.
+When using the raft, the travelled distance equals the distance to the unit circle plus $r$.
+We thus seek points $A$ such that
+\[
+1 + r - d(A,O) \le d(A,P) - p.
+\]
+
+This inequality characterizes the exterior of an ellipse with foci $O$ and $P$.
+
+\item Let $r$ be the minimal Euclidean distance between the lake and the water source.
+Let $L$ denote the center of the lake and $\ell$ its radius (when the lake is a disk).
+We characterize points $A$ such that
+\[
+r + d(A,L) - \ell \le d(A,P) - p.
+\]
+
+The equality case describes a branch of a hyperbola with foci $L$ and $P$.
+In the special case where $p + r = \ell$, this hyperbola degenerates into a straight line.
+
+When the lake degenerates into a line $D$, we replace
+\(
+d(A,L) - \ell
+\)
+by $d(A,D)$, and the inequality becomes
+\[
+r + d(A,D) \le d(A,P) - p.
+\]
+
+We then obtain a parabola with focus $P$ and directrix $D$, translated by a distance $r + p$.
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+Question~\ref{Dans quel ordre devez-vous acheter} of this problem can be reformulated in several equivalent ways, depending on the operations research setting considered:
+
+\begin{itemize}
+    \item \textbf{Search theory}: the goal is to minimize the expected cost before finding a randomly located object among $n$ locations. Each location has a known probability of containing the object and an exploration cost.
+
+    \item \textbf{Sequential troubleshooting}: similarly, in a system with multiple potentially failing components, diagnosis consists of testing components sequentially to identify the failure. Each test has an associated cost and detection probability.
+
+    \item \textbf{Single-machine scheduling}: consider $n$ jobs processed on a single machine, each with a processing time and a weight representing its importance. The goal is to minimize the weighted sum of completion times.
+\end{itemize}
+
+This last domain is the most well known. The result that the optimal order is given by the ratio $p_i / c_i$ is known as the \emph{Smith rule} \cite{smith1956various}. This rule was later generalized to settings with precedence constraints via the notion of \emph{Sidney decomposition} \cite{sidney1975decomposition}.
+
+Question~\ref{Sachant que la même loterie est organisée}, taken from \cite{perrault2019finding}, is more closely related to search theory. It can be interpreted as a repeated sequential search problem with restart possibilities.
+
+Finally, question~\ref{Si le gros lot vaut} corresponds to a classical troubleshooting problem, where an additional action known as \emph{call service} \cite{heckerman1995decision} allows one to fix the system at a given cost.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

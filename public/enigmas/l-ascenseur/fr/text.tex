@@ -1,0 +1,89 @@
+%arithmétique
+%théorie des nombres
+\mysection{L'ascenseur}{Enigmath}{17 mars 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé} Supposons que vous soyez dans un immeuble de $N$ étages, où l’on se déplace entre les étages $0,\dots,N-1$ à l’aide d’un ascenseur un peu particulier. Celui-ci ne possède que deux boutons : \emph{monter} et \emph{descendre}. 
+
+Si l’ascenseur se trouve à l’étage $E$ et que l’on appuie sur le bouton \emph{monter}, il monte de $8$ étages, à condition que $E+8 \le N-1$. Si l’on appuie sur le bouton \emph{descendre}, l’ascenseur descend de $11$ étages, à condition que $E-11 \ge 0$.
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{0.9}{0} Pour $N=66,$ montrez que l’on peut passer de l’étage $65$ à l’étage $0$.
+\item\indicators{1.1}{0} Pour $N=66$ et $E\in \{0,\dots,N-2\},$ montrer que l’on peut passer de l’étage $E$ à l’étage $E+1$.
+\item\indicators{1.4}{0} Peut-on déterminer combien d’étages $N$ possède cet immeuble, sachant qu’il est possible de se rendre de n’importe quel étage à n’importe quel autre, mais que si l’immeuble avait un étage de moins cela deviendrait impossible ?
+\item\indicators{1.8}{0} Un architecte, intéressé par ce concept, souhaiterait construire un immeuble de $N=34$ étages possédant un tel ascenseur, mais il ne sait pas quelles valeurs choisir pour les boutons \emph{monter} et \emph{descendre}. Il voudrait que :
+\begin{itemize}
+    \item chaque étage soit atteignable,
+    \item toute trajectoire dans l’immeuble soit de longueur finie, c’est-à-dire qu’aucun visiteur ne puisse se déplacer indéfiniment sans revenir au rez-de-chaussée,
+    \item les visiteurs puissent parcourir une distance maximale avant de revenir au rez-de-chaussée.
+\end{itemize}
+Quelles sont les bonnes valeurs à choisir ? Quelle est cette distance maximale ? Généraliser le problème au cas d’un nombre quelconque d’étages.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item On peut faire \(
+65 \rightarrow 54 \rightarrow 43 \rightarrow 32 \rightarrow 21 \rightarrow 10
+\rightarrow 18 \rightarrow 26 \rightarrow 34 \rightarrow 42 \rightarrow 50
+\rightarrow 58 \rightarrow 47 \rightarrow 55 \rightarrow 44 \rightarrow 33
+\rightarrow 22 \rightarrow 11 \rightarrow 0.
+\)
+
+\item On peut faire $10\rightarrow11$ avec $10
+\rightarrow 18 \rightarrow 26 \rightarrow 34 \rightarrow 42 \rightarrow 50
+\rightarrow 58 \rightarrow 47 \rightarrow 55 \rightarrow 44 \rightarrow 33
+\rightarrow 22 \rightarrow 11.$ On peut aussi faire $0\rightarrow1$, ..., $17\rightarrow18$ en faisant $+i$ sur cette sequence, avec $i=\{-10,\dots,7\}.$ Pour $E\ge18,$ on peut faire $E\rightarrow E-11k \in \{0,\dots,10\},$ puis, via ce qui précède, $E-11k \rightarrow E+1-8k' \in \{10,\dots,18\},$ et enfin $E+1-8k' \rightarrow E+1.$
+
+\item Pour $N=18,$ on est bloqué à l'étage $10$, et pour $N=19,$ on peut faire $0\rightarrow8\rightarrow16\rightarrow5\rightarrow13\rightarrow2\rightarrow10\rightarrow18\rightarrow7\rightarrow15\rightarrow4\rightarrow12\rightarrow1\rightarrow9\rightarrow17\rightarrow6\rightarrow14\rightarrow3\rightarrow11\rightarrow0.$
+
+\item De façon générale, on considère un ascenseur qui monte de $a$ étages et descend de $b$ étages.  
+On peut directement voir que si $N \ge a+b+1$, alors un visiteur peut rester indéfiniment dans l’immeuble avant de retourner à l’étage $0$. En effet, juste avant de revenir à $0$, il était à l’étage $b$, et aurait pu, au lieu de descendre, monter jusqu’à $a+b \le N-1$.  
+
+On suppose donc que $N \le a+b$. Une condition nécessaire pour pouvoir accéder à tous les étages est $\gcd(a,b)=1$. Mais ce n’est pas tout : si $N \le a+b-1$, on se retrouve bloqué à l’étage $b-1$.  
+
+Si $\gcd(a,b)=1$ et $N = a+b$, alors tous les étages sont accessibles et tout parcours doit finir par revenir à l’étage $0$ : Soit $E$ un étage quelconque.  
+
+\begin{itemize}
+    \item Si $E \le N-1-a$, on peut monter et atteindre $E+a$.
+    \item Sinon, $E \ge N-a \ge b$ et on peut descendre jusqu’à $E-b = E+a \pmod{N}$.
+\end{itemize}
+
+Ainsi, dans tous les cas, on peut passer de $E$ à $E+a \pmod{N}$. Comme $\gcd(a,b)=1$, cette transformation engendre $\{0,\dots,N-1\}$.  
+
+La distance parcourue pour revenir à $0$ vaut alors :
+\[
+\sum_{i=0}^{b-1} a + \sum_{i=b}^{N-1} b = 2ab,
+\]
+qui est maximale lorsque $a$ et $b$ sont les plus proches possible tout en étant premiers entre eux.  
+
+Par exemple, pour $N=34$, on trouve $\{a,b\}=\{15,19\}$.
+\end{enumerate}
+
+\subsection*{Notes et références}
+ Le mouvement de l’ascenseur peut être modélisé par des combinaisons entières des deux déplacements autorisés : si l’on note $x$ le nombre d’appuis sur le bouton « monter » et $y$ le nombre d’appuis sur le bouton « descendre », alors l’étage $c$ atteint à partir de l’origine s’écrit sous la forme
+\[
+ax - by = c.
+\]
+Il s’agit d’une \emph{équation diophantienne linéaire} \cite{wikipedia_diophantine_equation} en $x$ et $y$, qui admet une solution entière si et seulement si $\gcd(a,b)$ divise $c$. Ce résultat classique découle de l’identité de Bézout \cite{wikipedia_bezout_identity} et constitue l’un des fondements de la théorie élémentaire des nombres.
+
+Dans le cas standard du puzzle, avec $a=8$ et $b=11$, on a $\gcd(8,11)=1$, ce qui signifie que les combinaisons entières de $8$ et $-11$ engendrent tous les entiers. Autrement dit, en l’absence de contraintes de borne, les déplacements de l’ascenseur couvrent l’ensemble $\mathbb{Z}$.
+
+Cependant, l’introduction de bornes modifie profondément le problème : les trajectoires admissibles ne doivent pas faire sortir l’ascenseur des limites de l’immeuble. Cette situation est liée à plusieurs objets classiques de la théorie des nombres combinatoire, notamment le \emph{problème de Frobenius} (ou \emph{coin problem}) \cite{wikipedia_coin_problem}, qui consiste à déterminer quels entiers peuvent s’écrire comme combinaison linéaire non négative de deux entiers positifs donnés. Par exemple, avec des générateurs $3$ et $5$, on obtient l’ensemble
+\[
+\langle 3,5\rangle = \{0,3,5,6,8,9,10,\dots\},
+\]
+qui contient tous les entiers suffisamment grands. De manière générale, si $m$ et $n$ sont premiers entre eux, Sylvester a montré en 1882 \cite{sylvester1882subvariants} que le plus grand entier non représentable sous la forme $mx+ny$ avec $x,y\ge0$ vaut $mn-m-n$.
+
+Les ensembles de ce type sont appelés \emph{semi-groupes numériques} \cite{wikipedia_numerical_semigroup}. Ils sont engendrés par des entiers positifs $n_1,\dots,n_r$ et définis par
+\[
+S = \langle n_1,\dots,n_r \rangle = \{ a_1 n_1 + \cdots + a_r n_r \mid a_1,\dots,a_r \in \mathbb{N} \}.
+\]
+Introduits au XIX\textsuperscript{e} siècle par Sylvester, ces objets font encore aujourd’hui l’objet de recherches actives.
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+

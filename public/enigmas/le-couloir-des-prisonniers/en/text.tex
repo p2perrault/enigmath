@@ -1,0 +1,146 @@
+%computer science
+%graph theory
+\mysection{The Prisoners' Corridor}{Enigmath}{9 January 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+In a prison, 100 numbered cells are arranged in a row along a corridor.
+
+Each cell is completely isolated from the others: there are no windows and no means of direct communication between prisoners.
+
+The warden then sets a challenge for the prisoners.
+
+Each day, the warden visits every prisoner twice: once in the morning and once in the evening.
+
+During the morning visit, each prisoner chooses a positive integer and announces it to the warden.
+
+During the evening visit, the warden announces to each prisoner at most two numbers, corresponding to the numbers chosen that morning by the prisoners in the immediately adjacent cells.
+
+The numbers are always transmitted in increasing order of cell indices, without indicating which one comes from the left or the right neighbour.
+
+Cells at the two ends of the corridor, having only one neighbour, receive only one number.
+
+At all times, no two prisoners in adjacent cells are allowed to choose the same number (otherwise all prisoners are executed).
+
+Before being separated and starting the challenge, the prisoners meet to collectively design an “instruction manual” describing the strategy they will follow.
+
+Once this plan is established, they are put to sleep and lose all memory of its creation.
+
+Upon waking up, each prisoner finds themselves in a cell, with only the instruction manual they wrote together and their own cell number (cell numbers have been arbitrarily permuted by the warden).
+
+The prisoners are released on the first day when each of them has chosen a number from the set $\{1,2,3\}$.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.5}{0} Find an instruction manual achieving this goal in 97 days.
+\item\indicators{2.3}{0} Find an instruction manual achieving this goal in 7 days.
+\item\indicators{2.4}{0} Find an instruction manual achieving this goal in 5 days.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item The prison can be modeled as a \emph{path graph}. The goal is to obtain a proper coloring with three colors $\{1,2,3\}$, meaning that adjacent nodes always have different colors.
+
+We denote by $N(v)$ the set of neighbours of $v$, by $c(v)$ its current color, and by $M_v = \{c(u)\mid u\in N(v)\}$.
+
+The instruction manual can be described by the following rule:
+\[
+\text{If } c(v) > \max M_v,\quad c(v) \gets \min(\{1,2,3\}\setminus M_v).
+\]
+
+\begin{lemma}
+Given a proper coloring with $x$ colors, one step of the algorithm produces a proper coloring with $\max(3, x-1)$ colors.
+\end{lemma}
+
+\begin{proof}
+Let $c'(v)$ denote the new color.
+
+Two cases arise:
+\begin{itemize}
+    \item If $v$ is passive, then $c(v)\le c(u)-1 \le x-1$, so $c'(v)=c(v)$.
+    \item If $v$ is active, then $c'(v)=\min(\{1,2,3\}\setminus M_v)\le 3$.
+\end{itemize}
+
+To show properness, consider an edge $\{u,v\}$:
+\begin{itemize}
+    \item If both are passive, nothing changes.
+    \item If $u$ is active, then $c(u)>c(v)$ and $c'(u)\notin M_u$ while $c'(v)\in M_u$, hence $c'(u)\neq c'(v)$.
+\end{itemize}
+\end{proof}
+
+Thus, starting from 100 colors (each prisoner initially using their cell number), the algorithm reduces the number of colors by 1 per day:
+after 97 days, only 3 colors remain.
+
+\item We now show how to reduce the number of colors from $2^x+1$ to $2x+1$ in a single day.
+
+We first introduce the notion of \emph{successor}. A neighbour with a higher cell number is called a successor. These successors are fixed throughout this phase.
+
+We reserve one special color for nodes with exactly two successors. These nodes choose this color permanently during this phase.
+
+It remains to reduce $2^x$ colors to $2x$ colors for the remaining nodes.
+
+Each node $u$ has:
+\begin{itemize}
+\item $c_0(u)$: its current color,
+\item $c_1(u)$: the color of its successor.
+\end{itemize}
+
+We interpret $c_0(u)$ and $c_1(u)$ as binary strings of length $x$.
+
+Since $c_0(u)\neq c_1(u)$, there exists a first index $i(u)$ where they differ, and we define $b(u)$ as the bit of $c_0(u)$ at this index.
+
+We assign:
+\[
+c(u)=2i(u)+b(u)\in\{0,\dots,2x-1\}.
+\]
+
+For adjacent nodes, one checks that colors differ whether they share or differ in $i(\cdot)$.
+
+This yields the reduction $2^x+1 \to 2x+1$.
+
+Iterating:
+\[
+100 < 2^8+1 \to 17 \to 9 \to 7,
+\]
+and then applying the first algorithm gives 3 colors in 7 days.
+
+\item We now generalize the construction.
+
+Instead of reducing from $2^x+1$, we reduce from
+\[
+h(x)+1 \to 2x+1,\quad h(x)=\binom{2x}{x}.
+\]
+
+We interpret colors as subsets of size $x$ of $\{1,\dots,2x\}$.
+
+Let $L$ be a bijection between colors and such subsets.
+
+Each node $v$ chooses:
+\[
+c(v)=\min\bigl(L(c_1(v))\setminus L(c_0(v))\bigr).
+\]
+
+If $u$ and $v$ are adjacent, one shows that their chosen values differ because the corresponding set differences are disjoint.
+
+Thus we obtain:
+\[
+100 < h(10)+1 \to 21 \to 7 \to 5,
+\]
+and then 3 colors in 5 days.
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+This puzzle belongs to distributed computing, where identical agents must coordinate without symmetry-breaking information.
+
+It is based on \cite{hirvonen2021distributed}. The underlying model is that of unique identifiers in a network, here restricted to a path graph.
+
+A fundamental problem in this area is graph coloring, where each node must choose a color different from its neighbours using only local information.
+
+The fast 3-coloring algorithm used in the second question is known as the Cole–Vishkin algorithm \cite{cole1986deterministic,goldberg1987parallel}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

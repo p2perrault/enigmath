@@ -1,0 +1,91 @@
+% logic
+% computer science
+\mysection{One Hundred Prisoners and a Light Bulb}{Enigmath}{February 25, 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+One hundred prisoners are held in individual cells. 
+Each cell has no windows and is completely soundproof. 
+There is a common room containing a single light bulb, 
+initially turned off. No prisoner can see the bulb from their cell.
+
+Each day, the guard selects one prisoner uniformly at random, 
+who is then taken to the common room; at the end of the day, 
+they are returned to their cell. While in the room, 
+the prisoner may, if they wish, toggle the state of the light bulb. 
+They may also declare that all 100 prisoners 
+have already visited the common room. If this statement is false 
+(i.e., if at least one prisoner has never been there), 
+all prisoners are executed. 
+However, if the statement is true, all prisoners are released.
+
+Before the procedure begins, the prisoners are allowed 
+to meet in the yard to devise a common strategy.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.3}{0} Find a strategy that allows the prisoners to succeed.
+\item\indicators{1.2}{0} Compute the expected number of visits for this strategy.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item Suppose each prisoner has a (virtual) token. Before the process begins, one prisoner is designated as the collector. 
+Their goal is to collect the $n - 1$ tokens from the other prisoners.
+
+The \textsc{ON} state of the switch corresponds to the presence of a token 
+in the room, while the \textsc{OFF} state means that no token is present.
+
+The other $n - 1$ prisoners attempt to deposit their token in the room: 
+if they enter when the state is \textsc{ON}, they leave it unchanged 
+and keep their token. 
+If they enter when the state is \textsc{OFF} and still have their token, 
+they deposit it by switching the light to \textsc{ON}.
+
+When the collector enters the room and the state is \textsc{ON}, 
+they take the token and switch the light to \textsc{OFF}. 
+Otherwise, they do nothing. 
+Once the collector has $n$ tokens, they know that all required tokens 
+have been collected, and the process can stop.
+
+\item We can divide the days into $n - 1$ periods with the switch \textsc{OFF} 
+and $n - 1$ periods with the switch \textsc{ON}.
+
+The expected duration of a period with the switch \textsc{ON} is $n$, 
+since only the collector can turn it back \textsc{OFF} (and the probability they are selected is $1/n$).  
+The expected duration of the $(n - i)$-th period with the switch \textsc{OFF} is $n/i$, 
+since only $i$ prisoners still have a token (and the probability that one of them is selected is $i/n$).
+
+Summing all these periods gives an expected number of visits equal to
+\[
+n(n-1) + n H_{n-1},
+\]
+where $H_n = 1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n}$ is the harmonic series.
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+The puzzle known as the \emph{100 prisoners and a light bulb}
+is a classic mathematical problem that has attracted sustained interest. 
+It was studied in depth in the early 2000s, notably in 2002~\cite{wu2002100}, 
+2003~\cite{dehaye2003one}, and 2004~\cite{winkler2004mathematical}. 
+An entire book has also been devoted to it~\cite{van2015one}, highlighting 
+its importance and pedagogical value.
+
+In~\cite{wu2002100}, several competing strategies are presented:
+\begin{itemize}
+    \item the \emph{single counter} (or collector) strategy;
+    \item a two-level counting scheme;
+    \item a binary counting scheme;
+    \item a dynamic counter selection method.
+\end{itemize}
+
+The article~\cite{majerech2022100} provides a synthesis of the main contributions, 
+clarifying the different strategic approaches and placing successive improvements 
+in their historical context.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

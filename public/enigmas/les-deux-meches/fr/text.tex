@@ -1,0 +1,153 @@
+%arithmétique
+\mysection{Les deux mèches}{Enigmath}{18 janvier 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+
+On dispose de deux cordes qui, si on les allume avec un briquet, se consument toutes deux en exactement une heure, mais cette combustion n'est pas nécessairement homogène. Il se pourrait, par exemple, que les trois quarts de la corde se consument en dix minutes et que le quart restant mette cinquante minutes à se consumer.
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+    \item\indicators{1.0}{0} Comment s’y prendre pour chronométrer une durée d’exactement un quart d’heure ?
+
+    \item\indicators{1.6}{1.7} Quelles sont toutes les durées que l’on peut mesurer à l’aide de $n$ cordes ?
+
+\end{enumerate}
+\subsection*{Solution}
+\begin{enumerate}
+    \item Il faut allumer les deux extrémités de la première corde et une seule extrémité de la seconde, en même temps. La première corde se consumera alors en 30 minutes (peu importe l’irrégularité). Dès que la première corde est entièrement consumée (après 30 minutes), il faut allumer l’autre extrémité de la seconde corde. La seconde corde, désormais allumée par ses deux extrémités, mettra 15 minutes à se consumer.
+
+    \item On considère une procédure $P_n$ utilisant $n$ cordes, et on note $I(P_n)$
+l’ensemble de ses \emph{instants remarquables} (instants auxquels on allume un bout
+ou auxquels une corde s’éteint). On suppose que l’on dispose de $n+1$ cordes et on raisonne sur la dernière corde
+utilisée dans la procédure $P_{n+1}$, laquelle prolonge une procédure $P_n$
+utilisant les $n$ premières cordes. Sur cette dernière corde, il n’y a que deux possibilités.
+
+\begin{itemize}
+\item \textbf{Allumage d’un seul bout.}  
+L’instant $a$ où l’on allume ce bout doit être définissable à l’aide des $n$ cordes
+précédentes, donc $a \in I(P_n)$.  
+La corde se consume alors entièrement en une heure, ce qui fournit un nouvel
+instant remarquable
+\[
+a+1 \in I(P_{n+1}).
+\]
+
+\item \textbf{Allumage des deux bouts.}  
+Les deux instants $a \le b$ auxquels on allume les extrémités doivent être
+définissables avec les $n$ cordes précédentes, donc $a,b \in I(P_n)$.  
+Pour que cette opération ait un sens physique, il faut que la corde ne soit pas
+entièrement consumée avant l’allumage du second bout, ce qui impose
+\[
+b-a \le 1.
+\]
+Dans ce cas, la corde est entièrement consumée à l’instant
+\[
+b + \frac{1-(b-a)}{2} = \frac{a+b+1}{2},
+\]
+qui appartient donc à $I(P_{n+1})$.
+\end{itemize}
+Les durées mesurables ne sont pas seulement les instants remarquables eux-mêmes,
+mais aussi les différences entre ces instants. Les durées que l’on peut mesurer à l’aide de $P_n$ sont donc
+\(
+\Delta(P_n)\triangleq \{\, x-y \mid x,y \in I(P_n),\ x \ge y \,\}.
+\)
+Les durées que l’on peut mesurer à l’aide de $n$ cordes sont donc $\cup_{P_n}\Delta(P_n).$
+
+On peut générer ces ensembles à l’aide du code suivant.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2.py}
+
+
+\end{enumerate}
+
+\subsection*{Notes et références}
+L’ensemble $F$ des instants mesurables à l’aide de telles mèches est appelé
+l’ensemble des \emph{nombres fusibles}. Il a été découvert et étudié en détail
+par \cite{erickson2022fusible}. Bien que ces objets
+aient été explorés de manière informelle depuis plusieurs années, ce n’est que
+récemment que ces auteurs ont publié un article approfondi décrivant la
+structure fine de $F$, ainsi que des conséquences surprenantes faisant
+intervenir la notion d’indécidabilité.
+
+La compréhension des nombres fusibles requiert l’utilisation d’outils
+logiques et ordinales avancés, qui dépassent le cadre de l’arithmétique de
+Peano. Il s’agit là d’un exemple remarquable d’un problème d’apparence
+élémentaire dont certaines propriétés fondamentales ne sont pas démontrables
+dans ce système axiomatique \cite{Delahaye2021Meches}.
+
+Les nombres fusibles contiennent tous les entiers naturels et forment un
+sous-ensemble bien ordonné des rationnels dyadiques, c’est-à-dire des nombres
+rationnels dont le dénominateur est une puissance de deux. Le fait que $F$ soit
+bien ordonné signifie que toute suite strictement décroissante de nombres
+fusibles est nécessairement finie. De plus, l’ordre de $F$ est de type $\varepsilon_0$, un ordinal transfini qui est le plus petit des nombres epsilon \cite{WikipediaEpsilonNumber}.
+
+En particulier, pour tout entier naturel $n$, il existe un unique plus petit
+nombre fusible strictement supérieur à $n$, et celui-ci est de la forme
+\[
+n + \frac{1}{2^k},
+\]
+pour un certain entier $k$. La croissance de $k$ en fonction de $n$ est
+extrêmement rapide : dès $n=3$, ce nombre dépasse déjà, dans la notation des
+flèches de Knuth, la quantité $2 \uparrow^{9} 16$ \cite{erickson2022fusible}.
+L’existence d’un tel entier $k$ pour tout $n$ ne peut pas être démontrée dans
+l’arithmétique de Peano.
+
+Ces énigmes trouvent leur origine dans des puzzles populaires. Dans un
+recueil intitulé \emph{Shoelace Clock Puzzles}, présenté par Dick Hess lors de
+la conférence \emph{Gathering for Gardner} de 1998, l’auteur attribue l’idée
+initiale de ces problèmes au statisticien de Harvard Carl Morris
+\cite{Winkler2004UsesOfFuses}. Elles sont apparentées à d’autres classes
+classiques de puzzles de mesure, tels que les problèmes de transvasement \cite{WikipediaWaterPouringPuzzle}.
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%\section{Les deux mèches}
+%\subsection{Énoncé}
+%
+%\begin{itemize}
+%    \item 
+%    \item 
+%\end{itemize}
+
+%\subsection{Solution}
+%\subsection{Notes et références}
+%\newpage

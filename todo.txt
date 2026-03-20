@@ -1,0 +1,6 @@
+compilation ==> faire du par enigme (scale mieux quand y'en a beaucoup ==> on a pas besoin de tout refaire + peut aider à résoudre les problèmes )
+proof read the english versions
+Search by author
+make code english only (when printing)
+use round flag for languages
+make en=default when arriving on the url

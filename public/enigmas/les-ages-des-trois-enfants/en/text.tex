@@ -1,0 +1,228 @@
+%epistemic logic
+%arithmetic
+\mysection{The Ages of the Three Children}{Enigmath}{7 January 2026}
+\label{The ages of the three children}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+Mr. A meets his old friend Mr. B by chance in the street. After a few polite greetings, the following conversation takes place:
+\begin{itemize}
+\item[B:] Do you have children?
+\item[A:] Yes, I have three!
+\item[B:] How old are they?
+\end{itemize}
+
+Mr. A, who enjoys puzzles, thinks for a moment and replies:
+\begin{itemize}
+\item[A:] The product of their ages is 36.
+\item[B:] OK, but you need to give me a bit more information...
+\end{itemize}
+
+Mr. A then points at something and says:
+\begin{itemize}
+\item[A:] You see the number on that sign over there? Well, that is the sum of their ages.
+\item[B:] Very good... but I still cannot figure it out...
+\item[A:] The eldest is a boy.
+\item[A:] I’ve got it!
+\end{itemize}
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+    \item\indicators{1.0}{0.6} What are the ages of Mr. A’s children?
+    \item\indicators{1.2}{1.6} Does there exist another value of the product $N$, different from $36$, that leads to the same puzzle?  
+If so, list such numbers up to $100$.  
+Such an $N$ is called a \emph{Curious Triple Number (CTN)}, and the triples $\{a,b,c\}$ and $\{d,e,f\}$ such that
+\(
+abc = def = N
+\)
+are called the \emph{mysterious triples}.
+
+    \item\indicators{1.4}{0} Show that the mysterious triples of a CTN cannot share a common element.
+    \item\indicators{1.5}{0} Show that a CTN is never a power of a prime number.
+    \item\indicators{1.6}{0} Show that any CTN can be written as a product of at least four (not necessarily distinct) prime numbers.
+    \item\indicators{1.9}{0} Let $p$ be a prime such that $2p - 1$ is also prime.  
+Show that
+\(
+N = p^2 (2p - 1)^2
+\)
+is a CTN.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Let $x,y,z$ denote the ages of Mr. A’s children, with $x \le y \le z$. Since their product is $36$, the possible triples are:
+$$
+(1,1,36), (1,2,18), (1,3,12), (1,4,9), (1,6,6), (2,2,9), (2,3,6), (3,3,4).
+$$
+
+Since there are at least two different triples, it is expected that Mr. B could not determine the answer immediately. The number on the sign corresponds to one of the possible sums:
+$$
+38, 21, 16, 14, 13, 13, 11, 10.
+$$
+
+Since Mr. B could not determine the solution upon seeing the sign, this means the number must be the only sum that appears more than once, namely $13$. Hence the ages are either $(1,6,6)$ or $(2,2,9)$.
+
+When Mr. A says “the eldest is a boy”, this rules out $(1,6,6)$ (which would still leave ambiguity). Therefore, the children are $2,2,$ and $9$ years old.
+
+\item The Python code below generates all CTNs up to $100$ and their corresponding mysterious triples:
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+This produces the following table:
+\[
+\begin{array}{cccc}
+N & \text{Sum of triples} & \{a,b,c\} & \{d,e,f\} \\
+\hline
+36 & 13 & (1,6,6) & (2,2,9) \\
+40 & 14 & (1,5,8) & (2,2,10) \\
+72 & 14 & (2,6,6) & (3,3,8) \\
+96 & 21 & (1,8,12) & (2,3,16) \\
+\end{array}
+\]
+
+Thus, besides $36$, the other CTNs up to $100$ are $40$, $72$, and $96$.
+
+\item \label{Show that any CTN can be written as a product of at least four prime numbers}
+Let $\{a,b,c\}$ and $\{d,e,f\}$ be the mysterious triples of a CTN.  
+Assume $a = d$.  
+From the product and sum constraints, we obtain:
+\[
+f - c = b - e \quad \text{and} \quad bc = ef.
+\]
+
+Using
+\[
+bc = ec + c(b-e), \quad ef = ec + e(f-c),
+\]
+we deduce:
+\[
+c(b-e) = e(b-e),
+\]
+hence $b = e$ or $c = e$.  
+\begin{itemize}
+    \item If $b = e$, then $c = f$.
+    \item If $c = e$, then $b = f$.
+\end{itemize}
+
+In both cases, we obtain $\{a,b,c\} = \{d,e,f\}$, contradicting the fact that the triples must be distinct.
+
+\item Suppose by contradiction that $N = p^n$ is a CTN, where $p$ is prime.  
+Since all divisors are powers of $p$, the triples can be written as:
+\[
+\{p^r,p^s,p^t\}, \quad \{p^u,p^v,p^w\}
+\]
+with
+\[
+r \ge s \ge t, \quad u \ge v \ge w, \quad r+s+t = u+v+w = n.
+\]
+
+From the sum condition, we get
+\[
+p^{t-w}(p^{r-t} + p^{s-t} + 1) = p^{u-w} + p^{v-w} + 1.
+\]
+
+The left-hand side is divisible by $p$.  
+\begin{itemize}
+    \item If $p \neq 3$, the right-hand side is not divisible by $p$, contradiction.
+    \item If $p = 3$, divisibility forces $u=v=w$, leading to a contradiction of size.
+\end{itemize}
+
+\item Suppose $N = pqr$ with primes $p \ge q \ge r$.  
+The only possible triples are:
+\[
+\{pqr,1,1\}, \{pq,r,1\}, \{pr,q,1\}, \{qr,p,1\}, \{p,q,r\}.
+\]
+
+From the previous result, the only candidate pair is
+\[
+\{pqr,1,1\} \quad \text{and} \quad \{p,q,r\},
+\]
+but this contradicts the sum condition since
+\[
+p+q+r < pqr+2.
+\]
+
+\item The following table lists the eight possible triples of $N$:
+\[
+\begin{array}{c|c}
+\text{triples} & \text{sum}\\ \hline
+\{p^2(2p-1)^2,1,1\} & 4p^4 - 4p^3 + p^2 + 2 \\
+\{p(2p-1)^2,p,1\} & 4p^3 - 4p^2 + 2p + 1 \\
+\{p^2(2p-1),2p-1,1\} & 2p^3 - p^2 + 2p \\
+\{(2p-1)^2,p^2,1\} & 5p^2 - 4p + 2 \\
+\{p(2p-1),p(2p-1),1\} & 4p^2 - 2p + 1 \\
+\{p(2p-1),2p-1,p\} & 2p^2 + 2p - 1 \\
+\{(2p-1)^2,p,p\} & 4p^2 - 2p + 1 \\
+\{p^2,2p-1,2p-1\} & p^2 + 4p - 2
+\end{array}
+\]
+
+Ordering these sums yields:
+\begin{align*}
+4p^4 - 4p^3 + p^2 + 2 &> 4p^3 - 4p^2 + 2p + 1 \\
+&> 2p^3 - p^2 + 2p \\
+&> 5p^2 - 4p + 2 \\
+&> 4p^2 - 2p + 1 \\
+&> 2p^2 + 2p - 1 \\
+&> p^2 + 4p - 2.
+\end{align*}
+
+Thus the sum condition is satisfied by exactly two distinct triples, and the product condition holds automatically.
+
+\begin{lemma}
+For all real $x \neq 1$, the following hold:
+\begin{align*}
+\text{(i)}\quad &4x^{4} - 4x^{3} + x^{2} + 2 > 4x^{3} - 4x^{2} + 2x + 1,\\
+\text{(ii)}\quad &5x^{2} - 4x + 2 > 4x^{2} - 2x + 1,\\
+\text{(iii)}\quad &4x^{2} - 2x + 1 > 2x^{2} + 2x - 1,\\
+\text{(iv)}\quad &2x^{2} + 2x - 1 > x^{2} + 4x - 2.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Each inequality follows by rewriting differences as positive multiples of $(x-1)^2$.
+\end{proof}
+
+\begin{lemma}
+For all real $x>1$,
+\[
+2x^{3}-x^{2}+2x > 5x^{2}-4x+2.
+\]
+\end{lemma}
+
+\begin{proof}
+\[
+(2x^{3}-x^{2}+2x)-(5x^{2}-4x+2)=2(x-1)^3>0.
+\]
+\end{proof}
+
+\begin{lemma}
+For all $x>-\tfrac{1}{2}$, $x\neq 1$,
+\[
+4x^{3}-4x^{2}+2x+1 > 2x^{3}-x^{2}+2x.
+\]
+\end{lemma}
+
+\begin{proof}
+The difference equals $(x-1)^2(2x+1)>0$.
+\end{proof}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+The problem of the three children (sometimes called the \emph{Census-Taker Problem} \cite{garces2012revisiting}) is a classical epistemic puzzle in which the solution depends not only on numerical constraints but also on the structure of knowledge and inference between agents.
+
+A related result was studied by Kelly \cite{kelly1964partitions}, who showed that for every integer $M > 18$, there exist distinct triples with the same sum and product conditions (in a relaxed setting). However, this does not enforce the uniqueness condition required in the puzzle.
+
+Another related puzzle is \emph{Cheryl’s Birthday} \cite{van2017cheryl}, which similarly relies on iterative elimination of possibilities through layers of epistemic reasoning.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

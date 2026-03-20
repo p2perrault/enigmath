@@ -1,0 +1,124 @@
+import zipfile
+from pathlib import Path
+import os
+import shutil
+import sys
+import argparse
+
+TRANSLATOR = {
+    "fr" : {
+        r"{Télécharger le code~}" : r"{Télécharger le code~}",
+        r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}",
+        },
+    "en" : {
+        r"{Télécharger le code~}" : r"{Download the code~}",
+        r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} By \textbf{#2}, on #3}",
+        },
+}
+
+def copytree_no_overwrite(src, dst):
+    for root, dirs, files in os.walk(src):
+        rel_path = os.path.relpath(root, src)
+        dst_root = os.path.join(dst, rel_path) if rel_path != "." else dst
+
+        os.makedirs(dst_root, exist_ok=True)
+
+        # Copy files only if they don't exist in dst
+        for file in files:
+            src_file = os.path.join(root, file)
+            dst_file = os.path.join(dst_root, file)
+
+            if not os.path.exists(dst_file):
+                shutil.copy2(src_file, dst_file)
+
+        # Ensure directories exist
+        for d in dirs:
+            os.makedirs(os.path.join(dst_root, d), exist_ok=True)
+
+def main(language, target_enigma=None):
+    enigmas_path = Path("enigmas")
+    enigmas = [enigmas_path / target_enigma] if target_enigma else enigmas_path.iterdir()
+    for enigma in enigmas:
+        if enigma.is_dir():
+            Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(
+                r"\input{all.tex}", r"\input{" + f"enigmas/{enigma.name}/{language}/text.tex" + "}"
+                ).replace(r"{Télécharger le code~}", TRANSLATOR[language][r"{Télécharger le code~}"]
+                ).replace(r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}", TRANSLATOR[language][r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}"]
+                ), encoding="utf-8")
+            os.system("lualatex solution")
+            os.system("bibtex solution")
+            os.system("lualatex solution")
+            os.system("lualatex solution")
+            os.system(f"scp solution.pdf enigmas/{enigma.name}/{language}/solution.pdf")
+    os.system(f"rm solution*")
+    os.system(f'"{sys.executable}" make_tags.py -l {language} -e {target_enigma} -b enigmas')
+    os.system(f'"{sys.executable}" make_md.py -l {language} -e {target_enigma} -b enigmas')
+
+def template(language):
+    template_zip = Path("template.zip")
+    Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(r"\input{all.tex}", r"\input{" + f"enigmas/l-enigme-de-freudenthal/{language}/text.tex" + "}"), encoding="utf-8")
+    os.system(f'scp -r ../public/Introduction/{language}/README.md README.md')
+    os.system(f'mkdir code')
+    os.system(f'scp -r img_lib code/img_lib')
+
+    os.system(f'rm enigmas/l-enigme-de-freudenthal/{language}/solution.pdf')
+    os.system(f'rm enigmas/l-enigme-de-freudenthal/{language}/text.md')
+    os.system(f'rm enigmas/l-enigme-de-freudenthal/{language}/tags.txt')
+    Path("enigmas/l-enigme-de-freudenthal/image.py").write_text(Path("enigmas/l-enigme-de-freudenthal/image.py").read_text(encoding="utf-8").replace(r'sys.path.append(str(Path("../../../code")))', r'sys.path.append(str(Path("../../code")))'), encoding="utf-8")
+
+    to_include = [
+        Path("solution.tex"),
+        Path(f"enigmas/l-enigme-de-freudenthal/{language}"),
+        Path("enigmas/l-enigme-de-freudenthal/*.*"),
+        Path("code/img_lib"),
+        Path("README.md"),
+    ]
+    with zipfile.ZipFile(template_zip, "w", zipfile.ZIP_DEFLATED) as zipf:
+        for path in to_include:
+            if path.is_dir():
+                for file in path.rglob("*"):
+                    zipf.write(file, file.relative_to(path.parent.parent))
+            elif path.is_file():
+                if path.name=='solution.tex':
+                    zipf.write(path, 'main.tex')
+                else:
+                    zipf.write(path, path.name)
+
+    os.system(f"rm solution.tex")
+    os.system(f"rm -r code")
+    os.system(f"rm README.md")
+
+    os.system(f"scp template.zip ../public/Introduction/{language}/template.zip")
+    os.system(f"rm template.zip")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-e", "--enigma", help="Run only one enigma (folder name)")
+    parser.add_argument("-p", "--push_only", action="store_true")
+    args = parser.parse_args()
+    if not args.push_only:
+        zip_path = Path("enigmath.zip")
+        if zip_path.exists():
+            with zipfile.ZipFile(zip_path, 'r') as z:
+                z.extract('main.tex', '.')
+                z.extractall('.', [m for m in z.namelist() if m.startswith('enigmas')])
+
+        for item in os.listdir("../public/enigmas"):
+            src_path = os.path.join("../public/enigmas", item)
+            dst_path = os.path.join("enigmas", item)
+            copytree_no_overwrite(src_path, dst_path)
+
+        main('fr', args.enigma)
+        main('en', args.enigma)
+        template('fr')
+        template('en')
+        shutil.copytree("enigmas", "../public/enigmas", dirs_exist_ok=True)
+        os.system(f"rm enigmath.zip")
+        os.system(f"rm -r enigmas")
+
+    token = Path('token.txt').read_text()
+    os.system(f'git config --global user.name "p2perrault" && git config --global user.email "p2perrault@gmail.com" && cd .. && git init . && git branch -M main && git add . && git commit -m "Initial commit: enigmas processing + tags.txt" && git push --force https://{token}@github.com/p2perrault/enigmath.git')
+
+
+
+

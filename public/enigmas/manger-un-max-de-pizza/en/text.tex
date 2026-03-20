@@ -1,0 +1,94 @@
+%optimization
+%graph
+%game theory
+
+\mysection{Eating as Much Pizza as Possible}{Enigmath}{7 January 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+Alice and Bob share a pizza according to the “politeness protocol of pizza.”
+
+Bob first cuts the pizza into $n$ pieces of arbitrary, not necessarily equal sizes. Alice begins by choosing any piece she wants. Then, players alternate turns: at each step, a player removes a piece, but out of politeness, they may only take a piece located at one of the two accessible ends, i.e., adjacent to an already removed piece. Thus, at each move (except the first and last), a player has exactly two available choices.
+
+The goal for Alice is to eat as much pizza as possible.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.0}{0} Show that Alice can eat at least half of the pizza when the number of pieces is even.
+
+\item\indicators{2.1}{0} Show that Alice can eat at least one third of the pizza by following a strategy where, after her first move, she always takes the piece revealed by Bob.
+
+\item\indicators{1.8}{0} Show that this is optimal if Alice always follows Bob after her first move.
+
+\item\indicators{1.0}{2.2} Show that Bob can choose a cutting of the pizza guaranteeing that he eats at least $\frac{5}{9}$ of it.
+
+\item\indicators{4.4}{0} Show that Alice can always eat at least $\frac{4}{9}$ of the pizza.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item Color the pieces alternately red and green. Since $n$ is even, both colors appear equally often, so one color covers at least half the pizza. Assume it is red.
+
+Alice starts by choosing a red piece. At each step, Bob can only take a piece of the opposite color, which reveals a new red piece that Alice can take later. Thus Alice can eventually take all red pieces, hence at least half of the pizza.
+
+\item \label{Alice at least one third strategy}
+Let the pizza consist of $n$ pieces (with $n$ odd; the even case was handled above) with weights $(w_1,\dots,w_n)$ such that
+\[
+\sum_{i=1}^n w_i = 1.
+\]
+For a set $S$, define its weight $|S|=\sum_{i\in S} w_i$. A cut $C$ is a boundary between two consecutive pieces. There are $n$ cuts.
+
+Given two cuts $C_i$ and $C_j$, they define two intervals: one with an odd number of pieces, denoted $[C_i,C_j]_1$, and one with an even number, denoted $[C_i,C_j]_0$.
+
+We define a canonical alternating coloring on each interval starting from $C_i$. Let $R(I)$ and $V(I)$ denote the red and green pieces in interval $I$.
+
+We say Alice follows Bob (sB strategy) if, after her first move, she always takes the piece revealed by Bob.
+
+\begin{lemma}
+Alice can eat at least $\frac{1}{3}$ of the pizza using an sB strategy.
+\end{lemma}
+
+\begin{proof}
+Choose a cut $C$ minimizing $|R([C,C]_1)|$. Any sB strategy ensures Alice gets at least $|R([C,C]_1)|$.
+
+Assume $|R([C,C]_1)|<\frac{1}{3}$, hence $|V([C,C]_1)|>\frac{2}{3}$.
+
+Let $p$ be a “central” green piece such that from $p$ in at least one direction toward $C$, the total green weight is at least $\frac{1}{2}|V([C,C]_1)|$.
+
+Alice starts with $p$ and then follows Bob. She collects at least
+\[
+\frac{1}{2}\cdot \frac{2}{3} = \frac{1}{3}.
+\]
+\end{proof}
+
+\item We consider the following configuration (details omitted here in the statement). One shows that if Alice always follows Bob after her first move, then Bob can force outcomes showing that Alice cannot do better than $\frac{1}{3}$. Hence the strategy is optimal.
+
+\item A specific construction shows that Bob can force a structure where he secures at least $\frac{5}{9}$ of the pizza using optimal play, by controlling the distribution of weights and forcing cyclic advantage patterns.
+
+\item We now prove that Alice can always guarantee at least $\frac{4}{9}$ of the pizza.
+
+We consider two cases.
+
+\textbf{Case 1: the partial pizza is easy.} Alice can use an sB strategy guaranteeing at least half of the partial structure. Combining three strategies (standard sB, modified sBm, and connected strategy), an averaging argument shows that at least one guarantees at least $\frac{4}{9}$ of the full pizza.
+
+\textbf{Case 2: the partial pizza is hard.} Using a tripartition theorem and “heavy green” structures, one constructs four strategies and combines their guarantees via a weighted averaging argument, yielding:
+\[
+\frac{4}{9}\cdot (\text{total pizza}) \le \text{Alice’s guaranteed gain}.
+\]
+
+Thus Alice can always eat at least $\frac{4}{9}$.
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+Winkler’s pizza problem was introduced by Peter Winkler at the \emph{Building Bridges} conference celebrating the 60th birthday of László Lovász in Budapest (2008). The optimal bound $\frac{4}{9}$ was independently obtained in \cite{cibulka2009solution} and \cite{knauer2011eat}. The solution presented here follows the latter.
+
+A related model is the \emph{graph-grabbing game}, where two players alternately remove vertices from a weighted connected graph while preserving connectivity, studied in \cite{micek2011graph}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

@@ -1,0 +1,90 @@
+%probabilités 
+%combinatoire
+\mysection{Les cent prisonniers}{Enigmath}{19 janvier 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Un directeur de prison propose une dernière chance à $100$ prisonniers condamnés à mort, numérotés de $1$ à $100$. Une salle contient une armoire comportant $100$ tiroirs. Le directeur place aléatoirement, dans chaque tiroir fermé, le numéro d’un prisonnier, de sorte que chaque numéro apparaisse exactement une fois. Les prisonniers entrent dans la salle un par un. Chacun d’eux est autorisé à ouvrir et examiner le contenu de $50$ tiroirs, dans l’ordre de son choix. Les tiroirs sont ensuite refermés. Si, au cours de cette procédure, chaque prisonnier retrouve son propre numéro dans l’un des tiroirs qu’il a ouverts, alors tous les prisonniers sont graciés. En revanche, si un seul prisonnier échoue à trouver son numéro, tous les prisonniers sont exécutés.
+Avant que le premier prisonnier n’entre dans la salle, les prisonniers sont autorisés à se concerter afin de définir une stratégie commune, mais toute communication est interdite une fois la procédure commencée.
+
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{2.1}{0} Montrer qu' il existe une stratégie permettant au groupe de prisonniers de survivre avec une probabilité supérieure à $1-\log(2)$.
+
+\item\indicators{2.5}{0} Montrer que cette stratégie est optimale.
+
+\item\indicators{1.4}{0} Finalement, par souci d’organisation, le gardien propose aux prisonniers de se répartir en dix groupes de dix personnes. À l’intérieur de chaque groupe, chaque prisonnier se voit attribuer un numéro compris entre 1 et 10 (il y aura donc, par exemple, exactement dix prisonniers portant le numéro 7). Dans cette nouvelle configuration, chaque prisonnier d’un groupe est autorisé à ouvrir cinq tiroirs parmi les dix tiroirs disponibles (contenant les numéros de 1 à 10), dans l’espoir d’y trouver son propre numéro. Si l’un quelconque des prisonniers échoue à trouver son numéro, alors tous les prisonniers seront exécutés. Si vous étiez prisonnier, accepteriez-vous l’alternative proposée par le gardien ?
+
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item La stratégie est la suivante. On numérote les prisonniers avec des numéros distincts choisis aléatoirement de $1$ à $100$. Les tiroirs sont également numérotés de $1$ à $100$. Lorsque le prisonnier $i$ entre dans la pièce, il commence par ouvrir le tiroir numéro $i_1 = i$ et y trouve le numéro $i_2$. Si $i_2 = i$, il a trouvé son numéro et c'est gagné. Sinon, il ouvre le tiroir numéro $i_2$ et y trouve le numéro $i_3$. Si $i_3 = i$, il a gagné, sinon il continue en ouvrant le tiroir numéro $i_3$, et ainsi de suite. 
+
+Soit $\sigma : \{1, \dots, 100\} \to \{1, \dots, 100\}$ la fonction telle que le tiroir $j$ contient le numéro $\sigma(j)$. Il est important de remarquer que $\sigma$ est une permutation aléatoire. Toute permutation se décompose en cycles. En suivant cette stratégie, le prisonnier $i$ explore exactement le cycle contenant $i$. Ainsi, si ce cycle est de longueur $n \le 50$, le prisonnier trouve son numéro. 
+
+La probabilité que chaque prisonnier retrouve son numéro est donc la probabilité que tous les cycles de la permutation aient une longueur au plus égale à $50$. Pour estimer cette probabilité, considérons les $M!$ permutations possibles sur $M = 100$ éléments, et comptons le nombre de permutations ayant au moins un cycle de longueur supérieure à $50$.
+
+Le nombre de cycles de taille $n$ sur $M$ éléments est 
+\[
+\binom{M}{n} \cdot (n-1)!,
+\] 
+où le facteur $\binom{M}{n}$ correspond au choix des éléments du cycle et le facteur $(n-1)!$ au choix de l'ordre cyclique. Les $M-n$ éléments restants se permutent de manière indépendante, ce qui donne $(M-n)!$ possibilités. Ainsi, le nombre total de permutations ayant un cycle de longueur $n > M/2$ est 
+\[
+\binom{M}{n} (n-1)! (M-n)! = \frac{M!}{n}.
+\]
+
+La probabilité $p$ de succès est donc (pour $M$ pair)
+\[
+p = 1 - \frac{1}{M!} \sum_{n = M/2 + 1}^{M} \frac{M!}{n} = 1 - \sum_{n = M/2 + 1}^{M} \frac{1}{n} > 1-\int_{M/2}^M \frac{1}{t}dt = 1- \log(2).
+\]
+
+\item Pour simplifier, on explique l'argument avec la version à 10 prisonniers et 10 tiroirs. Dans le jeu considéré ci-dessus (Jeu 1), chaque prisonnier peut ouvrir 5 tiroirs. Sans perte, on peut modifier légèrement les règles : chaque prisonnier doit continuer à ouvrir des tiroirs jusqu'à trouver le tiroir contenant son numéro, et les prisonniers gagnent si aucun prisonnier n'ouvre plus de 5 tiroirs. 
+
+On considère Jeu 2, où tous les prisonniers entrent ensemble dans la salle, avec les règles suivantes : 
+
+\begin{itemize}
+    \item Le prisonnier $1$ commence à ouvrir les tiroirs jusqu'à trouver son numéro, puis s'arrête.
+    \item Ensuite, le prisonnier dont le numéro n'a pas encore été révélé et ayant le plus petit numéro disponible prend le relais et ouvre les tiroirs jusqu'à trouver son numéro, et ainsi de suite.
+\end{itemize}
+Les prisonniers gagnent si aucun prisonnier n'ouvre plus de 5 tiroirs. Observons le déroulement d'une partie de Jeu 2 : on note les numéros dans l'ordre dans lequel ils sont découverts. Cette liste suffit pour déterminer combien de tiroirs chaque prisonnier a ouvert. Par exemple, si l'ordre est 
+\(
+2,6,1,4,9,7,10,8,3,5,
+\)
+on sait que le prisonnier $1$ a découvert 2, 6 et 1 ; ensuite le prisonnier $3$ a découvert 4, 9, 7, 10, 8 et 3, et enfin le prisonnier $5$ a découvert 5. Dans cet exemple, les prisonniers ne gagnent pas car un prisonnier a ouvert 6 tiroirs. Remarquons que toute liste de numéros de $1$ à $10$ est également probable : la probabilité d'obtenir un ordre donné est $1/10!$, quelle que soit la stratégie utilisée. Cela signifie que la probabilité de succès dans Jeu 2 est complètement indépendante de la stratégie choisie. Pour déterminer la probabilité de succès, on associe à chaque ordre de découverte une permutation en notation cyclique. Le premier cycle correspond aux numéros découverts par le prisonnier $1$, le second cycle à ceux découverts par le prisonnier $2$, et ainsi de suite. Cette correspondance est bijective. On peut organiser les cycles de sorte que le plus petit élément de chaque cycle soit écrit en dernier et les cycles soient triés par ordre croissant de ces derniers éléments. Ainsi, la probabilité de succès dans Jeu 2 est exactement la probabilité qu'une permutation aléatoire de 10 éléments n'ait pas de cycle de longueur supérieure à 5.  
+
+
+Maintenant, si une stratégie donnée réussit pour Jeu 1, elle peut être adaptée à Jeu 2 : le prisonnier $i$ ouvre les tiroirs selon la stratégie de Jeu 1, en observant simplement les numéros (sans perdre de tour si le tiroir indiqué est déjà ouvert). Or, dans Jeu 2, toutes les stratégies donnent la même probabilité de succès. Par conséquent, aucune stratégie dans Jeu 1 ne peut dépasser la probabilité obtenue par la stratégie de la question précédente. Cela montre que cette stratégie est optimale.
+
+\item Il est rationnel d’accepter l’alternative proposée par le gardien. En effet, dans cette nouvelle configuration, chaque groupe de dix prisonniers est confronté exactement au même problème classique avec $10$ prisonniers et $10$ tiroirs, chaque prisonnier pouvant ouvrir $5$ tiroirs. En adoptant la stratégie de la question 1, un groupe de dix prisonniers parvient à retrouver tous les numéros avec une probabilité strictement positive, égale à
+\[
+p \approx 0.354.
+\]
+L’élément crucial est que les dix groupes peuvent convenir à l’avance d’appliquer \emph{exactement la même stratégie déterministe}. Dans ce cas, les événements « le groupe réussit » ne sont pas indépendants : tous les groupes réussissent ou échouent simultanément. Autrement dit, la probabilité que l’ensemble des prisonniers survivent est égale à la probabilité de succès d’un seul groupe, soit environ $35\%$.
+En comparaison, dans la situation initiale avec $100$ prisonniers et $100$ tiroirs, la probabilité de succès maximale est
+\[
+p \approx 0.312,
+\]
+ce qui est strictement inférieur à $0.354$.
+
+
+\end{enumerate}
+
+\subsection*{Notes et références}
+
+Le problème des 100 prisonniers a été initialement étudié en 2003 par Anna Gál et Peter Bro Miltersen lors du \emph{30th International Colloquium on Automata, Languages and Programming} (ICALP) \cite{gal2003cell}. Dans leur version, le directeur de la prison colorie aléatoirement des bandes de papier correspondant aux noms des prisonniers en rouge ou bleu et les place dans des tiroirs, certains pouvant être vides. Chaque prisonnier peut ouvrir la moitié des tiroirs et doit deviner correctement la couleur qui correspond à son nom pour que l'équipe gagne. Initialement, Gál et Miltersen pensaient que la probabilité de succès tendait rapidement vers zéro lorsque le nombre de prisonniers augmentait. Cependant, Sven Skyum, collègue de Miltersen à l'Université d'Aarhus, a attiré son attention sur la stratégie des cycles pour le cas sans tiroirs vides. La découverte de cette stratégie a été laissée comme exercice dans l'article original, qui a reçu le prix du meilleur article.
+
+Par la suite, le problème est entré dans la littérature combinatoire et algorithmique sous diverses formes, par exemple avec des cartes sur une table \cite{blahut2014cryptography} ou des portefeuilles dans des casiers \cite{warshauer2006locker}. Sous la forme d'un problème de prisonniers, il a été posé en 2006 par \cite{Poeppe2006Freiheit} et  \cite{winkler2006names}. Avec de légères modifications, cette version a été reprise par Philippe Flajolet, Robert Sedgewick et Richard P. Stanley dans leurs manuels de combinatoire \cite{flajolet2009analytic, stanley2013algebraic}. Le problème, ou énigme, ainsi qu'une explication détaillée de la solution, ont également été présentés par la chaîne \emph{Veritasium} dans une vidéo sur YouTube en 2023.
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+

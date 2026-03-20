@@ -1,0 +1,151 @@
+%logique
+%informatique
+\mysection{Cent prisonniers et une ampoule}{Enigmath}{25 février 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Cent prisonniers sont enfermés dans des cellules individuelles. 
+Chaque cellule est dépourvue de fenêtres et totalement insonorisée. 
+Il existe une salle commune contenant une unique ampoule électrique, 
+initialement éteinte. Aucun prisonnier ne peut voir l’ampoule depuis sa cellule.
+
+Chaque jour, le gardien choisit un prisonnier de manière équiprobable, 
+et celui-ci est conduit dans la salle commune ; à la fin de la journée, 
+il est ramené dans sa cellule. Pendant qu’il se trouve dans la salle, 
+le prisonnier peut, s’il le souhaite, basculer l’état de l’ampoule. 
+Il a également la possibilité d’affirmer que l’ensemble des 100 prisonniers 
+a déjà visité la salle commune. Si cette affirmation est fausse 
+(c’est-à-dire si au moins un prisonnier n’y est jamais allé), 
+tous les prisonniers sont exécutés. 
+En revanche, si l’affirmation est vraie, tous les prisonniers sont libérés. 
+
+Avant le début de la procédure, les prisonniers ont la possibilité 
+de se réunir dans la cour pour élaborer une stratégie commune. 
+
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{1.3}{0}  Trouvez une stratégie permettant aux prisonniers de s'en sortir.
+\item\indicators{1.2}{0} Calculez le nombre espéré de visites pour cette stratégie.
+    
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Imaginons que chaque prisonnier possède un jeton (virtuel). Avant le début du jeu, un prisonnier doit être désigné comme collecteur. 
+Son objectif est de collecter les $n - 1$ jetons des autres prisonniers. 
+
+Un état \textsc{ON} de l’interrupteur correspond au cas où un jeton 
+est présent dans la salle, tandis que l’état \textsc{OFF} signifie qu’aucun jeton n’y est présent.
+
+Les $n - 1$ prisonniers doivent essayer 
+de déposer leur jeton dans la salle : 
+s’ils entrent lorsque l’état est \textsc{ON}, ils laissent l’état inchangé 
+et leur nombre de jetons ne change pas. 
+S’ils entrent lorsque l’état est \textsc{OFF} et qu’ils possèdent encore 
+un jeton, ils le déposent en mettant l’interrupteur sur \textsc{ON}.
+
+Lorsque le collecteur entre dans la salle et que l’état est \textsc{ON}, 
+il prend le jeton et met l’interrupteur sur \textsc{OFF}. 
+Sinon, il ne fait rien. 
+Lorsque le collecteur a $n$ jeutons, il sait que tous les jetons requis 
+ont été collectés et le jeu peut être arrêté.
+
+\item On peut diviser les nuits en $n - 1$ périodes avec l'interrupteur sur \textsc{OFF} 
+et $n - 1$ périodes avec l'interrupteur sur \textsc{ON}.  
+
+La durée espérée d'une période avec l'interrupteur sur \textsc{ON} est $n$, 
+car seul le collecteur peut le remettre sur \textsc{OFF} (et la probabilité de sa visite est $1/n$).  
+La durée espérée de la $(n - i)$-ième période avec l'interrupteur sur \textsc{OFF} est $n/i$, 
+car seuls $i$ prisonniers possèdent encore un jeton (et la probabilité que l’un d’eux visite la salle est $i/n$).  
+
+En additionnant toutes ces périodes, on obtient un nombre espéré de visites égal à  
+\[
+n(n-1) + n H_{n-1},
+\]  
+où $H_n = 1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n}$ est la série harmonique.
+    
+\end{enumerate}
+
+\subsection*{Notes et références}
+L’énigme connue sous le nom des \emph{100 prisonniers et une ampoule}
+constitue un problème mathématique classique qui a suscité un intérêt
+durable. Elle a fait l’objet d’analyses approfondies au début des années
+2000, notamment en 2002~\cite{wu2002100}, 2003~\cite{dehaye2003one}
+et 2004~\cite{winkler2004mathematical}. Un ouvrage entier lui a par ailleurs
+été consacré~\cite{van2015one}, ce qui témoigne de son importance
+et de sa valeur pédagogique.
+
+Dans~\cite{wu2002100}, plusieurs stratégies concurrentes sont présentées :
+\begin{itemize}
+    \item la stratégie du \emph{compteur unique} (ou collecteur) ;
+    \item un schéma de comptage à deux niveaux ;
+    \item un schéma de comptage binaire ;
+    \item une méthode de sélection dynamique du compteur.
+\end{itemize}
+
+L’article~\cite{majerech2022100} propose une synthèse des principales
+contributions, en clarifiant les différentes approches stratégiques
+et en replaçant les améliorations successives dans leur contexte
+historique.
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%\textbf{Questions} :\begin{enumerate}\item \emoji{hot-pepper} Quelle est la stratégie optimale qu’ils peuvent adopter de manière à garantir qu’un jour, l’un d’entre eux pourra faire une déclaration correcte ?\item Les détenus n'ont aucune notions du temps, en particulier, il ne savent s'ils sont les premiers à être appelés, ni combien de prisonniers sont passé dans la salle entre deux appels successifs.\end{enumerate}
+
+
+%https://arxiv.org/pdf/2208.00771
+
+
+
+%\newpage

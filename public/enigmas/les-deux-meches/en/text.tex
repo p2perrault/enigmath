@@ -1,0 +1,94 @@
+%arithmetic
+\mysection{The Two Wicks}{Enigmath}{18 January 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+We are given two ropes, each of which burns completely in exactly one hour when lit at one end with a lighter. However, the burning rate is not necessarily uniform: for instance, three quarters of a rope may burn in ten minutes, while the remaining quarter takes fifty minutes.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+    \item\indicators{1.0}{0} How can one measure exactly a 15-minute interval using these ropes?
+
+    \item\indicators{1.6}{1.7} Which durations can be measured using $n$ ropes?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Light both ends of the first rope and one end of the second rope simultaneously.  
+
+The first rope will burn out in exactly 30 minutes, regardless of its non-uniform burning rate. When it is completely burned, light the other end of the second rope.  
+
+From that moment on, the second rope is burning from both ends and will therefore take exactly 15 minutes to finish burning. This allows us to measure a 15-minute interval.
+
+\item We consider a procedure $P_n$ using $n$ ropes, and denote by $I(P_n)$ the set of its \emph{significant times}, i.e., moments at which a rope is lit or extinguishes.
+
+Assume we have $n+1$ ropes and consider the last rope used in a procedure $P_{n+1}$ extending a procedure $P_n$ involving the first $n$ ropes. For this last rope, there are only two possible operations.
+
+\begin{itemize}
+\item \textbf{Lighting a single end.}  
+Let $a$ be the time at which this end is lit. This time must be constructible using the first $n$ ropes, hence $a \in I(P_n)$.  
+
+The rope then burns completely in one hour, producing a new significant time
+\[
+a+1 \in I(P_{n+1}).
+\]
+
+\item \textbf{Lighting both ends.}  
+Let $a \le b$ be the times at which the two ends are lit. These times must belong to $I(P_n)$, so $a,b \in I(P_n)$.  
+
+For this to be physically valid, the rope must not be fully burned before the second end is lit, which requires
+\[
+b - a \le 1.
+\]
+
+In this case, the rope finishes burning at time
+\[
+b + \frac{1 - (b-a)}{2} = \frac{a + b + 1}{2},
+\]
+which therefore belongs to $I(P_{n+1})$.
+\end{itemize}
+
+The measurable durations are not only the significant times themselves, but also differences between them. Thus, the set of measurable durations for a procedure $P_n$ is
+\[
+\Delta(P_n) \triangleq \{x - y \mid x,y \in I(P_n),\ x \ge y\}.
+\]
+
+The durations measurable with $n$ ropes are therefore
+\[
+\bigcup_{P_n} \Delta(P_n).
+\]
+
+These sets can be generated using the following code:
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2.py}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+The set $F$ of times measurable with such wicks is known as the set of \emph{fusible numbers}. It was discovered and studied in detail by \cite{erickson2022fusible}. Although these objects had been explored informally for several years, it was only recently that these authors provided a rigorous treatment of their fine structure, along with surprising consequences involving notions of unprovability.
+
+Understanding fusible numbers requires advanced logical and ordinal techniques that go beyond Peano arithmetic. This provides a striking example of a seemingly elementary problem whose fundamental properties are not provable within this axiom system \cite{Delahaye2021Meches}.
+
+Fusible numbers contain all natural integers and form a well-ordered subset of the dyadic rationals, i.e., rationals whose denominator is a power of two. Being well-ordered means that every strictly decreasing sequence of fusible numbers is finite. Moreover, the order type of $F$ is $\varepsilon_0$, a fundamental transfinite ordinal \cite{WikipediaEpsilonNumber}.
+
+In particular, for every natural integer $n$, there exists a unique smallest fusible number strictly greater than $n$, and it is of the form
+\[
+n + \frac{1}{2^k},
+\]
+for some integer $k$. The growth of $k$ as a function of $n$ is extremely fast: already at $n=3$, this value exceeds, in Knuth’s up-arrow notation, the quantity $2 \uparrow^{9} 16$ \cite{erickson2022fusible}. The existence of such a $k$ for every $n$ cannot be proven in Peano arithmetic.
+
+These puzzles originate from recreational mathematics. In a collection titled \emph{Shoelace Clock Puzzles}, presented by Dick Hess at the 1998 \emph{Gathering for Gardner}, the idea is attributed to Harvard statistician Carl Morris \cite{Winkler2004UsesOfFuses}. They are also closely related to classical measurement puzzles such as water pouring problems \cite{WikipediaWaterPouringPuzzle}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

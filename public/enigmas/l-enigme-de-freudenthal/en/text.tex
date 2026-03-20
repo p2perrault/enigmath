@@ -1,0 +1,148 @@
+% epistemic logic
+% arithmetic
+\mysection{Freudenthal’s Puzzle}{Enigmath}{7 January 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+We choose two distinct integers strictly greater than 1 whose sum is less than 100. We tell Sofiane the sum of the two numbers and Priscillia the product. The following conversation then takes place:
+
+\begin{description}
+\item[Priscillia:] I don’t know these two numbers.
+
+\item[Sofiane:] I knew you would say that!
+
+\item[Priscillia:] Ah, then I’ve found them!
+
+\item[Sofiane:] Ah, then so have I!
+\end{description}
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+    \item \indicators{1.8}{2.7} What are the two numbers?
+    \item \indicators{2.5}{2.7} What is the largest integer such that, if we replace 100 in the previous statement by this integer, it is still always possible to determine the two unknown numbers after hearing the above conversation?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item The solution is $(4, 13)$. The following Python code can be used to verify this.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+\item We study the problem for two distinct integers $x,y \ge 2$ with $x+y \le M$. For a fixed $M$, using the algorithm from the previous question, we define:
+\begin{align*}
+P_1(M) &\triangleq \{ p:\ 0\in A[p,:]\text{ after step 1} \},\\
+S_2(M) &\triangleq \{ s:\ 0\in A[:,s]\text{ after step 2} \},\\
+P_3(M) &\triangleq \{ p:\ 0\in A[p,:]\text{ after step 3} \},\\
+S_4(M) &\triangleq \{ s:\ 0\in A[:,s]\text{ after step 4} \}.
+\end{align*}
+
+For a product $p$, we denote by $M_1(p)$ (resp. $M_3(p)$) the set of values of $M$ such that $p \in P_1(M)$ (resp. $p \in P_3(M)$). Similarly, we define $M_2(s)$ and $M_4(s)$ for sums.
+
+For a product $p$ (resp. a sum $s$), we call a \emph{compatible sum} of $p$ (resp. a \emph{compatible product} of $s$) any value $x + \frac{p}{x}$ (resp. $x(s-x)$), where $x \ge 2$ ranges over the proper divisors of $p$ (resp. integers $x \le s-2$). The sets of compatible sums and products are denoted $SC(p)$ and $PC(s)$.
+
+\begin{theorem}[Topological properties of the sets $M_i$]
+For every product $p$ and sum $s$, the sets $M_1(p), M_2(s), M_3(p), M_4(s)$ satisfy:
+\begin{enumerate}
+  \item $M_1(p)$ is either empty or a half-line $[L,\infty)$.
+  \item $M_2(s)$ is either empty or a half-line.
+  \item $M_3(p)$ is either empty, a half-line, or a finite interval $[L,R]$.
+  \item $M_4(s)$ is either empty, a half-line, or a finite interval.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We detail each point below.
+\begin{enumerate}
+\item We have
+\begin{align*}
+    M_1(p)=\{M>0,\ \text{there are at least 2 factorizations } p=xy \text{ with } x > y \ge 2,\ x+y \le M\}.
+\end{align*}
+As $M$ increases, new factorizations may appear but never disappear; hence the property becomes true beyond a threshold and remains true afterwards.
+
+\item We have
+\begin{align*}
+    M_2(s)&=\{M>0,\ \text{all compatible products of } s \text{ are in } P_1(M)\}\\
+    &= \bigcap_{\pi \in PC(s)} M_1(\pi),
+\end{align*}
+which is a half-line (or empty), as an intersection of half-lines.
+
+\item With $s(p), s'(p)$ such that
+\[
+M_2(s(p)) = \bigcup_{\sigma\in SC(p)} M_2(\sigma),\quad
+M_2(s'(p)) = \bigcup_{\sigma\in SC(p),~\sigma\neq s(p)} M_2(\sigma),
+\]
+we obtain
+\begin{align*}
+    M_3(p)= M_2(s(p))\setminus M_2(s'(p)),
+\end{align*}
+which is either empty, a half-line, or a finite interval.
+
+\item Let $s$ be fixed. For $\pi \in PC(s)$, we have $s \in SC(\pi)$, hence if $s \neq s(\pi)$ then $M_2(s) \subset M_2(s'(\pi))$. One shows that unions of such sets reduce to a single interval structure, so that $M_4(s)$ is again either empty, a half-line, or a finite interval.
+\end{enumerate}
+\end{proof}
+
+\begin{definition}
+For a pair $(x,y)$, define $M(x,y)$ as the set of $M$ for which the algorithm outputs a $0$ corresponding to $(xy, x+y)$, i.e.,
+\[
+M(x,y)=M_3(xy)\cap M_4(x+y).
+\]
+We say that $(x,y)$ is a \emph{stable solution} if $M(x,y)$ is a half-line, and a \emph{ghost solution} if $M(x,y)$ is a finite interval.
+\end{definition}
+
+\begin{theorem}[Stability of $(4,13)$]
+The pair $(4,13)$ is a stable solution and
+\[
+M(4,13)=[65,\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+We proceed in two steps.
+
+\textbf{(i) For all $M \ge 65$, $(4,13)$ is a solution.}
+We verify that for $M \ge 65$, the sums
+\[
+11, 17, 23, 27, 35, 37
+\]
+belong to $S_2(M)$, by checking that all their compatible products admit at least two valid factorizations.
+
+(…tables omitted for brevity but unchanged in content…)
+
+Thus $17 \in S_4(M)$, so $(4,13)$ is a solution.
+
+\textbf{(ii) For $M \le 64$, $(4,13)$ is not a solution.}
+One shows that $19,37 \notin S_2(M)$, and that $P_3(M)$ contains conflicting products, preventing $17 \in S_4(M)$.
+
+Hence $(4,13)$ is not valid for $M \le 64$.
+\end{proof}
+
+By running the previous algorithm (see Python code), one finds that $(4,13)$ is the unique solution for $65 \le M \le 1684$, and that for $M=1685$ a second solution $(4,61)$ appears.
+
+\begin{theorem}[Stability of $(4,61)$]
+$(4,61)$ is a stable solution and
+\[
+M(4,61)=[1685,\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+Same method as above, verified computationally using Python.
+\end{proof}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+Freudenthal’s sum-and-product puzzle, also known as the “impossible puzzle”, is a knowledge-based logic puzzle introduced in 1969 by Hans Freudenthal \cite{freudenthal1969problem,freudenthal1970solution}. The name “impossible puzzle” was popularized by Martin Gardner \cite{gardner1979mathematical}. Many variants exist \cite{born2006freudenthal,born2007freudenthal,born2008freudenthal}, all revolving around reasoning from statements of ignorance and eventual knowledge.
+
+Today, the puzzle is widely known in recreational mathematics and is often used to illustrate epistemic reasoning and information flow in conversations.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

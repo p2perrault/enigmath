@@ -1,0 +1,150 @@
+% probability
+% game theory
+\mysection{The Three Dice Challenge}{Enigmath}{January 7, 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+Consider a game involving \(K\) players. Each player receives three six-sided dice. All players simultaneously roll their three dice and obtain a score defined as the sum of the three outcomes. After this first roll, each player must decide:
+\begin{itemize}
+    \item either to keep this score and end their turn,
+    \item or to reroll all three dice in an attempt to obtain a better score.
+\end{itemize}
+If a player chooses to reroll, they irrevocably lose their previous score, even if it was higher. Each player may reroll at most twice, meaning they perform between one and three rolls in total. Intermediate scores are kept secret until the end of the game. Once all players have finished, the scores are revealed. The player with the smallest score is declared the loser. In case of a tie for the lowest score, the loser is chosen uniformly at random among those tied.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{2.1}{2.9} Determine, as a function of \(K\), a profile of pure strategies (i.e., non-randomized) such that each player plays a best response given the choices of the other players.
+\item\indicators{2.2}{0} Consider a single player facing a coalition of the \(K-1\) other players, and focus on mixed strategies (where actions are selected randomly according to a probability distribution). Show that, without loss of generality, the problem reduces to a zero-sum game of size \(120 \times 120\) between two players (the single player versus the coalition).
+\item\indicators{2.3}{0} Generalizing to \(\ell+1\) rolls, show that a single player facing a coalition of the \(K-1\) other players can be reduced to a zero-sum game of dimension \(\binom{14 + \ell}{\ell} \times \binom{14 + \ell}{\ell}\).
+\item\indicators{1.1}{3.3} Consider again the fully competitive setting (no coalition). Assume that after each reroll, all players observe the number \(L\) of players still active (who have not yet stopped). For three rolls and for all \(K \le 100\), determine a profile of pure strategies such that each player plays a best response given the decisions of the others.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+
+\item Let \(p_s\) denote the probability that a roll of three dice yields a total score equal to \(s\). A pure threshold strategy is defined by two integers \(t_1, t_2 \in \{4, \dots, 18\}\) such that:
+\begin{itemize}
+\item after the first roll yielding score \(s\), the player keeps the score if \(s \geq t_1\), otherwise rerolls;
+\item after the second roll yielding \(s'\), the player keeps the score if \(s' \geq t_2\), otherwise rerolls one last time.
+\end{itemize}
+
+We first assume that \(K \geq 2{,}887{,}502\). For the strategy \((4,4)\), let \(X\) denote the final score. We show that this strategy is a best response when all players play \((4,4)\), hence a symmetric Nash equilibrium.
+
+The probability of losing given that the score is \(s\) is:
+\begin{align*}
+f_X(s)
+&= 
+\sum_{j=0}^{K-1} \binom{K-1}{j} 
+\mathbb{P}(X = s)^j 
+\mathbb{P}(X > s)^{K-1-j} 
+\frac{1}{j+1} \\
+&= 
+\frac{\mathbb{P}(X \geq s)^K - \mathbb{P}(X > s)^K}{K\,\mathbb{P}(X = s)}.
+\end{align*}
+
+It follows that \(f_X(s)\) is decreasing in \(s\). The optimal threshold therefore satisfies:
+\[
+t_i = \min \{ s \mid f_X(s) \leq E_i \}.
+\]
+
+We obtain the stability conditions for \((4,4)\), in particular:
+\[
+f_X(4) \leq p_3^2 f_X(3),
+\]
+which holds for \(K \geq 2{,}887{,}502\).
+
+For other values of \(K\), a numerical algorithm (fixed-point iteration) yields the following equilibria:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c}
+\textbf{Range of \(K\)} & \textbf{Thresholds \((t_1, t_2)\)} \\
+\hline
+$3 > K \geq 2$ & $(13, 12)$ \\
+$4 > K \geq 3$ & $(12, 12)$ \\
+$8 > K \geq 4$ & $(12, 11)$ \\
+$11 > K \geq 8$ & $(11, 11)$ \\
+$18 > K \geq 11$ & $(11, 10)$ \\
+$34 > K \geq 18$ & $(10, 10)$ \\
+$51 > K \geq 34$ & $(10, 9)$ \\
+$120 > K \geq 51$ & $(9, 9)$ \\
+$190 > K \geq 120$ & $(9, 8)$ \\
+$546 > K \geq 190$ & $(8, 8)$ \\
+$946 > K \geq 546$ & $(8, 7)$ \\
+$3{,}265 > K \geq 946$ & $(7, 7)$ \\
+$6{,}509 > K \geq 3{,}265$ & $(7, 6)$ \\
+$31{,}019 > K \geq 6{,}509$ & $(6, 6)$ \\
+$77{,}495 > K \geq 31{,}019$ & $(6, 5)$ \\
+$713{,}156 > K \geq 77{,}495$ & $(5, 5)$ \\
+$2{,}852{,}409 > K \geq 713{,}156$ & $(5, 4)$ \\
+$K \geq 2{,}852{,}409$ & $(4, 4)$ \\
+\end{tabular}
+\end{center}
+
+\item
+Consider a coalition of \(K-1\) players. By introducing an auxiliary uniform random variable, the probability that the isolated player loses can be written as the expectation of a product. Using symmetrization and the arithmetic–geometric inequality, one can restrict attention to symmetric strategies for the coalition.
+
+The game then reduces to a zero-sum game between two players:
+\[
+\text{single player vs coalition}.
+\]
+
+The remaining pure strategies are pairs \((t_1,t_2)\) with \(t_1 \ge t_2\), yielding:
+\[
+\frac{15 \cdot 16}{2} = 120
+\]
+strategies.
+
+Hence, the game is equivalent to a \(120 \times 120\) matrix.
+
+\item
+Generalizing to \(\ell+1\) rolls, strategies become vectors of length \(\ell\) with values in \(\{4,\dots,18\}\). After eliminating dominated strategies and applying symmetry, only non-increasing sequences remain.
+
+The number of such sequences is:
+\[
+\binom{14 + \ell}{\ell}.
+\]
+
+Thus, the game reduces to a matrix:
+\[
+\binom{14 + \ell}{\ell} \times \binom{14 + \ell}{\ell}.
+\]
+
+\item
+We now consider the dynamic case where players observe the number \(L\) of active players. We look for a pure equilibrium depending on \(L\).
+
+Numerical computations show that the optimal strategy is a threshold strategy depending on \(L\), with discrete transitions as \(L\) varies.
+
+The equilibrium profile for \(K \le 100\) is given by:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|c|l}
+\hline
+$K$ & $t_1$ & Structure of $t_2(L)$ \\
+\hline
+2 & 13 & $13\{L=0\}, 12\{L=1\}$ \\
+3–5 & 12 & $12\{0\le L\le1\}, 11\{2\le L\le K-1\}$ \\
+6 & 12 & $12\{0\le L\le1\}, 11\{2\le L\le4\}, 10\{L=5\}$ \\
+7–12 & 11 & $11\{0\le L\le4\}, 10\{5\le L\le K-1\}$ \\
+13–17 & 11 & $11\{0\le L\le4\}, 10\{5\le L\le11\}, 9\{12\le L\le K-1\}$ \\
+18–30 & 10 & $10\{0\le L\le11\}, 9\{12\le L\le K-1\}$ \\
+31–48 & 10 & $10\{0\le L\le11\}, 9\{12\le L\le29\}, 8\{30\le L\le K-1\}$ \\
+49–50 & 10 & $10\{0\le L\le11\}, 9\{12\le L\le29\}, 8\{30\le L\le49\}$ \\
+51–87 & 9 & $9\{0\le L\le29\}, 8\{30\le L\le K-1\}$ \\
+88–100 & 9 & $9\{0\le L\le29\}, 8\{30\le L\le87\}, 7\{88\le L\le K-1\}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+This problem is inspired by game theory and Nash equilibria. It relies on the notion of optimal strategies in a multi-agent setting.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

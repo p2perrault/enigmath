@@ -1,0 +1,189 @@
+%logic
+\mysection{Weighing Problem}{Enigmath}{January 7, 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+You are given a certain number of balls that look identical, all having the same weight except one (the intruder), which has a slightly different weight. The goal is to identify the intruder using a two-pan balance scale that only indicates whether two groups have equal weight or whether one side is heavier than the other.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.2}{0} Knowing that the intruder is lighter, identify it among 27 balls in at most three weighings.
+\item\indicators{2.7}{0} This time you do not know whether the intruder is heavier or lighter; identify it among 13 balls in at most three weighings.
+\item \indicators{3.4}{0} Generalization: Let $P$ be the number of allowed weighings. Express, as a function of $P$, the maximum number $N$ of balls such that there exists a strategy to determine the intruder among $N$ balls in at most $P$ weighings (the intruder may be either lighter or heavier).
+%\item \emoji{hot-pepper}\emoji{hot-pepper}\emoji{hot-pepper} What happens if there are at most two identical intruders among $N=11$ balls, whose weights differ from the standard weight by the same unknown fixed amount (positive or negative)?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item \label{Knowing the intruder is lighter}
+One can identify a lighter ball among \( 3^k \) balls using \( k \) weighings (this method also works if the intruder is heavier).
+For 27 balls, we proceed as follows:
+\begin{itemize}
+    \item Divide the 27 balls into 3 groups of 9.
+    \item Compare two groups on the scale:
+    \begin{itemize}
+        \item if they balance, the lighter ball is in the third group;
+        \item otherwise, it is in the lighter group.
+    \end{itemize}
+    \item Repeat this process with the selected group of 9 (split into 3 groups of 3), and finally with the last 3 balls.
+\end{itemize}
+Thus, in 3 weighings, we successively isolate a group of 9, then 3, then the lighter ball.
+
+\item 
+  \textbf{First weighing}: We divide the 13 balls into three groups:
+  \begin{itemize}
+    \item two groups of 4 balls each,
+    \item one group of the remaining 5 balls.
+  \end{itemize}
+  We weigh the two groups of 4 balls against each other:
+  \begin{itemize}
+    \item Balance: the different ball is in the group of 5. Proceed to step 2a.
+    \item Imbalance: the different ball is among the 8 weighed balls. Proceed to step 2b.
+  \end{itemize}
+
+  \textbf{Second weighing (case 2a)}: We select 3 balls from the group of 5 and compare them with 3 known-normal balls from the balanced group:
+  \begin{itemize}
+    \item Balance: the different ball is among the remaining 2. For the \textbf{third weighing}, compare one of them with a known ball. If balanced, it is the untested one; otherwise, it is the one on the scale.
+    \item Imbalance: the different ball is among the 3 tested ones, and the direction indicates whether it is heavier or lighter. For the \textbf{third weighing}, apply the method from question~\ref{Knowing the intruder is lighter} for 3 balls and 1 weighing ($k=1$).
+  \end{itemize}
+
+  \textbf{Second weighing (case 2b)}: Remove three balls from the heavier pan, transfer three balls from the lighter pan to the heavier one, and place three previously unweighed balls onto the lighter pan. Carefully track the origin of each ball.
+
+Three cases may occur:
+\begin{itemize}
+  \item The same pan remains heavier: either the remaining ball on that pan is heavier, or the one on the other pan is lighter. A \textbf{third weighing} between one of these two and one of the other 11 balls concludes.
+  
+  \item The originally heavier pan becomes lighter: one of the transferred balls is lighter. For the \textbf{third weighing}, apply question~\ref{Knowing the intruder is lighter} ($k=1$).
+  
+  \item The two pans balance: the different ball is among the three removed from the originally heavier pan, and it is heavier. For the \textbf{third weighing}, apply question~\ref{Knowing the intruder is lighter} ($k=1$).
+\end{itemize}
+
+\item \textbf{Solution for \(
+3 \leq N \leq \frac{3^P - 1}{2}
+\)}:
+
+We work in $\{0,1,2\}^P$ and define $A$ as the set of
+\(
+\frac{3^P - 3}{2}
+\)
+vectors in $\{0,1,2\}^P$ whose first change of digit from the start is either $0 \to 1$, $1 \to 2$, or $2 \to 0$.
+
+For example, when $P = 3$, $A$ contains
+\[
+\begin{bmatrix}
+0 \\ 0 \\ 1
+\end{bmatrix},
+\begin{bmatrix}
+0 \\ 1 \\ 0
+\end{bmatrix},
+\begin{bmatrix}
+0 \\ 1 \\ 1
+\end{bmatrix},
+\begin{bmatrix}
+0 \\ 1 \\ 2
+\end{bmatrix},
+\begin{bmatrix}
+1 \\ 1 \\ 2
+\end{bmatrix},
+\begin{bmatrix}
+1 \\ 2 \\ 1
+\end{bmatrix},
+\begin{bmatrix}
+1 \\ 2 \\ 2
+\end{bmatrix},
+\begin{bmatrix}
+1 \\ 2 \\ 0
+\end{bmatrix},
+\begin{bmatrix}
+2 \\ 2 \\ 0
+\end{bmatrix},
+\begin{bmatrix}
+2 \\ 0 \\ 2
+\end{bmatrix},
+\begin{bmatrix}
+2 \\ 0 \\ 0
+\end{bmatrix},
+\begin{bmatrix}
+2 \\ 0 \\ 1
+\end{bmatrix}.
+\]
+
+The vectors in $A$ can be grouped into
+\(
+\frac{3^{P-1} - 1}{2}
+\)
+triplets, each obtained by cyclic permutation of the digits $0,1,2$.
+
+We label one ball with the vector consisting only of $1$s, and assign the remaining $N-1$ balls vectors from $A$, using each triplet fully before moving to the next.
+
+For $1 \leq i \leq P$ and $d \in \{0,1,2\}$, let $C(i,d)$ be the set of balls whose label has digit $d$ in position $i$.
+
+The $P$ weighings are defined as follows: in the $i$-th weighing, balls in $C(i,0)$ are placed on the left pan, those in $C(i,2)$ on the right pan, and those in $C(i,1)$ are set aside.
+
+We encode the outcome of the $i$-th weighing by $a_i \in \{0,1,2\}$:
+\[
+a_i \triangleq
+\begin{cases}
+0 & \text{left pan goes down},\\
+1 & \text{balanced},\\
+2 & \text{right pan goes down}.
+\end{cases}
+\]
+
+After $P$ weighings, the intruder is uniquely identified as either the ball labeled $a$ (heavier case) or $2-a$ (lighter case).
+
+\textbf{Impossibility for $N>\frac{3^P-1}{2}$} is proved by a counting argument based on intersections of the sets $C(i,a_i)$, showing that at most $\frac{3^P-1}{2}$ configurations can be distinguished.
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+A \emph{weighing problem} is a logical puzzle where one uses a balance scale with a limited number of weighings to determine which object among several differs in weight.
+
+The solution of classical variants is summarized in the following table:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{|X|X|c|}
+\hline
+\textbf{Assumption} &
+\textbf{Goal} &
+\textbf{Weighings for $N$ balls} \\
+\hline
+We know whether the intruder is lighter or heavier &
+Identify the intruder &
+$P=\lceil \log_{3}(N) \rceil$ \\
+\hline
+The intruder is different (lighter or heavier) &
+Identify the intruder &
+$P=\lceil \log_{3}(2N + 1) \rceil$ \\
+\hline
+The intruder may exist or all balls are identical &
+Detect existence and determine heavier/lighter &
+$P=\lceil \log_{3}(2N + 3) \rceil$ \\
+\hline
+Same as above, but one known normal ball is available &
+Detect existence and determine heavier/lighter &
+$P=\lceil \log_{3}(2N + 1) \rceil$ \\
+\hline
+Same as above, but one known normal ball is available &
+Identify the intruder &
+$P=\lceil \log_{3}(2N - 1) \rceil$ \\
+\hline
+\end{tabularx}
+\end{center}
+
+For example, with 3 weighings and $N=13$, it is not always possible to determine whether the intruder is heavier or lighter, but for $N=12$ it is possible to identify and classify it.
+
+This $N=12$ version of the problem has been known since at least 1945 and, as reported in \cite{guy1995coin},
+“it was popular on both sides of the Atlantic during World War II.”
+The solution presented here is due to~\cite{dyson19461931}.
+
+The generalization to multiple unknown defective balls is given in~\cite{chudnov2015weighing}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

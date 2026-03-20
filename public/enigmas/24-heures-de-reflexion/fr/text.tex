@@ -1,0 +1,122 @@
+%logique épistémique
+%arithmétique
+\mysection{24 heures de réflexion}{Enigmath}{17 février 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+On choisit cinq nombres $a,b,c,d,e$ vérifiant :
+$1 \le a < b < c < d < e \le 10$. 
+On communique alors :
+
+\begin{itemize}
+    \item à Simon : la somme $a+b+c+d+e$ ;
+    \item à Pierre : le produit $abcde$ ;
+    \item à Clémence : la somme des carrés $a^2+b^2+c^2+d^2+e^2$ ;
+    \item à Valère : la quantité $(a+b+c)(d+e)$.
+\end{itemize}
+
+Après une heure de réflexion, ils déclarent simultanément :
+« Je ne connais pas les cinq nombres. »
+
+Après une deuxième heure de réflexion, ils déclarent à nouveau simultanément :
+« Je ne connais pas les cinq nombres. »
+
+...
+
+Après une vingt-troisième heure de réflexion, ils déclarent encore simultanément :
+« Je ne connais pas les cinq nombres. »
+
+Après une vingt-quatrième heure de réflexion, ils s’exclament d’une même voix :
+« Cette fois, j’ai trouvé ! »
+
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{0.9}{1.4} Trouvez les cinq nombres $a,b, c, d, e$.
+\item\indicators{0.9}{1.4} Si l'on modifie la contrainte de l'énoncé en 
+$1 \le a < b < c < d < e \le 8$, combien d’heures de réflexion seront nécessaires pour qu’ils trouvent la solution ?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item La solution est $(a,b, c, d, e)=(2,5,6,7,8)$. On peut utiliser le code Python suivant pour le montrer.
+    
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+\item En faisant tourner l'algorithme de la question précédente avec le code suivant, on trouve qu’ils ont besoin de 3 heures de réflexion.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2.py}
+    
+\end{enumerate}
+
+\subsection*{Notes et références}
+Le site \texttt{www.mathpuzzle.com} présente une variante élaborée du puzzle de Freudenthal \cite{freudenthal1969problem, freudenthal1970solution}, conçue par Robert Kraus. 
+Elle implique trois personnes et quatre chiffres secrets. Chaque fois que plusieurs participants énoncent une affirmation, 
+on suppose qu'ils parlent simultanément : l'information révélée par l'un n'affecte pas les déclarations des autres.
+
+Le professeur dit à Peter, Quinn et Vince : j'ai choisi secrètement quatre chiffres $a, b, c, d$ avec 
+$1 \le a < b < c < d \le 9$. J'ai communiqué leur produit $p = abcd$ à Peter, la somme de leurs carrés 
+$q = a^2 + b^2 + c^2 + d^2$ à Quinn, et la valeur $v = ab + cd$ à Vince.
+
+Les étapes sont les suivantes :
+\begin{enumerate}
+  \item Peter, Quinn et Vince disent : « Je ne connais pas les chiffres. »
+  \item Peter, Quinn et Vince disent : « Je ne connais toujours pas les chiffres. »
+  \item Peter, Quinn et Vince disent : « Je ne connais encore pas les chiffres. »
+  \item Peter, Quinn et Vince disent : « Ah ! Maintenant je connais les chiffres. » 
+\end{enumerate}
+
+L'ensemble initial $Q_0$ contient les 126 quadruples $(a, b, c, d)$ possibles. 
+Après élimination progressive par les trois premières déclarations, on obtient l'ensemble $Q_3$ de 7 quadruples listés dans le tableau suivant :
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$abcd$ & $p$ & $q$ & $v$ \\ \hline
+1456 & 120 & 78 & 34 \\
+1467 & 168 & 102 & 46 \\
+1678 & 336 & 150 & 62 \\
+2347 & 168 & 78 & 34 \\
+2358 & 240 & 102 & 46 \\
+2378 & 336 & 126 & 62 \\
+3479 & 756 & 155 & 75
+\end{tabular}
+\end{center}
+
+La quatrième déclaration de Vince indique $v = 75$, ce qui, avec $p = 756$ et $q = 155$, permet de déterminer 
+la solution unique $(a, b, c, d) = (3, 4, 7, 9)$.
+
+La version que nous présentons ici correspond à la généralisation mise au point par Axel Born, Kor Hurkens et Gerhard Woeginger \cite{born2007freudenthal} à quatre personnes et cinq nombres secrets. 
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,157 @@
+%geometry
+%optimization
+\mysection{Quadrivillage}{Enigmath}{January 7, 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+The village of Quadrivillage is organized according to a grid of streets.  
+At some intersections there is a house, for a total of $n$ houses in the village (each house shelters exactly one inhabitant).  
+The mayor wishes to build a Grand Avenue: a road crossing the village in a straight line, in an oblique direction.  
+His goal is to position this road so as to minimize the travel time of inhabitants to reach it.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{0.4}{0} Assuming that inhabitants move only along the grid streets, determine, for a given Grand Avenue, the travel time of an inhabitant to reach it. 
+\item\indicators{2.1}{0} Propose a quasi-quadratic time algorithm in $n$ that determines the optimal position of the Grand Avenue so as to minimize the sum of all inhabitants' travel times to it.
+\item\indicators{2.5}{0} Before construction begins, several neighboring villages (also organized in a grid) wish to build their Grand Avenue under the same objective. However, according to local tradition, all these Grand Avenues must be parallel. The mayors therefore meet to jointly determine the optimal position of each Grand Avenue. If we consider $d$ villages and $n$ inhabitants per village, describe an $\mathcal O(dn^2\log(dn))$ algorithm to solve this minimization problem.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item The Grand Avenue is modeled by a line $y = ax + b$, with $(a,b)\in \mathbb{R}^2$.  
+If we denote by $(x_i, y_i)$ the position of the $i$-th house, the travel time to the road is given by the minimum horizontal or vertical distance:
+\[
+\min\big(\lvert ax_i + b - y_i \rvert , \lvert x_i - a^{-1}(y_i - b) \rvert \big)
+=\lvert ax_i + b - y_i \rvert \cdot \min\big(1,\lvert a\rvert^{-1}\big).
+\]
+
+\item\label{Propose an algorithm in quasi-quadratic time}
+The global problem reduces to the following minimization:
+\[
+\min_{a,b}
+\sum_{i=1}^n \lvert ax_i+b-y_i\rvert \cdot \min\big(1,\lvert a\rvert^{-1}\big)
+=
+  \min\Bigg( \min_{a,b}\sum_{i=1}^n \lvert ax_i+b-y_i\rvert , 
+\min_{a,b}\sum_{i=1}^n \big\lvert x_i - a^{-1}(y_i-b) \big\rvert \Bigg).
+\]
+
+In other words, it suffices to solve the two cases (all inhabitants connect horizontally or all connect vertically) and keep the better one.  
+Moreover, by swapping the roles of $x_i$ and $y_i$ and applying the change of variables $(a,b) \mapsto (1/a,\,-b/a)$, the second problem reduces to the first.  
+In conclusion, we aim to determine the line $y=ax+b$ minimizing:
+\[
+\min_{a,b} \sum_{i=1}^n \lvert ax_i+b-y_i\rvert.
+\]
+
+To do so, we first introduce the notion of median.
+
+\begin{definition}
+Let $(x_j) \in \mathbb{R}^n$ and $(w_j) \in \mathbb{R}^n_+$.  
+A weighted median of $(x_j)$ with weights $(w_j)$ is any real number
+\[
+m \in \arg\min_{t \in \mathbb{R}} \sum_{j=1}^n w_j \, |x_j - t|.
+\]
+\end{definition}
+
+\begin{lemma}
+Let $(x_j) \in \mathbb{R}^n$ and $(w_j) \in \mathbb{R}^n_+$.  
+Then there exists an index $i_0 \in \{1,\dots,n\}$ such that $x_{i_0}$ is a weighted median of $(x_j)$.
+\end{lemma}
+
+\begin{proof}
+Define the objective function
+\[
+f(t) \triangleq \sum_{j=1}^n w_j \, |x_j - t|, \qquad t \in \mathbb{R}.
+\]
+Assume the $x_j$ are ordered:
+\(
+x_1 \leq x_2 \leq \cdots \leq x_n.
+\)
+Let $x_0 \triangleq -\infty$ and $x_{n+1}\triangleq+\infty$.  
+For $t \in [x_i, x_{i+1}]$ with $i \in \{0,\dots,n\}$, we have
+\[
+f(t) = \sum_{j=1}^i w_j (t - x_j) + \sum_{j=i+1}^n w_j (x_j - t).
+\]
+This is an affine function of $t$ on $[x_i,x_{i+1}]$, with slope
+\(
+g_i \triangleq \sum_{j=1}^i w_j - \sum_{j=i+1}^n w_j.
+\)
+The sequence $(g_i)$ is increasing and there exists $i_0$ such that
+\(
+g_{i_0-1} \leq 0 \leq g_{i_0}.
+\)
+Thus $f$ is decreasing on $(-\infty, x_{i_0})$ and increasing on $(x_{i_0},+\infty)$, hence it attains its minimum at $x_{i_0}$.
+\end{proof}
+
+\begin{remark}
+The computation of a median and its objective value can be done in quasi-linear time in $n$ by sorting the $x_i$ and finding the index where $g_i$ changes sign.
+\end{remark}
+
+To determine the optimal slope $a$, we proceed as follows: for each $i_0$, we consider the ratios
+\(\tfrac{y_j - y_{i_0}}{x_j - x_{i_0}}\) weighted by
+\(\lvert x_j - x_{i_0}\rvert\).  
+We then apply the median computation algorithm to this family, yielding a median $m_{i_0}$ and a value $v_{i_0}$.  
+We choose $a$ by minimizing over $i_0$, i.e.
+\(
+a \triangleq m_{i_0^*} \) with \(v_{i_0^*} = \min_{i_0} v_{i_0},
+\)
+which yields quasi-quadratic complexity. Once $a$ is chosen, we deduce
+\(
+b \triangleq y_{i_0^*} - a x_{i_0^*}.
+\)
+
+\item\label{Before construction begins}
+By an analogous argument to Question \ref{Propose an algorithm in quasi-quadratic time}, it suffices to solve
+\[
+\min_{a,b_1,\dots,b_d}
+\sum_{k=1}^d\sum_{i=1}^n \lvert ax_{ki}+b_k-y_{ki}\rvert.
+\]
+
+As before, each optimal $b_k$ is of the form
+\[
+b_k = y_{ki_k}-ax_{ki_k},
+\]
+for some $i_k$.  
+Unlike the one-dimensional case, we cannot enumerate all $(i_1,\dots,i_d)$ choices, as this would lead to $\mathcal O(n^d)$ complexity.  
+
+However, the optimal value of $a$ must appear among values of the form
+\[
+a=\frac{y_{kj}-y_{ki_k}}{x_{kj}-x_{ki_k}}.
+\]
+There are at most $dn^2$ such candidate ratios.  
+We first sort these candidates in $\mathcal O(d n^2 \log(d n))$.  
+We then perform a binary search over them to find the optimal $a$, using a lemma ensuring convexity and piecewise linearity.
+
+\begin{lemma}
+The function
+\[
+a \mapsto \min_{b_1,\dots,b_d} \sum_{k=1}^d \sum_{i=1}^n \lvert a x_{ki} + b_k - y_{ki} \rvert
+\]
+is convex and affine on each open interval between consecutive candidate ratios.
+\end{lemma}
+
+\begin{proof}
+Convexity follows from being a partial minimization of a jointly convex function.  
+On each interval, the ordering of residuals remains fixed, so each $b_k$ stays of the form $b_k = y_{ki_k} - a x_{ki_k}$, making the function linear in $a$ there.  
+Evaluation and slope computation take $\mathcal O(dn\log n)$.
+\end{proof}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+This problem is based on the \emph{Least Absolute Deviations (LAD)} method, which minimizes the sum of absolute residuals, i.e., the $L_1$ norm. This method is robust to outliers and corresponds to maximum likelihood estimation under Laplace noise \cite{boscovich1757}.
+
+As seen, fitting a line to 2D points $(x_i,y_i)$ naturally involves the concept of median. A particularly relevant estimator is the \emph{Theil--Sen estimator} \cite{sen1968estimates}, which defines the slope as the median of all pairwise slopes $(y_j-y_i)/(x_j-x_i)$.
+
+This robust regression framework also appears in 3D vision applications, such as camera calibration. For example, estimating focal length $f$ and principal point $(c_x,c_y)$ from projections:
+\[
+u_i \approx f \frac{X_i}{Z_i} + c_x, \quad v_i \approx f \frac{Y_i}{Z_i} + c_y.
+\]
+With an $L_1$ loss, this reduces to a structure similar to Question~\ref{Before construction begins} with $d=2$. Similar ideas are used in modern point cloud alignment methods \cite{wang2025moge}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

@@ -1,0 +1,90 @@
+%probabilités 
+%combinatoire
+\mysection{The Hundred Prisoners}{Enigmath}{19 January 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+A prison director offers a final chance to $100$ condemned prisoners, numbered from $1$ to $100$. A room contains a cabinet with $100$ drawers. The director randomly places, in each closed drawer, the number of one prisoner, so that each number appears exactly once.
+
+The prisoners enter the room one by one. Each prisoner is allowed to open and inspect the contents of $50$ drawers, in any order. The drawers are then closed again. If every prisoner finds their own number among the drawers they opened, then all prisoners are pardoned. Otherwise, if even one prisoner fails, all prisoners are executed.
+
+Before the first prisoner enters, they are allowed to agree on a common strategy, but no communication is allowed once the procedure has started.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{2.1}{0} Show that there exists a strategy allowing the prisoners to survive with probability greater than $1-\log(2)$.
+
+\item\indicators{2.5}{0} Show that this strategy is optimal.
+
+\item\indicators{1.4}{0} The guard then proposes a variation: the prisoners are divided into ten groups of ten. Within each group, every prisoner is assigned a number from $1$ to $10$ (so each number appears exactly ten times).
+
+In this new setting, each prisoner may open $5$ drawers among $10$ (labelled $1$ to $10$) in order to find their own number. If any prisoner fails, all prisoners are executed.
+
+If you were a prisoner, would you accept this alternative?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item The strategy is as follows. We label both prisoners and drawers from $1$ to $100$. Prisoner $i$ first opens drawer $i_1=i$, and reads the number $i_2$ inside. If $i_2=i$, they succeed. Otherwise, they open drawer $i_2$, then read $i_3$, and continue in the same way.
+
+Let $\sigma:\{1,\dots,100\}\to\{1,\dots,100\}$ be the permutation defined by the drawer contents, i.e., drawer $j$ contains $\sigma(j)$. This is a uniformly random permutation.
+
+Each prisoner then follows the cycle of $\sigma$ containing their label. The prisoner succeeds if and only if this cycle has length at most $50$.
+
+Thus, the group succeeds if and only if all cycles of $\sigma$ have length $\le 50$.
+
+We estimate the failure probability, i.e., the existence of a cycle of length $n>50$. The number of $n$-cycles in $S_{100}$ is
+\[
+\binom{100}{n}(n-1)!(100-n)! = \frac{100!}{n}.
+\]
+
+Hence the probability of failure is
+\[
+\sum_{n=51}^{100} \frac{1}{n},
+\]
+so the success probability satisfies
+\[
+p = 1 - \sum_{n=51}^{100} \frac{1}{n}
+> 1 - \int_{50}^{100} \frac{1}{t}\,dt
+= 1 - \log(2).
+\]
+
+\item To prove optimality, it is sufficient to analyze a simplified version of the game.
+
+In the original strategy, each prisoner follows a deterministic rule and opens drawers until finding their number. A success occurs if no cycle exceeds length $50$.
+
+Consider instead a sequential revelation process: the order in which numbers are discovered corresponds to a uniformly random permutation of $100$ elements. Every such order has probability $1/100!$, independently of any strategy.
+
+This implies that any strategy induces the same distribution over permutations. Therefore, no strategy can improve the probability of avoiding cycles longer than $50$.
+
+Consequently, the cycle-following strategy is optimal.
+
+\item In the grouped version, each group of ten prisoners faces exactly the same problem with $10$ prisoners and $10$ drawers, with $5$ allowed openings.
+
+The same cycle strategy gives success probability
+\[
+p \approx 0.354.
+\]
+
+Since all groups can agree in advance to use the same deterministic strategy, their outcomes are perfectly correlated: either all groups succeed or all fail. Hence the global success probability is still $p \approx 0.354$.
+
+In the original $100$-prisoner problem, the optimal success probability is approximately
+\[
+p \approx 0.312,
+\]
+which is strictly smaller.
+
+Therefore, it is rational to accept the alternative.
+\end{enumerate}
+
+\subsection*{Notes and references}
+The 100 prisoners problem was introduced in 2003 by Anna Gál and Peter Bro Miltersen at the \emph{International Colloquium on Automata, Languages and Programming (ICALP)} \cite{gal2003cell}. The surprising effectiveness of the cycle-following strategy was later recognized as a key example in combinatorics and theoretical computer science.
+
+The problem has since appeared in multiple equivalent formulations, including lockers and cards \cite{warshauer2006locker, blahut2014cryptography}, and was popularized in educational and media contexts, including a 2023 Veritasium video on YouTube.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

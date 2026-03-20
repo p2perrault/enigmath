@@ -1,0 +1,173 @@
+%optimization
+\mysection{The Tanker Truck Problem}{Enigmath}{7 January 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+A tanker truck with a maximum capacity of \(1000\) liters must transport gasoline from city \(A\) to city \(B\), which are \(1000\) km apart. The special feature of this truck is that it consumes the fuel it is carrying in order to move.
+
+\begin{itemize}
+\item The truck consumes \(1\) liter per km traveled.
+\item It may drop fuel cans (in unlimited number and capacity) along the road and pick them up later.
+\end{itemize}
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+    \item\indicators{2.3}{0} The initial depot in \(A\) contains \(3000\) liters. What is the maximum amount of fuel the truck can deliver to \(B\)?
+
+    \item\indicators{2.1}{0} What is the minimum initial stock required in \(A\) to allow the driver to deliver \(1000\) liters of fuel to \(B\)?
+
+    \item\indicators{2.1}{0} Express the maximum amount of fuel the truck can deliver to \(B\) as a function of the available stock in \(A\).
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item We assume the truck starts at the origin (city \(A\)) and moves along the positive real axis.
+We choose as a \emph{fuel unit} the maximum amount the truck can carry; thus all fuel quantities are expressed in thousands of liters, and this unit is called a \emph{load}.
+
+The figure below provides a schematic representation of a typical route.
+The path represents the successive movements of the truck. Of course, in reality, this trajectory lies entirely on the horizontal axis; it has been vertically distorted only for visualization purposes.
+The length of this path is exactly equal to the total amount of fuel consumed. In the figure, the truck reaches a point at distance \(d\) from the origin.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+
+% x-axis
+\draw[->] (-0.5,0) -- (5.5,0) node[right] {$x$};
+
+% origin
+\fill (0,0) circle (2pt);
+\node[below] at (0,0) {$0$};
+\fill (5,0) circle (2pt);
+\node[below] at (5,0) {$d$};
+
+% truck path
+\def\xo{0.1}
+\draw[thick]
+(0, 0) --
+(1, 1*\xo) --
+(0, 2*\xo) --
+(1, 3*\xo) --
+(0, 4*\xo) --
+(2, 5*\xo) --
+(0, 6*\xo) --
+(3, 7*\xo) --
+(1, 8*\xo) --
+(3, 9*\xo) --
+(1.5, 10*\xo) --
+(4, 11*\xo) --
+(2.5, 12*\xo) --
+(5, 13*\xo);
+\end{tikzpicture}
+\end{center}
+
+We seek an explicit expression for the function \(q(f)\), which denotes the maximum amount of fuel the truck can deliver to \(B\) (the point at abscissa \(1\)) given \(f \ge 1\) loads at \(A\) (for this question, \(f=3\)).
+
+To do so, we define the maximal distance \(d(f)\) the truck can reach. We always have \(q(f) \ge d(f) - 1\). Indeed, given a strategy reaching \(d(f)\), any fuel consumption beyond point \(B\) (i.e. beyond \(d(f)-1\)) can be replaced by depositing fuel at \(B\).
+
+We also have \(1 + d(q(f)) \le d(f)\), since once a quantity \(q(f)\) has been transported to \(B\), it can be used as an initial stock to extend the reachable distance by \(d(q(f))\).
+
+If \(d(f) \le 2\), then \(q(f) \le 1\).\footnote{
+Indeed, with an initial stock strictly greater than \(1\), the truck can reach a distance strictly greater than \(1\). More precisely, if we have an initial stock \(1+\varepsilon\), we proceed as follows. During a first round trip with a full tank, we drop an amount
+\(
+1-\frac{2\varepsilon}{3}
+\)
+of fuel at distance
+\(
+\frac{\varepsilon}{3}
+\)
+from the origin. During the second trip, the truck starts with the remaining charge \(\varepsilon\), consumes \(\frac{\varepsilon}{3}\) to reach the depot, and arrives with
+\(
+\frac{2\varepsilon}{3}
+\)
+fuel. By recovering the deposited fuel, it obtains a full tank. The truck can thus travel an additional distance of \(1\), reaching
+\(
+1+\frac{\varepsilon}{3}.
+\)
+}
+
+We therefore obtain \(q(f)=d(f)-1\).
+
+We now focus on \(d(f)\), and prove that for integer \(f\),
+\[
+d(f) = 1 + \frac{1}{3} + \frac{1}{5} + \cdots + \frac{1}{2f-1}.
+\]
+
+In particular, \(d(3) = 1 + \frac{1}{3} + \frac{1}{5} \le 2\), hence \(q(3)=d(3)-1\), giving approximately \(533.3\) liters.
+
+The central idea of the proof uses a formula due to Banach concerning the length of a path in one dimension. For this, we define for each point \(x \ge 0\) the \emph{valence} \(n(x)\), i.e. the number of times the truck passes through \(x\).
+
+The corresponding function \(n(x)\) is shown in the following figure.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\def\yo{0.5}
+
+\draw[->] (-0.5,0) -- (5.5,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,8*\yo) node[above] {$n(x)$};
+
+\fill (0,4*\yo) circle (2pt);
+\draw[thick] (0,7*\yo) -- (1,7*\yo);
+\fill (1,6*\yo) circle (2pt);
+\draw[thick] (1,5*\yo) -- (1.5,5*\yo);
+\fill (1.5,6*\yo) circle (2pt);
+\draw[thick] (1.5,7*\yo) -- (2,7*\yo);
+\fill (2,6*\yo) circle (2pt);
+\draw[thick] (2,5*\yo) -- (2.5,5*\yo);
+\fill (2.5,6*\yo) circle (2pt);
+\draw[thick] (2.5,7*\yo) -- (3,7*\yo);
+\fill (3,5*\yo) circle (2pt);
+\draw[thick] (3,3*\yo) -- (4,3*\yo);
+\fill (4,2*\yo) circle (2pt);
+\draw[thick] (4,1*\yo) -- (5,1*\yo);
+
+\node[below] at (0,0) {$0$};
+\node[below] at (5,0) {$d$};
+\end{tikzpicture}
+\end{center}
+
+Banach’s formula states that the length of the path up to \(d\) is
+\[
+\int_0^d n(x)\,dx.
+\]
+
+We then proceed as in the original argument (Gale lemma, bounds, and recurrence) to conclude the proof.
+
+\item We now seek the value of \(f\) such that \(q(f)=1\). Since \(q(f)\ge d(f)-1\), we require \(d(f)\le 2\), hence \(q(f)=d(f)-1\).
+
+For non-integer \(f\), we have
+\[
+d(f) = 1 + \frac{1}{3} + \cdots + \frac{1}{2\lfloor f\rfloor-1}
++ \frac{f-\lfloor f\rfloor}{2\lfloor f\rfloor + 1}.
+\]
+
+One obtains \(f \approx 7673\) liters.
+
+\item The function \(d\) is continuous and strictly increasing, hence invertible. One obtains
+\[
+q(f) = d^{-1}(\max(0, d(f)-1)).
+\]
+
+The inverse can be computed by identifying the unique \(n\) such that
+\[
+\sum_{k=0}^{n-1} \frac{1}{2k+1}
+\le d
+<
+\sum_{k=0}^{n} \frac{1}{2k+1},
+\]
+and then
+\[
+f
+=
+n + (2n+1)\left(d - \sum_{k=0}^{n-1} \frac{1}{2k+1}\right).
+\]
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+The \emph{jeep problem} is a classical optimization puzzle in logistics concerning the maximization of travel distance under limited fuel capacity with intermediate depots. It dates back to Alcuin’s \emph{Propositiones ad Acuendos Juvenes}, later studied by Pacioli, and formalized in modern terms by N.~J.~Fine (1947) and C.~G.~Phipps (1947). A notable solution using Banach’s formula was given by D.~Gale.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

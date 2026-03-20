@@ -1,0 +1,224 @@
+%geometry
+%optimization
+%game theory
+\mysection{The Cat and the Duck}{Enigmath}{14 January 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+In a circular pond lives a duck that feeds on the grass growing along the shore. However, a cat is lurking and would very much like to catch the duck when it comes to feed at the edge.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.3}{0} Knowing that the cat moves 4 times faster than the duck, can the duck reach the shore without being caught?
+\item\indicators{1.8}{0} Knowing that the cat moves 4.53 times faster than the duck, can the duck reach the shore without being caught?
+\item\indicators{2.4}{0} Determine the exact threshold value beyond which the cat can always catch the duck. What happens when the speed ratio is exactly equal to this value?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Let $R$ be the radius of the pond. The duck first swims along a circle of radius
+$r < \frac{R}{4}$, centered at the center of the pond. Seeking to intercept the duck, the cat runs along the shore, always trying to position itself at the point closest to the duck.
+
+However, since the angular speed of the duck is slightly higher, the cat gradually falls behind. Eventually, the duck reaches a position where the cat is exactly at the diametrically opposite point of the pond.
+
+At that moment, the duck can leave its circular path and swim straight toward the shore. The distance to be covered by the duck is then $R - r > \frac{3R}{4}$, while the cat must travel half the circumference of the pond, i.e. $\pi R$.
+
+Given their speed ratio, the duck’s travel time is slightly greater than $3R$ time units, whereas the cat’s is about $3.14\,R$ time units.
+
+Thus, the duck can reach the shore without being caught.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+
+% Parameters
+\def\R{2}
+\def\r{2/4.1415}
+\def\angle{60}
+
+% Pond
+\draw (0,0) circle (\R);
+
+% Duck circular trajectory
+\draw[dashed, thick, blue] (0,0) circle (\r);
+
+% Duck position
+\coordinate (D) at (\angle:\r);
+\fill[blue] (D) circle (1pt);
+\node[blue, right] at (D) {~~Duck};
+
+% Escape path
+\draw[thick, blue, ->] (D) -- (\angle:\R);
+
+% Cat position
+\coordinate (C) at (\angle+180:\R);
+\fill[red] (C) circle (1pt);
+\node[red, left] at (C) {Cat~~};
+
+% Cat path
+\draw[thick, red, ->] (\angle+180:\R) arc (\angle+180:\angle+360:\R);
+
+\fill (0,0) circle (0.8pt);
+
+\end{tikzpicture}
+\end{center}
+
+The analysis of this trajectory yields the minimal speed ratio for the cat,
+which must be equal to $k = 1 + \pi$ times the duck’s speed.
+
+\item Let $k$ be the speed ratio between the cat and the duck. The duck first adopts the same strategy as before, swimming along a circle of radius $R/k$ centered at the pond’s center.
+
+At the moment $M$ when the duck reaches a position such that the cat is exactly at the diametrically opposite point on the shore, it leaves this circular trajectory and heads toward the shore along the line $D$ passing through the center, the duck, and the cat.
+
+If the cat chooses a direction and commits for an infinitesimal time, the duck immediately deviates by $45^\circ$ away from the cat. The cat then has two options: continue in the same direction or turn back.
+
+In the second case, the duck can again deviate by $90^\circ$ in the opposite direction. After the same infinitesimal time, the cat returns to its position at moment $M$, while the duck has slightly progressed toward the shore.
+
+Thus, the situation resets to the initial configuration but with a slight advantage for the duck. The cat therefore has no interest in turning back and must continue forward.
+
+We obtain the following trajectories:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+
+\def\R{2}
+\def\r{2/4.532}
+\def\angle{60}
+
+\draw (\angle+180:\R+0.5) -- (\angle+360:\R+0.5);
+\node[right] at (\angle+180:\R-0.7) {$D$};
+
+\draw (0,0) circle (\R);
+
+\draw[dashed, thick, blue] (0,0) circle (\r);
+
+\coordinate (D) at (\angle:\r);
+\fill[blue] (D) circle (1pt);
+\node[blue, right] at (D) {~~Duck};
+
+\draw[thick, blue, ->] (D) -- (\angle+36.02:\R);
+
+\coordinate (C) at (\angle+180:\R);
+\fill[red] (C) circle (1pt);
+\node[red, left] at (C) {Cat~~};
+
+\draw[thick, red, ->] (\angle+180:\R) arc (\angle+180:\angle+360+36.02:\R);
+
+\fill (0,0) circle (0.8pt);
+
+\end{tikzpicture}
+\end{center}
+
+The duck’s travel distance is $x$, where
+\[
+\left| \frac{R}{k} + x\, e^{i\pi/4} \right| = R.
+\]
+
+Expanding gives:
+\[
+\frac{R^2}{k^2} + \sqrt{2}\,\frac{R}{k}\,x + x^2 = R^2.
+\]
+
+The positive solution is:
+\[
+x = \frac{R}{\sqrt{2}}\left(
+\frac{\sqrt{2k^2 - 1} -1}{k}
+\right).
+\]
+
+The cat travels a distance $(\pi+\theta)R$, where $\theta$ satisfies
+\[
+\frac{R}{k} + x\,e^{i\pi/4} = R e^{i\theta},
+\]
+which implies
+\[
+\sin\theta = \frac{x}{\sqrt{2}R},
+\quad
+\theta = \arcsin\!\left(\frac{1}{2}\left(
+\frac{\sqrt{2k^2 - 1} -1}{k}
+\right)\right).
+\]
+
+Equating arrival times yields:
+\[
+\frac{\sqrt{2k^2 - 1} -1}{\sqrt{2}}
+ = \pi+\arcsin\!\left(
+\frac{\sqrt{2k^2 - 1} -1}{2k}
+\right),
+\]
+with numerical solution $k \approx 4.5329$.
+
+\item Let $k$ be the cat’s speed (duck speed $=1$). When $k$ is sufficiently large, the cat can always intercept the duck before it reaches the shore.
+
+We consider a small radial displacement between radii $r$ and $r+\Delta r$, where the duck’s trajectory is approximated as a line segment.
+
+Let $\theta(r)$ be the angle between this segment and the radial direction. Then:
+\[
+\Delta t(r) = \frac{\Delta r}{\cos\theta(r)}, \quad
+\omega(r) = \frac{\sin\theta(r)}{r}.
+\]
+
+The cat moves along the shore with angular speed:
+\[
+\omega' = \frac{k}{R}.
+\]
+
+The angular lag is:
+\[
+\delta\varphi(r) = (\omega' - \omega(r))\,\Delta t(r).
+\]
+
+Minimizing over $\theta(r)$ gives:
+\[
+\sin\theta(r)=\frac{Rv}{rk},
+\]
+and
+\[
+\delta\varphi(r)
+=
+\frac{k^2 r^2 -  R^2}{Rr\sqrt{k^2 r^2 - R^2}}\,\Delta r.
+\]
+
+Integrating from $R/k$ to $R$:
+\[
+\Delta\varphi
+=
+\int_{R/k}^{R}
+\frac{k^2 r^2 -  R^2}{Rr\sqrt{k^2 r^2 -  R^2}}\,dr
+=
+\sqrt{k^2 - 1}
+-
+\arccos\!\left(\frac{1}{k}\right).
+\]
+
+This becomes large as $k$ increases. The critical value satisfies:
+\[
+\pi = \sqrt{k^2-1}-\arccos\!\left(\frac{1}{k}\right),
+\]
+giving $k \approx 4.60334$.
+
+In the limiting case, the duck reaches the shore exactly as the cat catches it, following the same symmetry-breaking strategy as before.
+
+Finally, the duck’s distance is:
+\[
+R\sqrt{1-\frac{1}{k^{2}}},
+\quad
+\text{and the cat’s distance is }
+R(\pi + \arccos(1/k)).
+\]
+
+Both times coincide exactly.
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+This optimization problem involving a “duck” and a “cat” (or “fox” in some formulations) belongs to the classical literature of pursuit–evasion games.
+
+It was first introduced in a simplified form by Martin Gardner in his *Mathematical Games* column \cite{gardner1957mathematical}, where he showed that the duck can escape for certain speed ratios by following a suitable trajectory.
+
+It was later studied in a continuous framework by \cite{unknown}, revealing that the optimal strategy significantly departs from naive intuition. This result illustrates how, in two-player games, one player can systematically break symmetry to its advantage.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

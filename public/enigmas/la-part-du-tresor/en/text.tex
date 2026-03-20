@@ -1,0 +1,107 @@
+% logic
+% game theory
+\mysection{The Share of the Treasure}{Enigmath}{7 January 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+A band of 12 pirates must divide a treasure of 100 gold coins they have just stolen from a ship. They decide to proceed as follows:
+\begin{itemize}
+\item The oldest pirate proposes a distribution.
+\item Each pirate (including the oldest) votes to accept or reject the proposal.
+\item If a majority (or exactly half in case of tie, as stated) agrees, the proposal is accepted.
+\item Otherwise, the oldest pirate is executed and the process repeats with the next oldest pirate, and so on until a distribution is accepted.
+\end{itemize}
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item \indicators{1.4}{0} What distribution will the oldest pirate propose, assuming pirates are greedy and sadistic (i.e., they will choose execution even if they gain nothing), but primarily wish to stay alive?
+
+\item \indicators{1.9}{0} For 208 pirates, is the oldest guaranteed to be executed regardless of the proposal?
+
+\item \indicators{2.3}{0} With $N$ pirates and $G$ gold coins, such that $N > 2G$, determine:
+    \begin{itemize}
+        \item which pirates will survive,
+        \item which pirates will receive gold coins,
+        \item which pirates will receive nothing.
+    \end{itemize}
+    Provide a possible distribution of the $G$ coins among surviving pirates.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item We determine the strategy depending on the number of remaining pirates:
+\begin{center}
+\begin{tabular}{c|cccccccccccc}
+Number of remaining pirates & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\hline
+1 & 100 & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+2 & 0 & 100 & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+3 & 1 & 0 & 99 & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+4 & 0 & 1 & 0 & 99 & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+5 & 1 & 0 & 1 & 0 & 98 & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+6 & 0 & 1 & 0 & 1 & 0 & 98 & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+7 & 1 & 0 & 1 & 0 & 1 & 0 & 97 & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+8 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 97 & \emoji{skull} & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+9 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 96 & \emoji{skull} & \emoji{skull} & \emoji{skull} \\
+10 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 96 & \emoji{skull} & \emoji{skull} \\
+11 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 95 & \emoji{skull} \\
+12 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 95 \\
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+    \item For 2 pirates: the oldest pirate (pirate \#2) takes everything.
+    \item For 3 pirates: pirate \#2 will vote against any proposal (since he knows he will get everything in the next round). Pirate \#3 therefore gives one coin to pirate \#1 (who accepts since they would otherwise get nothing), gives nothing to pirate \#2, and keeps the rest.
+    \item For 4 pirates: pirate \#4 gives one coin to pirate \#2, etc.
+\end{itemize}
+
+\item At each step, the oldest pirate is the captain.
+\begin{itemize}
+    \item Pirate \#201 can stay alive only by offering one gold coin to each of the 100 youngest pirates with odd indices, keeping nothing for himself.
+    \item Pirate \#202 can stay alive only by giving one gold coin to 100 pirates who did not receive a coin from pirate \#201. This creates 101 possible recipients: the 100 even-numbered pirates up to \#200, plus pirate \#201. Since there is no constraint on which 100 are chosen among these 101, any selection is possible.
+    \item Pirate \#203 cannot secure enough votes even by bribery and is therefore executed.
+    \item Pirate \#204 can survive because he can rely on 102 votes (including self-preservation effects and bribed votes). A simple strategy is to bribe odd-numbered pirates, possibly including pirate \#202. Alternative distributions are also possible.
+    \item With 205 pirates, everyone except pirate \#205 prefers to execute him unless bribed; thus \#205 is doomed as captain.
+    \item Similarly, with 206 or 207 pirates, survival votes alone are insufficient, so \#206 and \#207 are also doomed.
+    \item With 208 pirates, the guaranteed survival votes from pirates \#205, \#206, and \#207 are sufficient to allow pirate \#208 to obtain 104 votes and survive.
+\end{itemize}
+
+\item \label{General case with $N$ pirates and $G$ coins}
+General rule for $N$ pirates and $G$ gold coins, with $N > 2G$:
+
+\begin{itemize}
+    \item All pirates with index $\le 2G + M$ survive, where $M$ is the largest power of 2 not exceeding $N - 2G$.
+    \item All pirates with index $> 2G + M$ die.
+    \item Pirates with index $> 2G + M/2$ receive no gold.
+    \item There is no unique allocation of gold when $N \ge 2G + 2$. A simple strategy is to give one coin to even- or odd-numbered pirates up to $2G$, depending on the parity of $M$.
+\end{itemize}
+
+\medskip
+\textbf{Additional explanation:}
+
+Each pirate $M$ has the guaranteed vote of all pirates from $M/2 + 1$ to $M$ due to self-preservation, since their survival depends on $M$. Since the captain can break ties, only half of the votes beyond $2G$ are needed. This situation occurs whenever the number of pirates reaches $2G$ plus a power of two.
+
+\medskip
+\textbf{Example:} with $G = 100$ coins and $N = 500$ pirates:
+\begin{itemize}
+    \item Pirates \#500 to \#457 are doomed.
+    \item Pirate \#456 survives thanks to 128 guaranteed votes from pirates \#329 to \#456, plus 100 bribed votes, reaching the required threshold.
+    \item The captains who can survive with 100 coins are: \#201, \#202, \#204, \#208, \#216, \#232, \#264, \#328, \#456, etc., separated by increasingly long doomed intervals.
+\end{itemize}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+The \emph{pirates game} is a classical mathematical game illustrating how outcomes can become counterintuitive when participants follow the assumptions of the \emph{homo economicus}\footnote{The standard model of homo economicus assumes that individuals pursue their own material self-interest and behave rationally to maximize their payoff.}.
+
+It is a multi-player variant of the \emph{ultimatum game}: a first player proposes a split of a sum of money, and a second player accepts or rejects it. If rejected, both receive nothing. Theoretical predictions suggest that any strictly positive offer should be accepted, leading the proposer to offer the smallest possible amount. Experimental results often differ significantly from this prediction.
+
+This game has been widely used in behavioral economics to study fairness and reciprocity. Some researchers have also argued that learning effects may lead participants to adjust their behavior over time \cite{gale1995learning}.
+
+Question~\ref{General case with $N$ pirates and $G$ coins} is inspired by an article by Ian Stewart discussing arbitrary numbers of pirates \cite{stewart1999mathematical}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

@@ -1,0 +1,330 @@
+%géométrie
+%optimisation
+%théorie des jeux
+\mysection{Le chat et le canard}{Enigmath}{14 janvier 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Dans une marre circulaire vit un canard qui se nourrit des herbes poussant sur le bord de la marre. Seulement, un chat guête et aimerait bien attraper le canard lorqu'il se nourrit sur le rebord.
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{1.3}{0} Sachant que le chat se déplace 4 fois plus vite que le canard, le canard peut-il atteindre le rebord sans se faire attraper ?
+\item\indicators{1.8}{0} Sachant que le chat se déplace 4.53 fois plus vite que le canard, le canard peut-il atteindre le rebord sans se faire attraper ?
+\item\indicators{2.4}{0} Expliciter la valeur exacte à partir de laquelle le chat peut toujours attraper le canard. Que se passe-t-il lorsque le rapport des vitesses est exactement égal à cette valeur ?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Soit $R$ le rayon de la mare. Le canard commence par nager sur un cercle de rayon
+$r < \frac{R}{4}$, dont le centre coïncide avec celui de la mare. Cherchant à intercepter le canard, le chat court le long de la rive en tentant de se placer
+au point du rivage le plus proche de sa position. Cependant, comme la vitesse angulaire
+du canard est légèrement supérieure, le chat prend peu à peu du retard. À terme, le canard atteint une position pour laquelle le chat se trouve exactement au
+point diamétralement opposé sur la mare. À cet instant, le canard peut quitter sa trajectoire
+circulaire et nager en ligne droite vers la rive. La distance à parcourir par le canard est alors $R - r > \frac{3R}{4}$, tandis que le chat
+doit parcourir une distance égale à la moitié de la circonférence de la mare, soit $\pi R$.
+Compte tenu du rapport de leurs vitesses, le temps de parcours du canard est légèrement
+supérieur à $3R$ unités de temps, alors que celui du chat est d'environ $3.14\,R$ unités de temps.
+Le canard peut donc atteindre le rebord sans se faire attraper.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+
+% Parameters
+\def\R{2}      % radius of the pond
+\def\r{2/4.1415}   % duck circular path (r < R/4)
+\def\angle{60} % position where duck escapes
+
+% Pond
+\draw (0,0) circle (\R);
+
+% Duck circular trajectory
+\draw[dashed, thick, blue] (0,0) circle (\r);
+
+% Duck position at escape
+\coordinate (D) at (\angle:\r);
+\fill[blue] (D) circle (1pt);
+\node[blue, right] at (D) {~~Canard};
+
+% Straight escape path
+\draw[thick, blue, ->] (D) -- (\angle:\R);
+
+% Cat position (diametrically opposite)
+\coordinate (C) at (\angle+180:\R);
+\fill[red] (C) circle (1pt);
+\node[red, left] at (C) {Chat~~};
+
+% Cat path on the shore
+\draw[thick, red, ->] (\angle+180:\R) arc (\angle+180:\angle+360:\R);
+
+% Center
+\fill (0,0) circle (0.8pt);
+
+\end{tikzpicture}
+\end{center}
+
+L’analyse de cette trajectoire pour le canard permet d’estimer la vitesse minimale du chat,
+qui doit être égale à $k=1 + \pi$ fois celle du canard.
+
+
+
+
+\item On note $k$ le rapport entre la vitesse du chat et celle du canard. Le canard adopte d’abord la même stratégie que précédemment, en nageant sur un cercle de rayon $R/k$ centré au centre de la mare.
+Au moment $M$ où le canard atteint une position telle que le chat se trouve
+exactement au point diamétralement opposé sur la rive, il quitte cette trajectoire
+circulaire et se dirige vers la rive en suivant la droite $D$ passant par le centre
+de la mare, le canard et le chat. Si le chat choisit un côté et s’y engage pendant un temps infinitésimal,
+le canard bifurque immédiatement de $45^\circ$ par rapport à la droite $D$,
+du côté le plus éloigné du chat.
+Le chat a alors deux possibilités : soit il poursuit dans la même direction,
+soit il fait demi-tour pour contourner la mare par l’autre côté.
+Dans ce second cas, le canard peut à son tour bifurquer de $90^\circ$ dans le sens
+opposé à sa première bifurcation.
+Après le même temps infinitésimal, le chat revient à sa position au moment $M$,
+tandis que le canard se retrouve à nouveau sur la droite $D$, ayant néanmoins
+légèrement progressé vers la rive.
+On se ramène ainsi à la configuration du moment $M$, avec un avantage supplémentaire
+pour le canard. Le chat n’a donc aucun intérêt à faire demi-tour et retient nécessairement
+la première option.
+On obtient alors les trajectoires suivantes :
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+
+% Parameters
+\def\R{2}      % radius of the pond
+\def\r{2/4.532}   % duck circular path (r < R/4)
+\def\angle{60} % position where duck escapes
+\draw (\angle+180:\R+0.5) -- (\angle+360:\R+0.5); 
+\node[right] at (\angle+180:\R-0.7) {$D$};
+
+% Pond
+\draw (0,0) circle (\R);
+
+% Duck circular trajectory
+\draw[dashed, thick, blue] (0,0) circle (\r);
+
+% Duck position at escape
+\coordinate (D) at (\angle:\r);
+\fill[blue] (D) circle (1pt);
+\node[blue, right] at (D) {~~Canard};
+
+% Straight escape path
+\draw[thick, blue, ->] (D) -- (\angle+36.02:\R);
+
+% Cat position (diametrically opposite)
+\coordinate (C) at (\angle+180:\R);
+\fill[red] (C) circle (1pt);
+\node[red, left] at (C) {Chat~~};
+
+% Cat path on the shore
+\draw[thick, red, ->] (\angle+180:\R) arc (\angle+180:\angle+360+36.02:\R);
+
+% Center
+\fill (0,0) circle (0.8pt);
+
+
+\end{tikzpicture}
+\end{center}
+
+La distance parcourue par le canard est donc égale à $x$, avec $x$ tel que
+\[
+\left| \frac{R}{k} + x\, e^{i\pi/4} \right| = R.
+\]
+En développant, on obtient
+\[
+\frac{R^2}{k^2} + \sqrt{2}\,\frac{R}{k}\,x + x^2 = R^2.
+\]
+Cette équation du second degré en $x$ admet pour solution positive
+\[
+x = \frac{R}{\sqrt{2}}\left(
+\frac{\sqrt{2k^2 - 1} -1}{k}
+\right).
+\]
+Quant à lui, le chat parcourt une distance égale à $(\pi+\theta)R$, où l’angle $\theta$
+est défini par la condition
+\[
+\frac{R}{k} + x\,e^{i\pi/4} = R e^{i\theta}.
+\]
+Cette relation implique que
+\[
+\sin\theta = \frac{x}{\sqrt{2}R},
+\]
+et donc
+\[
+\theta = \arcsin\!\left(\frac{1}{2}\left(
+\frac{\sqrt{2k^2 - 1} -1}{k}
+\right)\right).
+\]
+Pour déterminer la valeur de $k$, il suffit d’imposer que le chat
+atteigne la rive exactement au même instant que le canard, ce qui
+conduit à l’équation
+\[
+\frac{\sqrt{2k^2 - 1} -1}{\sqrt{2}}
+ = \pi+\arcsin\!\left(
+\frac{\sqrt{2k^2 - 1} -1}{2k}
+\right),
+\]
+dont la solution numérique vaut approximativement $k\approx 4.5329$.
+
+\item On note $k$ la vitesse du chat et $1$ celle du canard. Si la vitesse du chat est suffisamment grande par rapport à celle du canard,
+alors le chat peut toujours intercepter le canard avant que celui-ci n’atteigne
+la rive. En effet, on considère le mouvement du canard entre les rayons $r$ et $r+\Delta r$, où
+$\Delta r$ est supposé suffisamment petit pour que la trajectoire du canard
+puisse être assimilée à un segment de droite. On note $\theta(r)$ l’angle entre
+ce segment et la direction radiale. 
+Le temps nécessaire au canard pour parcourir ce déplacement radial est alors
+\[
+\Delta t(r) = \frac{\Delta r}{\cos\theta(r)}.
+\]
+Pendant ce temps, la vitesse angulaire du canard vaut
+\[
+\omega(r) = \frac{\sin\theta(r)}{r}.
+\]
+Ces expressions résultent de la décomposition du vecteur vitesse du canard
+en une composante radiale et une composante tangentielle.
+En effet, la composante radiale vérifie
+\[
+\cos\theta(r)=\frac{\Delta r}{\Delta t(r)},
+\]
+tandis que la composante tangentielle est liée à la vitesse angulaire par
+\[
+\sin\theta(r)=r\,\omega(r).
+\]
+De son côté, le chat se déplace le long de la rive, de rayon $R$, à vitesse
+constante $k$, ce qui lui confère une vitesse angulaire
+\[
+\omega' = \frac{k}{R}.
+\]
+La perte angulaire du canard par rapport au chat sur ce segment de trajectoire
+est donc
+\[
+\delta\varphi(r) = \bigl(\omega' - \omega(r)\bigr)\,\Delta t(r).
+\]
+
+On minimise ensuite $\delta\varphi(r)$ par rapport à l’angle $\theta(r)$.
+Un calcul direct montre que le minimum est atteint lorsque
+\[
+\sin\theta(r)=\frac{Rv}{rk},
+\]
+et que la perte angulaire correspondante s’écrit
+\[
+\delta\varphi(r)
+=
+\frac{k^2 r^2 -  R^2}{Rr\sqrt{k^2 r^2 - R^2}}\,\Delta r.
+\]
+En intégrant cette expression de la position initiale $R/k$ du canard jusqu’à
+la rive $R$, on obtient la perte angulaire totale
+\[
+\Delta\varphi
+=
+\int_{R/k}^{R}
+\frac{k^2 r^2 -  R^2}{Rr\sqrt{k^2 r^2 -  R^2}}\,dr
+=
+\sqrt{k^2 - 1}
+-
+\arccos\!\left(\frac{1}{k}\right).
+\]
+Cette quantité est strictement positive dès que $k>1$, et elle devient
+arbitrairement grande lorsque $k$ augmente. En particulier, si
+la perte angulaire totale dépasse $\pi$, le chat se retrouve nécessairement
+aligné avec le canard avant que celui-ci n’atteigne la rive, ce qui implique
+que le chat peut intercepter le canard.
+La valeur critique de $k$ s’obtient alors en imposant que l’avance angulaire totale du chat soit exactement égale à $\pi$,
+ce qui conduit à l’équation
+\[
+\pi = \sqrt{k^2-1}-\arccos\!\left(\frac{1}{k}\right).
+\]
+La solution numérique est donnée par
+\[
+k \approx 4.60334.
+\]
+Dans le cas limite où $k$ est exactement égal à cette valeur, le canard atteint la rive exactement au moment où le chat parvient à l'attraper.
+Pour ce faire, le canard adopte d’abord la même stratégie que précédemment, en nageant sur un
+cercle de rayon $R/k$ centré au centre de la mare, jusqu’à se placer
+diamétralement opposé au chat. Lorsqu’il quitte cette trajectoire circulaire pour rejoindre la rive, le chat
+choisit une direction le long de la rive. Le canard bifurque alors immédiatement de $90^\circ$ dans la direction opposée ; sa trajectoire est alors tangente au
+petit cercle de rayon $R/k$. À chaque instant, on note $D$ la droite passant par le centre de la mare et la
+position du chat. Après un temps infinitésimal, le canard se retrouve
+strictement d’un côté de la droite $D$.
+Comme précédemment, le chat a alors deux possibilités : soit il poursuit dans la
+même direction, soit il fait demi-tour. Dans ce second cas, en supposant que le canard poursuive sa trajectoire, il existe
+un instant $M$ où la droite $D$ passe par la position du canard.
+Le moment $M$ correspond alors à une situation identique à la situation initiale
+(à une rotation près), mais dans laquelle le canard a légèrement progressé vers
+la rive. Ainsi, le chat n’a aucun intérêt à faire demi-tour et doit nécessairement
+continuer dans la même direction. On obtient alors les trajectoires finales
+suivantes :
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+
+% Parameters
+\def\R{2}      % radius of the pond
+\def\r{2/4.6033}   % duck circular path (r < R/4)
+\def\angle{60} % position where duck escapes
+
+% Pond
+\draw (0,0) circle (\R);
+
+% Duck circular trajectory
+\draw[dashed, thick, blue] (0,0) circle (\r);
+
+% Duck position at escape
+\coordinate (D) at (\angle:\r);
+\fill[blue] (D) circle (1pt);
+\node[blue, right] at (D) {~~Canard};
+
+% Straight escape path
+\draw[thick, blue, ->] (D) -- (\angle+77.45:\R);
+
+% Cat position (diametrically opposite)
+\coordinate (C) at (\angle+180:\R);
+\fill[red] (C) circle (1pt);
+\node[red, left] at (C) {Chat~~};
+
+% Cat path on the shore
+\draw[thick, red, ->] (\angle+180:\R) arc (\angle+180:\angle+360+77.45:\R);
+
+% Center
+\fill (0,0) circle (0.8pt);
+
+
+\end{tikzpicture}
+\end{center}
+La distance parcourue par le canard est donc égale à
+\[
+R\sqrt{1-\frac{1}{k^{2}}}.
+\]
+Quant à lui, le chat parcourt une distance égale à 
+\[
+R(\pi + \arccos(1/k)).
+\]
+En tenant compte du rapport $k$ entre leurs vitesses, ces deux distances
+correspondent exactement au même temps de parcours.
+Ainsi, le chat atteint la position du canard au moment précis où celui-ci
+arrive sur la rive.
+\end{enumerate}
+
+\subsection*{Notes et références}
+Ce problème d’optimisation stratégique opposant deux joueurs — le «~canard~» et le «~chat~» (ou «~renard~» dans certaines formulations) — s’inscrit dans la littérature classique des jeux de poursuite et d’évasion.
+Il a été initialement proposé, sous une forme simplifiée, par Martin Gardner dans sa rubrique \emph{Mathematical Games} \cite{gardner1957mathematical}, pour des paramètres particuliers ($v=1$, $R=1$, $v'=4$), où il montre que le canard peut échapper au prédateur en adoptant une trajectoire appropriée.
+
+Le problème a ensuite été repris et étudié de manière systématique dans un cadre continu par \cite{unknown}, montrant que la stratégie optimale diffère sensiblement de l’intuition naïve.
+Ce résultat illustre de façon remarquable comment, dans certains jeux à deux joueurs, l’un des participants peut systématiquement briser la symétrie à son avantage.
+
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+
+
+

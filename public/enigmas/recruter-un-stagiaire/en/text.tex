@@ -1,0 +1,113 @@
+%probability
+%optimization
+\mysection{Hiring an Intern}{Enigmath}{January 7, 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+To recruit an intern, a company conducts individual interviews with a few students from a university, one by one. During each interview, the student presents their transcript, indicating their annual average grade (a score in $[0,1]$).  
+After each interview, the company must immediately make a decision: accept the student as an intern (and stop the process) or reject them permanently and move on to the next candidate.  
+In reality, the company, rather careless, only looks at the score to make its decision.
+
+The list of interviews contains $n \geq 2$ rounds (the company knows the value of $n$). For each round, the student is randomly selected (with replacement) from all students in the university (meaning the same student may appear multiple times).
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.6}{0.9} Can we design a strategy that guarantees the company will recruit, with probability at least $1/e$, the student with the best score among the $n$?
+\item\indicators{1.0}{0} The company has consulted past records and now knows the score distribution of students at the university.  
+Moreover, the university has followed a special protocol when generating the interview list, designed to avoid selecting an excellent candidate too early at the expense of intermediate profiles: the student at position \(i\) is drawn uniformly from those whose score lies in the interval $[a_i, b_i]$, where $(a_i)$ is decreasing and $(b_i)$ is increasing. These sequences are known to the company.  
+Show that the company can adopt a strategy such that the expected score of the selected student is at least half the expected score of the best among the $n$ students. Can we do better?
+\item\indicators{2.2}{0} Suppose the company can now freely reorder the sequence of interviews before they begin. Applying the optimal strategy afterward, what order should be chosen to maximize the expected score of the selected student?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item \label{Can we design a strategy that guarantees}
+We first order the students' scores (breaking ties randomly). The probability of selecting the best student is bounded below by the probability of selecting the student ranked first in this ordering. Hence, we may assume the best student is unique and uniformly distributed among positions $1$ to $n$.
+
+We fix a threshold $r$, with $1 \leq r \leq n$. We observe and reject the first $r-1$ students. Let $M$ be the best among these first $r-1$ students. From student $r$ onward, we select the first student better than $M$.  
+When the best student is at position $k$, the strategy succeeds only if:
+\begin{itemize}
+    \item $k \geq r$ (it appears after the observation phase),
+    \item the best among the first $k-1$ students lies within the first $r-1$.
+\end{itemize}
+
+The probability that the best among the first $k-1$ students lies in the first $r-1$ is $\frac{r-1}{k-1}$. Hence, the success probability is
+\(
+\sum_{k=r}^n \frac{1}{n} \cdot \frac{r-1}{k-1}.
+\)
+
+We now show this is at least $\frac{1}{e}$. For $n \geq 7$, we consider $r \geq \frac{n}{e} + 1$. Using the trapezoidal method, we obtain the lower bound
+\(
+f(r)\triangleq~\frac{r-1}{n} \left( \log\left(\frac{n-1}{r-2}\right)+\frac{1}{2}\left( \frac{1}{n-1} - \frac{1}{r-2}\right)\right).
+\)
+
+Moreover, $f$ is concave:
+\begin{align*}
+f'(r)&=\frac{1}{2n} \left(
+\frac{1}{n - 1}
+- \frac{1}{r - 2}
+- \frac{(r - 1)(2r - 5)}{(r - 2)^2}
++ 2 \log\left( \frac{n - 1}{r - 2} \right)
+\right)\\
+f''(r)&=- \frac{r^2 - 5r + 7}{n (r - 2)^3} \leq 0.
+\end{align*}
+
+Hence the minimum is attained at the endpoints, and one shows that $f(r) \geq \frac{1}{e}$ for $r=\lceil \frac{n}{e} + 1 \rceil$.
+
+\item \label{The company now knows the distribution of scores}
+We consider the strategy that accepts the first score $X_i$ such that $X_i \geq \tau$. Let $r$ be the index of the first such score and define $p=\mathbb{P}[\max_i X_i > \tau]$.
+
+If $x \leq \tau$, then $\mathbb{P}[X_r > x]=p$. Otherwise,
+\[
+\mathbb{P}[X_r > x] \geq (1-p)\mathbb{P}[\max_i X_i > x].
+\]
+
+Thus,
+\[
+\mathbb{E}[X_r] \geq p\tau + (1-p)\left(\mathbb{E}[\max_i X_i]-\tau\right).
+\]
+
+Choosing $\tau$ as the median of $\max_i X_i$ gives $p=\frac{1}{2}$ and therefore
+\[
+\mathbb{E}[X_r] \geq \frac{1}{2}\mathbb{E}[\max_i X_i].
+\]
+
+The constant $\frac{1}{2}$ is optimal.
+
+\item \label{The company can reorder interviews}
+Let $V(X_1,\dots,X_n)$ be the optimal expected score. By dynamic programming:
+\[
+V(X_1,\dots,X_n)=\mathbb{E}[\max(X_1, V(X_2,\dots,X_n))].
+\]
+
+We show that the optimal order is the reverse order $X_n,\dots,X_1$. Since any permutation is a composition of adjacent swaps, it suffices to show that swapping improves or preserves value.
+
+We define a relation $Y \succ Z$ if
+\[
+V(Y,Z,c) \geq V(Z,Y,c)\quad \forall c.
+\]
+
+If two variables have disjoint supports, then $Y \succ Z$. Stability under mixtures implies that larger intervals dominate smaller ones. Using the nested interval structure, one shows that
+\[
+X_{k_j} \succ X_{k_{j+1}},
+\]
+hence sorting in reverse order is optimal.
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+This problem belongs to the classical framework of sequential decision-making over i.i.d. random variables, studied since Cayley~\cite{Cay:ET1875} and formalized by Moser~\cite{Mos:SM1956}.
+
+Question~\ref{Can we design a strategy that guarantees} corresponds to the classical \emph{secretary problem}~\cite{gilbert1966recognizing}.
+
+Question~\ref{The company now knows the distribution of scores} relates to the \emph{prophet inequality}~\cite{krengel1978semiamarts, hill1992survey}, comparing online strategies with an omniscient benchmark.
+
+Finally, Question~\ref{The company can reorder interviews} concerns optimal ordering in stopping problems, studied in~\cite{hill1985selection}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

@@ -1,0 +1,69 @@
+%logique épistémique
+%arithmétique
+\mysection{Le problème de Tooth}{Enigmath}{16 février 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+On choisit deux entiers $M$ et $N$ avec $2 \leq M < N$ et $M+N\le 5000$. On donne à Simon la somme de ces deux nombres et à Pierre le produit. On assiste alors à la conversation suivante :
+
+\begin{description}
+\item[Pierre :] Je ne connais pas ces deux nombres.
+
+\item[Simon :] Je savais que tu dirais ça ! 
+
+\item[Pierre :] Ah, alors j'ai trouvé !
+
+\item[Simon :] Ah, alors moi aussi !
+\end{description}
+
+Clémence, qui a assisté à la scène, s'exclame :
+
+\begin{description}
+\item[Clémence :] Moi, je n'ai pas trouvé ces deux nombres !
+
+\item[Simon :] Oui, mais si je t'indique la valeur de $M$, tu pourras trouver $N$.
+
+\item[Clémence :] C'est bon j'ai trouvé !
+\end{description}
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{1.6}{2.9} Quelles sont la valeur de $M$ et $N$ ?
+\item\indicators{1.6}{2.9} Que se passe-t-il si l’on autorise $M$ et $N$ à être égaux ?
+\end{enumerate}
+
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item On peut utiliser le code Python suivant pour montrer qu'avant l'intervention de Clémence, les candidats pour le couple $(M,N)$ sont $(4, 13), (4, 61), (16, 73), (16, 111), (67, 82)$.
+    
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+Puisque les valeurs $M=4,16$ ne déterminent pas de manière unique la valeur correspondante de $N$, nous concluons (avec Clémence) que la réponse doit être la solution $(67, 82)$. 
+
+\item On peut utiliser le même code Python que précédemment, en remplaçant $x$ par $x+1$ à la ligne 6, pour montrer qu'avant l'intervention de Clémence, les candidats pour le couple $(M,N)$ sont $(4, 13), (4, 61), (4, 229), (16, 73), (16, 111), (32, 131), (64, 73), (67, 82), (32, 311), (64, 309)$. Puisque les valeurs $M=4,16,32,64$ ne déterminent pas de manière unique la valeur correspondante de $N$, nous concluons (avec Clémence) que la réponse doit être la solution $(67, 82)$. 
+
+\end{enumerate}
+
+
+\subsection*{Notes et références}
+En septembre 2000, Clive Tooth propose sur le forum Usenet Usenet (groupe sci.math) une énigme qui s’inscrit dans la lignée du célèbre problème de somme et produit popularisé par Hans Freudenthal \cite{freudenthal1969problem, freudenthal1970solution}. On parle souvent d’une méta-variante de Freudenthal \cite{born2006freudenthal}, car l’énigme ne se contente pas de rejouer le dialogue classique entre deux mathématiciens connaissant respectivement la somme et le produit : elle ajoute un niveau supplémentaire de raisonnement public.
+
+%Dans cette ref, ya "la somme des diviseurs" qui est facile et nice. 
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+

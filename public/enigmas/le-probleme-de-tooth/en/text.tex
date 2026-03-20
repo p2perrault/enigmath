@@ -1,0 +1,63 @@
+%epistemic logic
+%arithmetic
+\mysection{Tooth’s Problem}{Enigmath}{16 February 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+We choose two integers $M$ and $N$ such that $2 \leq M < N$ and $M+N \le 5000$. Simon is given the sum of these two numbers, and Pierre is given their product. The following conversation then takes place:
+
+\begin{description}
+\item[Pierre:] I do not know these two numbers.
+
+\item[Simon:] I knew you would say that!
+
+\item[Pierre:] Ah, then I have found them!
+
+\item[Simon:] Ah, then I have too!
+\end{description}
+
+Clémence, who witnessed the exchange, exclaims:
+
+\begin{description}
+\item[Clémence:] I have not found these two numbers!
+
+\item[Simon:] Yes, but if I tell you the value of $M$, you will be able to find $N$.
+
+\item[Clémence:] I got it!
+\end{description}
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.6}{2.9} What are the values of $M$ and $N$?
+\item\indicators{1.6}{2.9} What changes if we allow $M$ and $N$ to be equal?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item We can use the following Python code to show that, before Clémence’s intervention, the candidate pairs $(M,N)$ are $(4, 13), (4, 61), (16, 73), (16, 111), (67, 82)$.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+Since the values $M=4,16$ do not uniquely determine the corresponding value of $N$, we conclude (with Clémence) that the answer must be the pair $(67, 82)$.
+
+\item We can use the same Python code as before, replacing $x$ by $x+1$ on line 6, to show that, before Clémence’s intervention, the candidate pairs $(M,N)$ are
+$(4, 13), (4, 61), (4, 229), (16, 73), (16, 111), (32, 131), (64, 73), (67, 82), (32, 311), (64, 309)$.
+
+Since the values $M=4,16,32,64$ do not uniquely determine the corresponding value of $N$, we conclude (with Clémence) that the answer must still be $(67, 82)$.
+\end{enumerate}
+
+\subsection*{Notes and references}
+In September 2000, Clive Tooth proposed on the Usenet forum (group sci.math) a puzzle in the tradition of the famous sum-and-product problem popularized by Hans Freudenthal \cite{freudenthal1969problem, freudenthal1970solution}. It is often referred to as a meta-variant of Freudenthal’s problem \cite{born2006freudenthal}, since the puzzle does not merely reproduce the classical dialogue between two mathematicians who know respectively the sum and the product: it adds an additional layer of public reasoning.
+
+%In this reference, there is the "sum of divisors" idea, which is simple and nice.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

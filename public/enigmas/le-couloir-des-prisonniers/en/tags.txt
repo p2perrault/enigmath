@@ -1,0 +1,7 @@
+2.4
+0
+The Prisoners' Corridor
+Enigmath
+9 January 2026
+computer science
+graph theory

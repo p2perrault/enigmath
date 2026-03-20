@@ -1,0 +1,137 @@
+%optimisation
+%géométrie
+\mysection{L'île deserte}{Enigmath}{16 janvier 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Vous vous trouvez sur une île déserte circulaire sur laquelle se trouve un point d’eau douce où vous souhaitez vous rendre. Vous ne pouvez vous déplacer à l’intérieur de l’île qu’en scooter, mais vous pouvez également rejoindre la plage en scooter, y fabriquer un radeau, y embarquer votre scooter, longer la côte jusqu’où bon vous semble sans dépenser la moindre goutte d’essence, puis débarquer le scooter et reprendre la route. Vous favoriserez toujours l’itinéraire qui demande le moins d’essence possible, sachant que la consommation d’essence est proportionnelle à la distance parcourue.
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{1.0}{0} Décrivez l'ensemble des points tel qu'il est plus intéressant d'utiliser un radeau.
+
+\item\indicators{1.4}{0} On suppose que le point d’eau douce n'est plus un point mais un disque. Décrivez l'ensemble des points tel qu'il est plus intéressant d'utiliser un radeau.
+
+\item\indicators{1.6}{0} On ne considère plus une île, mais une étendue de terre couvrant tout le plan.  
+Un lac d’eau salée occupe une région du plan dans laquelle le déplacement se fait en radeau.  
+On suppose toujours que le point d’eau douce est modélisé par un disque.  
+Décrivez l’ensemble des points du plan pour lesquels il est plus avantageux d’utiliser un radeau :
+\begin{itemize}
+  \item lorsque le lac est un disque,
+  \item lorsque le lac est un demi-plan.
+\end{itemize}
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item On note $d(X,Y)$ la distance euclidienne entre deux points $X$ et $Y$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.7]
+
+% Cercle unité
+\draw[thick] (0,0) circle (1);
+\def\px{0}
+\def\py{0.88}
+\def\ax{-0.8}
+\def\ay{-0.3}
+
+% Points
+\fill (0,0) circle (0.5pt) node[above] {$O$};
+\fill (\px,\py) circle (0.5pt) node[below] {$P$};
+\fill (\ax,\ay) circle (0.5pt) node[below] {$A$};
+
+% Segments
+\draw[dashed] (0,0) -- (\ax,\ay) node[midway,below] {$~~~~d(O,A)$};
+\draw[dashed] (\px,\py) -- (\ax,\ay) node[midway,above] {$d(P,A)~~~~~~~~$};
+
+\draw[red, thick]
+  plot[domain=0:360,samples=200]
+  ({0.5*sqrt((2-\py)^2 - \py^2)*cos(\x)},{\py/2+0.5*(2-\py)*sin(\x)});
+
+
+\end{tikzpicture}
+\end{center}
+Supposons que l’île soit un disque de rayon $1$, de centre $O$.
+Soit $P$ le point d’eau et $r$ la distance euclidienne entre $P$ et le cercle unité. Partant d’un point $A$ de l’île, on compare deux itinéraires :
+\begin{itemize}
+  \item un trajet direct de longueur $d(A,P)$ ;
+  \item un trajet passant par la côte, de longueur $1-d(A,O) + r$.
+\end{itemize}
+Il est plus avantageux d’emprunter un radeau si et seulement si
+\[
+r + 1 - d(A,O) \le d(A,P).
+\]
+Cette inégalité décrit l’extérieur d’une ellipse de foyers $O$ et $P$.
+
+\item Soit $r$ la distance euclidienne minimale entre le cercle unité (de centre $O$) et le petit cercle représentant le point d’eau, de centre $P$ et de rayon $p$. Lorsqu’on utilise le radeau, la distance parcourue est égale à la distance jusqu’au cercle unité plus $r$.
+On cherche donc les points $A$ qui sont plus proches du cercle de centre $O$ et de rayon $1+r$ que du petit cercle, i.e., les points $A$ vérifiant
+\[
+1 + r - d(A,O) \le d(A,P) - p.
+\]
+Cette inégalité caractérise l’extérieur d’une ellipse dont les foyers sont les points $O$ et $P$.
+
+\item Soit $r$ la distance euclidienne minimale entre le lac et le point d’eau douce.
+On note $L$ le centre du lac et $\ell$ son rayon (dans le cas où le lac est un disque).
+On cherche à caractériser les points $A$ du plan vérifiant
+\[
+r + d(A,L) - \ell \le d(A,P) - p.
+\]
+Le cas d'égalité décrit une branche d’hyperbole de foyers $L$ et $P$.
+Dans le cas particulier où $p + r = \ell$, cette hyperbole dégénère en une droite.
+
+Lorsque le cercle représentant le lac dégénère en une droite $D$, on remplace
+\(
+d(A,L) - \ell
+\)
+par $d(A,D)$, et
+l’inégalité précédente devient
+\[
+r + d(A,D) \le d(A,P) - p.
+\]
+On obtient alors une parabole de foyer $P$ et de directrice la droite $D$, translatée d’une distance $r + p$.
+
+
+\end{enumerate}
+\subsection*{Notes et références}
+Cette énigme s’articule autour de la notion de \emph{lieu géométrique}, et plus précisément autour des
+\emph{ensembles équidistants}, c’est-à-dire des ensembles de points du plan dont les distances à deux sous-ensembles donnés vérifient une relation fixée.
+Les ensembles équidistants apparaissent naturellement dans de nombreuses situations géométriques classiques.
+
+En particulier, les \emph{coniques classiques} --- ellipse, parabole et hyperbole --- peuvent toutes être interprétées comme des ensembles équidistants associés à deux cercles (ou à des dégénérescences appropriées de ceux-ci).
+De ce point de vue, les coniques ne sont pas seulement des courbes algébriques définies par des équations polynomiales de degré deux, mais aussi des objets géométriques traduisant un équilibre entre des distances à des ensembles prescrits.
+
+L’importance des coniques dans l’histoire des mathématiques est incontestable.
+Chaque progrès majeur dans leur étude a constitué une avancée décisive : la détermination de leurs aires bornées par Archimède, leur conception comme courbes planes par Apollonius, leur apparition comme solutions des équations du mouvement chez Kepler, ou encore leur rôle central dans le développement de la géométrie projective et analytique avec Desargues et Descartes.
+Ces évolutions montrent combien les caractérisations métriques précèdent souvent ou complètent les approches algébriques.
+
+L’étude des ensembles équidistants autres que les coniques s’est développée plus récemment.
+Elle a émergé principalement au cours de la seconde moitié du XX\ieme{} siècle, notamment à travers les travaux de Wilker \cite{wilker1975equidistant} et de Loveland \cite{loveland1976midsets}.
+Ces recherches ont mis en évidence la richesse géométrique et topologique des \emph{midsets}, selon la nature des ensembles considérés.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

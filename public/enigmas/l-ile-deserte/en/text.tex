@@ -1,0 +1,115 @@
+% optimization
+% geometry
+\mysection{The Desert Island}{Enigmath}{16 January 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+You are on a circular desert island containing a freshwater point you wish to reach. You can only travel inside the island using a scooter. However, you are allowed to reach the shoreline by scooter, build a raft, load your scooter onto it, travel along the coast as far as you want without consuming any fuel, then disembark and continue your journey with the scooter.
+
+You always choose the route that minimizes fuel consumption, assuming fuel usage is proportional to distance traveled.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item \indicators{1.0}{0} Describe the set of points for which it is more advantageous to use a raft.
+
+\item \indicators{1.4}{0} Assume now that the freshwater source is not a point but a disk. Describe the set of points for which it is more advantageous to use a raft.
+
+\item \indicators{1.6}{0} We no longer consider an island, but instead an infinite land covering the entire plane.  
+A saltwater lake occupies a region of the plane where movement is done by raft.  
+The freshwater source is still modeled by a disk.
+Describe the set of points in the plane for which it is more advantageous to use a raft:
+\begin{itemize}
+  \item when the lake is a disk,
+  \item when the lake is a half-plane.
+\end{itemize}
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item Let $d(X,Y)$ denote the Euclidean distance between two points $X$ and $Y$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.7]
+
+% unit circle
+\draw[thick] (0,0) circle (1);
+\def\px{0}
+\def\py{0.88}
+\def\ax{-0.8}
+\def\ay{-0.3}
+
+% points
+\fill (0,0) circle (0.5pt) node[above] {$O$};
+\fill (\px,\py) circle (0.5pt) node[below] {$P$};
+\fill (\ax,\ay) circle (0.5pt) node[below] {$A$};
+
+% segments
+\draw[dashed] (0,0) -- (\ax,\ay);
+\draw[dashed] (\px,\py) -- (\ax,\ay);
+
+\draw[red, thick]
+  plot[domain=0:360,samples=200]
+  ({0.5*sqrt((2-\py)^2 - \py^2)*cos(\x)},{\py/2+0.5*(2-\py)*sin(\x)});
+
+\end{tikzpicture}
+\end{center}
+
+Assume the island is a disk of radius $1$ centered at $O$, and let $P$ be the freshwater point. Let $r$ be the Euclidean distance between $P$ and the boundary of the unit disk.
+
+From a point $A$, we compare:
+\begin{itemize}
+  \item a direct route of length $d(A,P)$;
+  \item a shoreline route of length $1 - d(A,O) + r$.
+\end{itemize}
+
+Using a raft is preferable if and only if
+\[
+r + 1 - d(A,O) \le d(A,P).
+\]
+
+This inequality defines the exterior of an ellipse with foci $O$ and $P$.
+
+\item Let $p$ be the radius of the disk modeling the freshwater region centered at $P$. Let $r$ be the minimal distance between this disk and the unit island boundary.
+
+When using the raft, the cost becomes the distance to the boundary plus $r$. Thus we compare:
+\[
+1 + r - d(A,O) \le d(A,P) - p.
+\]
+
+This again defines the exterior of an ellipse with foci $O$ and $P$.
+
+\item Let $r$ be the minimal distance between the lake and the freshwater point.
+
+Let $L$ and $\ell$ denote the center and radius of the lake (in the disk case). We study:
+\[
+r + d(A,L) - \ell \le d(A,P) - p.
+\]
+
+The equality case describes a branch of a hyperbola with foci $L$ and $P$.
+
+In the degenerate case $p + r = \ell$, the hyperbola becomes a straight line.
+
+If the lake degenerates into a line $D$, we replace $d(A,L)-\ell$ by $d(A,D)$, leading to:
+\[
+r + d(A,D) \le d(A,P) - p.
+\]
+
+This defines a parabola with focus $P$ and directrix $D$, translated by $r+p$.
+\end{enumerate}
+
+\subsection*{Notes and references}
+This problem is based on the notion of a \emph{locus of points}, and more specifically on sets defined by distance comparisons between geometric objects.
+
+Such equidistant sets naturally give rise to the classical conic sections: ellipses, hyperbolas, and parabolas can all be interpreted as loci defined by constraints involving distances to geometric sets (points, circles, or their degenerations).
+
+From this perspective, conic sections are not only algebraic curves defined by quadratic equations, but also geometric objects encoding balance relations between distances.
+
+The historical importance of conics is substantial, with contributions ranging from Archimedes’ area computations, Apollonius’ systematic study of conics, Kepler’s laws of planetary motion, to the development of projective and analytic geometry by Desargues and Descartes.
+
+More general equidistant sets have been studied more recently, particularly in the second half of the 20th century, notably by Wilker \cite{wilker1975equidistant} and Loveland \cite{loveland1976midsets}, who investigated the rich geometry and topology of such constructions beyond classical conics.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

@@ -1,0 +1,176 @@
+% computer science
+% logic
+% graph theory
+\mysection{The Devil’s Chessboard}{Enigmath}{January 7, 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+The Devil challenges Alice and Bob. He first summons Alice and presents her with an $8 \times 8$ chessboard on which he has placed pieces arbitrarily. He then designates a particular square, called the \og mystery square \fg{}.
+
+Alice is allowed to slightly modify the configuration of pieces: she may either remove a piece, add a piece on an empty square, or do nothing. After performing her action, Alice leaves the room.
+
+The Devil then brings in Bob. By observing the chessboard as left by Alice, Bob must identify the mystery square.
+
+No communication is allowed between Alice and Bob once the challenge has begun. Alice and Bob know the rules in advance and may agree on a common strategy before the challenge starts. The mystery square can be any square on the chessboard.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.9}{0} Find a strategy that Alice and Bob can use to always determine the mystery square. If Alice is required to modify a square, does a valid strategy still exist?
+\item\indicators{2.0}{0} The Devil removes one square from the chessboard (leaving $n=63$ squares). Does the strategy still work? If Alice is required to modify a square, does a valid strategy still exist?
+\item\indicators{2.1}{0} Find a probabilistic strategy, fixed in advance between Alice and Bob (i.e., depending on a shared random draw unknown to the Devil), such that the success probability is strictly greater than \(2^{1.5}-2 \approx 0.8284\), for any number \( n \geq 2 \) of squares.
+\item\indicators{1.5}{0} If Alice is required to modify exactly two squares (possibly the same square, which amounts to doing nothing), find a strategy that guarantees success regardless of the number \( n \geq 2 \) of squares.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+\item Let \( n = 2^k \) be the number of squares on the board (\( k = 8 \)). Associate to each square \( i \in \{1, \dots, n\} \) a distinct binary vector \( V_i \in \{0,1\}^k \). This association is agreed upon by Alice and Bob beforehand.
+
+Let \( i^* \in \{1, \dots, n\} \) be the mystery square to transmit. For an initial configuration \( c \in \{0,1\}^n \), Alice computes the binary vector
+\[
+W \triangleq \sum_{i=1}^n c_i V_i \mod 2.
+\]
+
+Alice’s goal is to modify the configuration into \( c' \) such that Bob, computing \(\sum_{i=1}^n c'_i V_i \mod 2\), obtains the binary vector corresponding to the mystery square. It follows that Alice must modify the square corresponding to the vector \( V_{i^*} + W \mod 2 \). Indeed, this modification adds \( V_{i^*} + W \mod 2 \) to \( W \), yielding
+\[
+\sum_{i=1}^n c'_i V_i \mod 2 = V_{i^*}.
+\]
+
+In this construction, Alice always modifies a square. Therefore, the strategy remains valid even if she is required to modify exactly one square.
+
+\item If \( n = 2^k - 1 \), the above strategy still works. Indeed, we can use the same binary representation for the squares, assigning the missing square the zero vector \( 0_k = (0,0,\dots,0) \in \{0,1\}^k \). Thus, if Alice is required to modify the missing square (i.e., add the zero vector \( 0_k \) to \( W \)), she instead leaves the board unchanged.
+
+This approach no longer works if Alice must modify exactly one square. To show that no solution exists in this case, consider the graph with \( 2^n \) vertices, where each vertex represents a configuration \( c \in \{0,1\}^n \) of the board. Two vertices are adjacent if and only if they differ in exactly one square, i.e., their Hamming distance is 1 (this graph is known as the \( n \)-cube, denoted \( Q_n \)).
+
+A solution corresponds to a coloring of the vertices with \( n \) colors such that in the neighborhood (in the Hamming sense) of each vertex, every color appears exactly once. Indeed, by agreeing on such a coloring in advance and associating each color to a square, Alice can move from any configuration to a neighbor of a prescribed color, thereby transmitting the desired square.
+
+In the constrained variant where Alice must modify exactly one square, each vertex has exactly \( n \) neighbors. Thus each color must appear exactly once in each neighborhood. Fix a color \( x \): it appears \( 2^n \) times across all neighborhoods. On the other hand, each vertex of color \( x \) belongs to \( n \) neighborhoods. Hence,
+\[
+2^n = n \times (\text{number of vertices of color } x),
+\]
+which implies that \( n \mid 2^n \). This is possible only if \( n \) is a power of two.
+
+\item Let \( k \triangleq \lceil \log_2 n \rceil \geq 1 \) and \( a \triangleq 2^k - n \). We have \( 0 \leq a \leq 2^{k-1} - 1 \).
+If \( a < 2 \), then Alice and Bob already have a winning strategy as shown previously. Assume now \( a \geq 2 \), which implies \( k \geq 3 \).
+
+Alice and Bob first randomly permute the \( n \) squares. They then sample uniformly at random a vector in \( \{0,1\}^n \), which is added (modulo 2) to the Devil’s configuration. We now assume directly that the mystery square is uniformly random among the \( n \) squares, and independently the configuration is uniformly random in \( \{0,1\}^n \).
+
+Each square \( i \in \{1, \dots, n\} \) is assigned a vector \( V_i \in \{0,1\}^k \setminus \{0_k\} \) in lexicographic order, e.g., for $n=5$:
+\[
+V_1,\dots,V_5=
+\begin{bmatrix}
+0 \\ 0 \\ 1
+\end{bmatrix},
+\begin{bmatrix}
+0 \\ 1 \\ 0
+\end{bmatrix},
+\begin{bmatrix}
+0 \\ 1 \\ 1
+\end{bmatrix},
+\begin{bmatrix}
+1 \\ 0 \\ 0
+\end{bmatrix},
+\begin{bmatrix}
+1 \\ 0 \\ 1
+\end{bmatrix}.
+\]
+
+For each \( i \in \{1, \dots, a\} \), define \( V_{n+i} \in \{0,1\}^k \setminus \{V_1,\dots,V_n\} \) as the remaining vectors (by construction, their first coordinate is 1, except for \(0_k\)). Each such vector \( V_{n+i} \) is mapped to the same square as \( V_{n+i} + (1,0,\dots,0) \in \{V_1,\dots,V_n\} \mod 2 \). This ensures every auxiliary vector points to a valid square.
+
+As before, Alice computes
+\[
+W \triangleq \sum_{i=1}^n c_i V_i \mod 2.
+\]
+She then modifies it by adding a vector from
+\[
+A = \{0_k, V_1, \dots, V_n\},
+\]
+where adding \(0_k\) means doing nothing and adding \(V_i\) means modifying square \(i\). Her goal is to transform \(W\) into a vector pointing to \(i^*\), ensuring Bob identifies the correct square.
+
+We state the following lemmas:
+
+\begin{lemma*}
+The random variable \(W\) is uniformly distributed over \( \{0,1\}^k \).
+\end{lemma*}
+
+\begin{proof}
+We use the vector space structure of \( \mathbb{F}_2^k \).
+Since a canonical basis is contained in \( \{V_1,\dots,V_n\} \), the sum
+\(
+\sum_{j=1}^k c_{i_j} V_{i_j}
+\)
+is uniformly distributed in \( \mathbb{F}_2^k \). Any independent translation preserves uniformity, hence \(W\) is uniform.
+\end{proof}
+
+\begin{lemma*}
+If the mystery square \( i^* \) has two vectors pointing to it, then Alice can always transmit it.
+\end{lemma*}
+
+\begin{proof}
+Let \( A_0 \) be the set of vectors whose first coordinate is 0. We have \(A_0 \subset A\), with size \(2^{k-1}\).
+Among the two vectors pointing to \( i^* \), exactly one lies in \( A_0 \), denoted \( V^*_0 \), and the other is \( V^*_1 \).
+
+Depending on the first coordinate of \(W\):
+\begin{itemize}
+    \item If \( W \in A_0 \), then \( V^*_0 \in W + A_0 \), so Alice chooses \( W' = V^*_0 \).
+    \item Otherwise, \( W + V^*_1 \in A_0 \), so she chooses \( W' = V^*_1 \).
+\end{itemize}
+\end{proof}
+
+\begin{lemma}
+\[
+\mathbb{P}(\text{failure}) = \frac{a - 1}{2^k} \cdot \frac{2^k - 2a}{2^k-a}.
+\]
+\end{lemma}
+
+\begin{proof}
+Failure occurs when Alice cannot transmit \( i^* \):
+\begin{itemize}
+    \item \( i^* \) has only one representative;
+    \item \( W \notin A + V_{i^*} \).
+\end{itemize}
+The first event has probability \( \frac{n - a}{n} \), and the second \( \frac{a - 1}{2^k} \), leading to the product formula.
+\end{proof}
+
+\begin{lemma}
+\[
+f(a)\triangleq\frac{a - 1}{2^k} \cdot \frac{2^k - 2a}{2^k-a}<3-2^{1.5}.
+\]
+\end{lemma}
+
+\begin{proof}
+The function is concave; maximizing yields the stated bound.
+\end{proof}
+
+\item Let \( k = \lceil \log_2 n \rceil \). Each square is assigned a vector \( V_i \in \{0,1\}^k \) in lexicographic order. As before, Alice computes
+\[
+W = \sum_{i=1}^n c_i V_i \mod 2.
+\]
+
+\begin{itemize}
+    \item If the first coordinate of \( V_{i^*} + W \) is 0, Alice modifies the corresponding square (and also the one associated with \(0_k\)).
+    \item Otherwise, she first modifies the square corresponding to \( (1,0,\dots,0) \), reducing to the previous case for the second modification.
+\end{itemize}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+The Devil’s Chessboard puzzle appears under the name \emph{Chessboard Guess} in \cite{winkler2003mathematical} (Chapter 17). A simplified version is also presented as a magic trick by Andy Liu~\cite{liu2009two}.
+
+The puzzle is related to error-correcting codes, in particular Hamming codes. In classical coding theory, redundancy is added so that errors can be detected and corrected. Here, the idea is inverted: a controlled “error” (a single modification) is used to transmit information.
+
+A related concept is the \emph{domatic number} \( d(G) \) of a graph \( G \) \cite{laborde1987nombre}. For the \( n \)-cube \( Q_n \), one has
+\[
+d(Q_n) \leq n+1,
+\]
+and equality holds iff \( n = 2^p - 1 \). In fact,
+\[
+d(Q_{2^p - 1}) = d(Q_{2^p}) = 2^p.
+\]
+
+For example, \( d(Q_1) = 2 \): Alice can either modify or not modify the single square, encoding two possible messages.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
