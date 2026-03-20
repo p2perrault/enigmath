@@ -353,13 +353,14 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
 
           {/* Language */}
+{/* Language */}
 <div className="relative ml-auto flex items-start h-12">
   <details id="lang-menu" className="relative group h-12">
 
-    {/* Base pill that is ALWAYS visible */}
+    {/* Expanding background anchored to trigger center */}
     <div
       className="
-        absolute right-0 top-0
+        absolute top-0 left-1/2 -translate-x-1/2
         h-12 w-12
         flex items-center justify-center
         bg-white border border-gray-300
@@ -380,7 +381,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         group-open:shadow-lg
       "
     >
-      {/* Dropdown items (only when open) */}
+      {/* Dropdown items */}
       <div className="hidden group-open:flex flex-col items-center gap-2">
         {lang !== "fr" && (
           <button
@@ -410,7 +411,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       </div>
     </div>
 
-    {/* Trigger (always visible inside the 12px bar) */}
+    {/* Trigger */}
     <summary className="list-none cursor-pointer h-12 w-12 relative z-50">
       <div className="h-12 w-12 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition">
         <img
