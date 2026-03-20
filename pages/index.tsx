@@ -354,15 +354,12 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
           {/* Language */}
 <div className="relative ml-auto">
-  <details
-    id="lang-menu"
-    className="relative group"
-  >
-    
-    {/* Shared background container */}
-    <div className="absolute right-0 top-0 z-40 hidden group-open:block bg-white border border-gray-200 rounded-2xl shadow-lg p-2 pt-12">
-      
-      {/* Dropdown (only other language) */}
+  <details id="lang-menu" className="relative group w-10">
+
+    {/* Shared dropdown container */}
+    <div className="absolute left-1/2 -translate-x-1/2 top-0 z-40 hidden group-open:flex flex-col items-center bg-white border border-gray-200 rounded-2xl shadow-lg p-2 pt-12 w-max min-w-[60px]">
+
+      {/* FR */}
       {lang !== "fr" && (
         <button
           onClick={(e) => {
@@ -376,6 +373,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         </button>
       )}
 
+      {/* EN */}
       {lang !== "en" && (
         <button
           onClick={(e) => {
@@ -390,7 +388,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       )}
     </div>
 
-    {/* Trigger (sits visually inside same box via padding-top above) */}
+    {/* Trigger */}
     <summary className="list-none cursor-pointer w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-300 hover:ring-gray-400 transition relative z-50">
       <img
         src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
