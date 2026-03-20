@@ -361,7 +361,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       <img
         src={lang === "fr" ? "/flags/fr.png" : "/flags/en.png"}
         alt="language"
-        className="w-full h-full object-cover"
+        className="w-full h-full object-cover block"
       />
     </summary>
 
