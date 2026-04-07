@@ -13,18 +13,18 @@ We then communicate:
 
 
    After one hour of thinking, they simultaneously declare:
-   “I do not know the five numbers.”
+   "I do not know the five numbers."
 
    After a second hour of thinking, they again simultaneously declare:
-   “I do not know the five numbers.”
+   "I do not know the five numbers."
 
    ...
 
    After a twenty-third hour of thinking, they still simultaneously declare:
-   “I do not know the five numbers.”
+   "I do not know the five numbers."
 
    After a twenty-fourth hour of thinking, they all exclaim at the same time:
-   “This time, I have found it!”
+   "This time, I have found it!"
 
    
 

@@ -9,10 +9,12 @@ TRANSLATOR = {
     "fr" : {
         r"{Télécharger le code~}" : r"{Télécharger le code~}",
         r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}",
+        r"usepackage[french]{babel}" : r"usepackage[french]{babel}",
         },
     "en" : {
         r"{Télécharger le code~}" : r"{Download the code~}",
         r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} By \textbf{#2}, on #3}",
+        r"usepackage[french]{babel}" : r"usepackage[english]{babel}",
         },
 }
 
@@ -43,6 +45,7 @@ def main(language, target_enigma=None):
             Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(
                 r"\input{all.tex}", r"\input{" + f"enigmas/{enigma.name}/{language}/text.tex" + "}"
                 ).replace(r"{Télécharger le code~}", TRANSLATOR[language][r"{Télécharger le code~}"]
+                ).replace(r"usepackage[french]{babel}", TRANSLATOR[language][r"usepackage[french]{babel}"]
                 ).replace(r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}", TRANSLATOR[language][r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}"]
                 ), encoding="utf-8")
             os.system("lualatex solution")
