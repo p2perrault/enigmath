@@ -116,7 +116,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
     if (!response.body) {
       const blob = await response.blob();
-      triggerDownload(blob, isIntro ? "template.zip" : `${folder}-solution.pdf`);
+      triggerDownload(blob, isIntro ? "template.zip" : `solution-${lang}.pdf`);
       setDownloading(false);
       return;
     }
