@@ -136,7 +136,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     }
 
     const blob = new Blob(chunks as BlobPart[], { type: isIntro ? "application/zip" : "application/pdf" });
-    triggerDownload(blob, isIntro ? "template.zip" : `${folder}-solution.pdf`);
+    triggerDownload(blob, isIntro ? "template.zip" : `solution-${lang}.pdf`);
 
     setDownloading(false);
     setProgress(100);
