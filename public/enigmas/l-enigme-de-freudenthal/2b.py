@@ -46,9 +46,9 @@ def proof_stable(M, sol):
         sums_in_S2.append(in_S2[0])
         prods_not_in_P3.append(p)
 
-    print(f"{np.array(sorted(set(sums_in_S2)))} sont dans S_2({M}), et donc dans S_2(M) pour tout M >= {M}.")
-    print(f"P3(M) ne contient donc pas {np.array(sorted(set(prods_not_in_P3)))}, mais contient {p_star}.")
-    print(f"Donc, exactement un des produits compatibles de {s_star} est dans P3(M) (c'est {p_star}), donc {s_star} est dans S4(M)")
+    print(f"{np.array(sorted(set(sums_in_S2)))} are in S_2({M}), and therefore in S_2(M) for all M >= {M}.")
+    print(f"P3(M) therefore does not contain {np.array(sorted(set(prods_not_in_P3)))}, but does contain {p_star}.")
+    print(f"Therefore, exactly one of the products compatible with {s_star} is in P3(M) (namely {p_star}), so {s_star} is in S4(M).")
 
 if __name__ == "__main__":
     proof_stable(1685, (4,61))

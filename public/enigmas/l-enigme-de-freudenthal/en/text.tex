@@ -1,6 +1,6 @@
 % epistemic logic
 % arithmetic
-\mysection{Freudenthal’s Puzzle}{Enigmath}{7 January 2026}
+\mysection{Freudenthal’s puzzle}{Enigmath}{7 January 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
@@ -113,18 +113,219 @@ We verify that for $M \ge 65$, the sums
 11, 17, 23, 27, 35, 37
 \]
 belong to $S_2(M)$, by checking that all their compatible products admit at least two valid factorizations.
+We list below, for each compatible product corresponding to each sum, two admissible factorizations
+with factors \(\le 65\).
 
-(…tables omitted for brevity but unchanged in content…)
+\paragraph{Sum \(s=11\).}
+\[
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+2+9 & 18 & 3\cdot 6 \\
+3+8 & 24 & 2\cdot 12 \\
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+4+7 & 28 & 2\cdot 14 \\
+5+6 & 30 & 3\cdot 10 \\
+\end{array}
+\]
 
-Thus $17 \in S_4(M)$, so $(4,13)$ is a solution.
+
+\paragraph{Sum \(s=17\).}
+\[
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+2+15 & 30 & 3\cdot 10 \\
+3+14 & 42 & 6\cdot 7 \\
+4+13 & 52 & 2\cdot 26 \\
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+5+12 & 60 & 4\cdot 15 \\
+6+11 & 66 & 3\cdot 22 \\
+7+10 & 70 & 5\cdot 14 \\
+8+9  & 72 & 3\cdot 24 \\
+\end{array}
+\]
+
+
+\paragraph{Sum \(s=23\).}
+\[
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+2+21 & 42  & 6\cdot 7 \\
+3+20 & 60  & 4\cdot 15 \\
+4+19 & 76  & 2\cdot 38 \\
+5+18 & 90  & 9\cdot 10 \\
+6+17 & 102 & 3\cdot 34 \\
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+7+16  & 112 & 8\cdot 14 \\
+8+15  & 120 & 6\cdot 20 \\
+9+14  & 126 & 7\cdot 18 \\
+10+13 & 130 & 5\cdot 26 \\
+11+12 & 132 & 6\cdot 22 \\
+\end{array}
+\]
+
+
+\paragraph{Sum \(s=27\).}
+\[
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+2+25 & 50  & 5\cdot 10 \\
+3+24 & 72  & 8\cdot 9  \\
+4+23 & 92  & 2\cdot 46 \\
+5+22 & 110 & 10\cdot 11 \\
+6+21 & 126 & 7\cdot 18 \\
+7+20 & 140 & 10\cdot 14 \\
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+8+19  & 152 & 4\cdot 38 \\
+9+18  & 162 & 6\cdot 27 \\
+10+17 & 170 & 34\cdot 5 \\
+11+16 & 176 & 8\cdot 22 \\
+12+15 & 180 & 9\cdot 20 \\
+13+14 & 182 & 26\cdot 7 \\
+\end{array}
+\]
+
+
+\paragraph{Sum \(s=35\).}
+\[
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+2+33 & 66 & 6\cdot 11 \\
+3+32 & 96 & 8\cdot 12 \\
+4+31 & 124 & 2\cdot 62 \\
+5+30 & 150 & 10\cdot 15 \\
+6+29 & 174 & 3\cdot 58 \\
+7+28 & 196 & 4\cdot 49 \\
+8+27 & 216 & 12\cdot 18 \\
+9+26 & 234 & 6\cdot 39 \\
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+10+25 & 250 & 5\cdot 50 \\
+11+24 & 264 & 8\cdot 33 \\
+12+23 & 276 & 6\cdot 46 \\
+13+22 & 286 & 26\cdot 11 \\
+14+21 & 294 & 6\cdot 49 \\
+15+20 & 300 & 10\cdot 30 \\
+16+19 & 304 & 8\cdot 38 \\
+17+18 & 306 & 6\cdot 51 \\
+\end{array}
+\]
+
+\paragraph{Sum \(s=37\).}
+\[
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+2+35 & 70  & 5\cdot 14 \\
+3+34 & 102 & 6\cdot 17 \\
+4+33 & 132 & 6\cdot 22 \\
+5+32 & 160 & 8\cdot 20 \\
+6+31 & 186 & 3\cdot 62 \\
+7+30 & 210 & 10\cdot 21 \\
+8+29 & 232 & 4\cdot 58 \\
+9+28 & 252 & 12\cdot 21 \\
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+(u,v) & uv & \text{second factorization} \\
+\hline
+10+27 & 270 & 9\cdot 30 \\
+11+26 & 286 & 13\cdot 22 \\
+12+25 & 300 & 15\cdot 20 \\
+13+24 & 312 & 12\cdot 26 \\
+14+23 & 322 & 7\cdot 46 \\
+15+22 & 330 & 10\cdot 33 \\
+16+21 & 336 & 12\cdot 28 \\
+17+20 & 340 & 10\cdot 34 \\
+18+19 & 342 & 6\cdot 57 \\
+\end{array}
+\]
+
+By the Theorem, part (b), these 6 sums remain in $S_2(M)$ for all $M\ge65$. Consequently, the set $P_3(M)$ contains none of the following six products:
+\begin{align*}
+30 &= 5\cdot 6 = 2\cdot 15, \\
+42 &= 2\cdot 21 = 3\cdot 14, \\
+60 &= 3\cdot 20 = 4\cdot 15, \\
+66 &= 2\cdot 33 = 6\cdot 11, \\
+70 &= 2\cdot 35 = 7\cdot 10, \\
+72 &= 3\cdot 24 = 8\cdot 9.
+\end{align*}
+
+On the other hand, the product
+\[
+52 = 4\cdot 13 = 2\cdot 26
+\]
+belongs to $P_3(M)$, since $17 \in S_2(M)$ whereas $28 \notin S_2(M)$
+(\(28=5+23\), but \(5\cdot 23\) has no other factorization).
+By the configuration of products compatible with the sum $17$
+(which are $30,42,52,60,66,70,72$), exactly one of these products belongs to $P_3(M)$
+(namely $52$).
+Thus $17\in S_4(M)$, i.e. the pair $(4,13)$ is a solution.
 
 \textbf{(ii) For $M \le 64$, $(4,13)$ is not a solution.}
-One shows that $19,37 \notin S_2(M)$, and that $P_3(M)$ contains conflicting products, preventing $17 \in S_4(M)$.
+One shows that $19,37 \notin S_2(M)$:
+\begin{itemize}
+  \item Since the product $2 \cdot 17$ does not belong to $P_1(M)$, it follows that
+  $19 = 2 + 17 \notin S_2(M)$.
+  
+  \item The product $186$ does not belong to $P_1(M)$, because the only legal factorization is
+  $186 = 6 \cdot 31$ (the factorization $186 = 3 \cdot 62$ is not admissible since
+  $3 + 62 > M$). Hence $6 + 31 = 37 \notin S_2(M)$.
+\end{itemize}
+Suppose, for contradiction, that the pair $(4,13)$ is a solution for $M \le 64$.
+Then $17 \in S_2(M)$ and $52 \in P_3(M)$.
+Now, the factorizations of $70$ are
+$2 \cdot 35$, $5 \cdot 14$, and $7 \cdot 10$,
+and since exactly one of the corresponding sums
+$37$, $19$, $17$ belongs to $S_2(M)$, it follows that
+$70 \in P_3(M)$.
 
-Hence $(4,13)$ is not valid for $M \le 64$.
+Since $P_3(M)$ contains two products compatible with the sum $17$,
+namely $52 = 4 \cdot 13$ and $70 = 7 \cdot 10$,
+this implies that $17 \notin S_4(M)$.
+
+Therefore, the pair $(4,13)$ cannot be a solution for $M \le 64$.
 \end{proof}
 
-By running the previous algorithm (see Python code), one finds that $(4,13)$ is the unique solution for $65 \le M \le 1684$, and that for $M=1685$ a second solution $(4,61)$ appears.
+By running the algorithm from the previous question with the following code
+(which takes about 20 minutes), one finds that the pair $(4,13)$ is in fact
+the unique solution to the problem for $65 \le M \le 1684$.
+
+For $M \le 64$, there is no solution, and for $M = 1685$,
+the pair $(4,61)$ appears as a second solution.
+
+It therefore remains only to show that $(4,61)$ is stable in order to conclude
+that the largest integer sought is $1684$.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2a.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2a.py}
 
 \begin{theorem}[Stability of $(4,61)$]
 $(4,61)$ is a stable solution and
@@ -134,15 +335,38 @@ M(4,61)=[1685,\infty).
 \end{theorem}
 
 \begin{proof}
-Same method as above, verified computationally using Python.
+We use the same method as for the solution $(4,13)$.
+Here is the corresponding Python code:
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2b.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2b.py}
+This code verifies that, for every \(M \ge 1685\), exactly one product compatible
+with \(65\) belongs to \(P_3(M)\); it follows that \(65 \in S_4(M)\).
 \end{proof}
+
 
 \end{enumerate}
 
 \subsection*{Notes and references}
-Freudenthal’s sum-and-product puzzle, also known as the “impossible puzzle”, is a knowledge-based logic puzzle introduced in 1969 by Hans Freudenthal \cite{freudenthal1969problem,freudenthal1970solution}. The name “impossible puzzle” was popularized by Martin Gardner \cite{gardner1979mathematical}. Many variants exist \cite{born2006freudenthal,born2007freudenthal,born2008freudenthal}, all revolving around reasoning from statements of ignorance and eventual knowledge.
+The \emph{sum and product puzzle}, also called the \emph{impossible puzzle}
+because it seems to lack sufficient information to be solved, is a knowledge puzzle.
+It dates back to 1969, when Hans Freudenthal proposed it in the
+\emph{Nieuw Archief voor Wiskunde} \cite{freudenthal1969problem,freudenthal1970solution}.
+The name \emph{impossible puzzle} was introduced by Martin Gardner
+\cite{gardner1979mathematical}. There are many variants and adaptations
+\cite{born2006freudenthal,born2007freudenthal,born2008freudenthal},
+whose common feature is the way one must draw the correct conclusions from a strange
+conversation consisting mainly of statements such as
+“I do not know” and “Now I know.”
 
-Today, the puzzle is widely known in recreational mathematics and is often used to illustrate epistemic reasoning and information flow in conversations.
+Today, Freudenthal’s puzzle is famous worldwide.
+It regularly appears in mathematical puzzle columns,
+and the analysis of the flow of information in the underlying conversation
+has become a classic exercise for computer science students.
 
 \bibliography{\currfiledir../sources.bib}
 \newpage
