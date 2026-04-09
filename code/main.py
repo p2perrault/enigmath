@@ -111,11 +111,12 @@ if __name__ == "__main__":
             dst_path = os.path.join("enigmas", item)
             copytree_no_overwrite(src_path, dst_path)
 
+
         main('fr', args.enigma)
         main('en', args.enigma)
+        shutil.copytree("enigmas", "../public/enigmas", dirs_exist_ok=True)
         template('fr')
         template('en')
-        shutil.copytree("enigmas", "../public/enigmas", dirs_exist_ok=True)
         os.system(f"rm enigmath.zip")
         os.system(f"rm -r enigmas")
 
