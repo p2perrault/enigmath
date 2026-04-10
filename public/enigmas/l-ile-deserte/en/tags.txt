@@ -1,6 +1,6 @@
 1.6
 0
-The Desert Island
+The desert island
 Enigmath
 16 January 2026
 optimization

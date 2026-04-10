@@ -1,9 +1,7 @@
 ## Statement
 
 
-You are on a circular desert island containing a freshwater point you wish to reach. You can only travel inside the island using a scooter. However, you are allowed to reach the shoreline by scooter, build a raft, load your scooter onto it, travel along the coast as far as you want without consuming any fuel, then disembark and continue your journey with the scooter.
-
-You always choose the route that minimizes fuel consumption, assuming fuel usage is proportional to distance traveled.
+You are on a circular desert island containing a freshwater point you wish to reach. You can only travel inside the island using a scooter. However, you are allowed to reach the shoreline by scooter, build a raft, load your scooter onto it, travel along the coast as far as you want without consuming any fuel, then disembark and continue your journey with the scooter. You always choose the route that minimizes fuel consumption, assuming fuel usage is proportional to distance traveled.
 
 
 

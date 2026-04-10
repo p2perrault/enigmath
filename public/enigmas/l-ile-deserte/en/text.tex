@@ -1,14 +1,12 @@
 % optimization
 % geometry
-\mysection{The Desert Island}{Enigmath}{16 January 2026}
+\mysection{The desert island}{Enigmath}{16 January 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
 
 \subsection*{Statement}
-You are on a circular desert island containing a freshwater point you wish to reach. You can only travel inside the island using a scooter. However, you are allowed to reach the shoreline by scooter, build a raft, load your scooter onto it, travel along the coast as far as you want without consuming any fuel, then disembark and continue your journey with the scooter.
-
-You always choose the route that minimizes fuel consumption, assuming fuel usage is proportional to distance traveled.
+You are on a circular desert island containing a freshwater point you wish to reach. You can only travel inside the island using a scooter. However, you are allowed to reach the shoreline by scooter, build a raft, load your scooter onto it, travel along the coast as far as you want without consuming any fuel, then disembark and continue your journey with the scooter. You always choose the route that minimizes fuel consumption, assuming fuel usage is proportional to distance traveled.
 
 \medskip
 \textbf{Questions}:
@@ -81,7 +79,7 @@ When using the raft, the cost becomes the distance to the boundary plus $r$. Thu
 
 This again defines the exterior of an ellipse with foci $O$ and $P$.
 
-\item Let $r$ be the minimal distance between the lake and the freshwater point.
+\item Let $r$ be the minimal distance between the lake and the freshwater disk.
 
 Let $L$ and $\ell$ denote the center and radius of the lake (in the disk case). We study:
 \[
@@ -92,18 +90,19 @@ The equality case describes a branch of a hyperbola with foci $L$ and $P$.
 
 In the degenerate case $p + r = \ell$, the hyperbola becomes a straight line.
 
-If the lake degenerates into a line $D$, we replace $d(A,L)-\ell$ by $d(A,D)$, leading to:
+If the lake boundary degenerates into a line $D$, we replace $d(A,L)-\ell$ by $d(A,D)$, leading to:
 \[
 r + d(A,D) \le d(A,P) - p.
 \]
 
-This defines a parabola with focus $P$ and directrix $D$, translated by $r+p$.
+We then obtain a parabola with focus \(P\) and directrix given by the line \(D\)
+translated by a distance \(r+p\) toward the interior of the lake.
 \end{enumerate}
 
 \subsection*{Notes and references}
 This problem is based on the notion of a \emph{locus of points}, and more specifically on sets defined by distance comparisons between geometric objects.
 
-Such equidistant sets naturally give rise to the classical conic sections: ellipses, hyperbolas, and parabolas can all be interpreted as loci defined by constraints involving distances to geometric sets (points, circles, or their degenerations).
+In particular, the \emph{classical conics}---ellipse, parabola, and hyperbola---can all be interpreted as equidistant sets associated with two circles (or with suitable degeneracies thereof).
 
 From this perspective, conic sections are not only algebraic curves defined by quadratic equations, but also geometric objects encoding balance relations between distances.
 
