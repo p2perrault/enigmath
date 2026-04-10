@@ -5,16 +5,32 @@ import shutil
 import sys
 import argparse
 
+
+
+
+
+
+
 TRANSLATOR = {
     "fr" : {
         r"{Télécharger le code~}" : r"{Télécharger le code~}",
-        r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}",
         r"usepackage[french]{babel}" : r"usepackage[french]{babel}",
+        r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}",
+        r"\newtheorem*{lemma}{Lemme}" : r"\newtheorem*{lemma}{Lemme}",
+        r"\newtheorem*{remark}{Remarque}" : r"\newtheorem*{remark}{Remarque}",
+        r"\newtheorem*{theorem}{Théorème}" : r"\newtheorem*{theorem}{Théorème}",
+        r"\newtheorem*{notation}{Notation}" : r"\newtheorem*{notation}{Notation}",
+        r"\newtheorem*{definition}{Définition}" : r"\newtheorem*{definition}{Définition}",
         },
     "en" : {
         r"{Télécharger le code~}" : r"{Download the code~}",
-        r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} By \textbf{#2}, on #3}",
         r"usepackage[french]{babel}" : r"usepackage[english]{babel}",
+        r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} By \textbf{#2}, on #3}",
+        r"\newtheorem*{lemma}{Lemme}" : r"\newtheorem*{lemma}{Lemma}",
+        r"\newtheorem*{remark}{Remarque}" : r"\newtheorem*{remark}{Remark}",
+        r"\newtheorem*{theorem}{Théorème}" : r"\newtheorem*{theorem}{Theorem}",
+        r"\newtheorem*{notation}{Notation}" : r"\newtheorem*{notation}{Notation}",
+        r"\newtheorem*{definition}{Définition}" : r"\newtheorem*{definition}{Definition}",
         },
 }
 
@@ -42,12 +58,20 @@ def main(language, target_enigma=None):
     enigmas = [enigmas_path / target_enigma] if target_enigma else enigmas_path.iterdir()
     for enigma in enigmas:
         if enigma.is_dir():
-            Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(
-                r"\input{all.tex}", r"\input{" + f"enigmas/{enigma.name}/{language}/text.tex" + "}"
-                ).replace(r"{Télécharger le code~}", TRANSLATOR[language][r"{Télécharger le code~}"]
-                ).replace(r"usepackage[french]{babel}", TRANSLATOR[language][r"usepackage[french]{babel}"]
-                ).replace(r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}", TRANSLATOR[language][r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}"]
-                ), encoding="utf-8")
+            Path("solution.tex").write_text(
+                eval(
+                    "Path('main.tex').read_text(encoding='utf-8')"
+                    ".replace(r'\\input{all.tex}', rf'\\input{{enigmas/{enigma.name}/{language}/text.tex}}')"
+                    + "".join(f".replace({old!r}, {new!r})" for old, new in TRANSLATOR[language].items())
+                ),
+                encoding="utf-8"
+            )
+            # Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(
+            #     r"\input{all.tex}", r"\input{" + f"enigmas/{enigma.name}/{language}/text.tex" + "}"
+            #     ).replace(r"{Télécharger le code~}", TRANSLATOR[language][r"{Télécharger le code~}"]
+            #     ).replace(r"usepackage[french]{babel}", TRANSLATOR[language][r"usepackage[french]{babel}"]
+            #     ).replace(r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}", TRANSLATOR[language][r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}"]
+            #     ), encoding="utf-8")
             os.system("lualatex solution")
             os.system("bibtex solution")
             os.system("lualatex solution")
