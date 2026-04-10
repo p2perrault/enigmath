@@ -1,6 +1,6 @@
 2.3
 0
-The Tanker Truck Problem
+The tanker truck problem
 Enigmath
 7 January 2026
 optimization
