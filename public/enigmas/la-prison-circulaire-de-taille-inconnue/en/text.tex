@@ -1,6 +1,6 @@
 % computer science
 % graph theory
-\mysection{The Circular Prison of Unknown Size}{Enigmath}{7 January 2026}
+\mysection{The circular prison of unknown size}{Enigmath}{7 January 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
@@ -84,56 +84,433 @@ The announcement phase lasts $B$ days, where $B$ is an upper bound on $n$.
 At the end, either all prisoners are active (if $P$ holds for someone), or all are inactive.
 \end{definition}
 
-\paragraph{Randomized strategy.}
-We assign labels $1$ to $n$ progressively. At any time, labels $1$ to $d$ are assigned.
+\paragraph{Strategy using randomness.}
+The goal is to assign each prisoner a number from $1$ to $n$.
+
+At every stage, the numbers $1$ through $d$ have already been assigned, and $d$
+is known to everyone.
+
+The captain starts with number $1$, and all other prisoners are initially unnumbered
+(that is, $d=1$).
+
+The following sequence is repeated:
 
 \begin{enumerate}
-    \item \textbf{Announcement phase ($B$ days):} check whether there exists an unlabelled prisoner. If none exist, $n$ is known.
+    \item \textbf{Announcement phase ($B$ days):}  
+    Make an announcement for “is unnumbered.”
+    \begin{itemize}
+        \item If the result is negative, then all prisoners are numbered and everyone knows $n$; the procedure stops.
+        \item Otherwise, continue.
+    \end{itemize}
 
-    \item \textbf{Selection day:} each labelled prisoner flips a coin; heads means activating their switch. Those who see a flash are candidates.
+    \item \textbf{Candidate selection day (1 day):}  
+    This day is crucial.
+    \begin{itemize}
+        \item Each numbered prisoner simultaneously flips a coin.
+        \item If he gets heads, he switches on his light today; otherwise, he does not.
+        \item Unnumbered prisoners do not touch their switches.
+        \item Any prisoner who sees a flash today is called a \emph{candidate}.
+    \end{itemize}
 
-    \item \textbf{Counting phase ($dB$ days):} each labelled prisoner announces whether they saw heads, allowing everyone to count candidates.
+    \item \textbf{Candidate counting phase ($d \cdot B$ days):}  
+    For each $i$ from $1$ to $d$, the prisoner bearing number $i$
+    makes an announcement for “flipped heads.”
+    After this phase, all prisoners know exactly how many heads were obtained,
+    that is, how many candidates there are.
 
-    \item \textbf{Final announcement ($B$ days):} if exactly one unlabelled candidate exists, they receive label $d+1$.
+    \item \textbf{Final announcement ($B$ days):}  
+    An announcement is made for “is an unnumbered candidate.”
+    \begin{itemize}
+        \item If this announcement is positive and exactly one “heads” was flipped,
+        then there is a unique unnumbered candidate.
+        \item This candidate assigns himself number $d+1$,
+        and all prisoners increment $d$.
+    \end{itemize}
 \end{enumerate}
 
-Repeating this process eventually labels all prisoners almost surely.
+Repeated sufficiently many times, this process terminates almost surely.
 
-A Python simulation is provided in the accompanying code.
+For example, to number the last prisoner, all numbered prisoners must flip tails
+except the one adjacent to the unnumbered prisoner. This is unlikely, but it will
+eventually occur. The same logic applies at all previous stages when numbering a prisoner.
 
-\item We first establish an upper bound $B$ on $n$, then iteratively refine a partition $\mathcal{S}=(S_1,\dots,S_k)$ known to all prisoners.
+The guard may rearrange the prisoners however he wishes, but since each numbered
+prisoner is capable of naming a candidate, his actions cannot prevent the procedure
+from succeeding. Without randomness, the guard can anticipate which prisoner will
+attempt to identify a new candidate and act to prevent it.
 
-Initially $S_1=\{\text{captain}\}$ and $S_2=\{\text{others}\}$.
+The following Python code can be used to simulate the strategy.
 
-The refinement procedure repeatedly splits sets using visibility patterns of light flashes:
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+\item We begin by establishing an upper bound $B$ on $n$ (as in the first question).
+Then we proceed by iterative partitions of the prisoners.
+
+At every stage, we have a known partition
+\[
+\mathcal S=(S_1,\dots,S_k)
+\]
+such that each prisoner knows his own index $j$
+(that is, he knows that he belongs to $S_j$),
+and everyone knows $k$.
+
+Initially,
+\[
+S_1=\{\text{captain}\}, \qquad S_2=\{\text{all others}\}.
+\]
+
+\medskip
+
+\noindent
+The refinement procedure consists of “splitting” the sets $S_j$:
+
 \begin{enumerate}
-  \item Activate subsets and observe resulting flash set $T$.
-  \item Use announcements to determine whether each $S_i$ intersects $T$ or not.
-  \item If a set is split by $T$, replace it by the two intersections.
+  \item For each nontrivial subset
+  $I \subset \{1,\dots,k\}$
+  (that is, $I\neq\varnothing$ and
+  $I\neq \{1,\dots,k\}$),
+  all prisoners in
+  $\bigcup_{i\in I} S_i$
+  switch on their light for one day.
+  Let $T$ denote the set of prisoners who saw a light.
+
+  \item For each $i=1,\dots,k$, two announcements of $B$ days each are made:
+    \begin{itemize}
+      \item announcement for the property
+      $S_i \cap T \neq \varnothing$;
+      \item announcement for the property
+      $S_i \setminus T \neq \varnothing$.
+    \end{itemize}
+
+  \item If $S_i$ is split
+  (that is,
+  $S_i \cap T \neq \varnothing$
+  and
+  $S_i \setminus T \neq \varnothing$),
+  then replace $S_i$ by
+  $S_i \cap T$
+  and add
+  $S_i \setminus T$
+  as a new class.
+  Stop and restart the procedure with the new partition.
+
+  \item If no class is split, then the resulting state allows one to deduce the sizes of the classes.
 \end{enumerate}
 
-If no split occurs, the system yields linear constraints on sizes $x_i=|S_i|$, derived from observed patterns.
+To justify this last point, fix one of the subsets $I$.
 
-Because the graph is strongly connected, these constraints uniquely determine all $x_i$, hence $n=\sum_i x_i$.
+Since $k$ did not increase during the last attempt,
+we know that $T$ could not split any of the sets $S_i$ this time.
+In other words, for every $i$,
+either all prisoners in $S_i$ saw a light,
+or none of them did.
 
-\item We extend the bound argument to directed strongly connected graphs.
+Let $I'$ denote the set of indices $j$
+such that the prisoners in $S_j$ saw a light.
 
-A key lemma shows that the number of reachable prisoners after $t$ steps is at most $t!$.
+Since the number of prisoners seeing a light
+must equal the number of prisoners who switched on their light,
+we obtain the equation:
+\[
+|T|=\sum_{i \in I} |S_i|
+\;=\;
+\sum_{j \in I'} |S_j|.
+\]
 
-We then bound fan-out degrees via repeated announcements, allowing us to classify each prisoner by:
+Observe that $I'$ cannot be a subset of $I$.
+Indeed, the circular structure of the prison implies that,
+unless $I$ is the whole set or the empty set,
+there must exist at least one prisoner outside $I$
+who sees a light, excluding such cases in the procedure.
+
+Setting
+\[
+x_i = |S_i|,
+\]
+we therefore obtain a system of equations in the variables
+$x_1,\ldots,x_k$.
+
+Importantly, the prisoners also know these equations.
+Thanks to the announcements made during the splitting attempts by $T$,
+they know whether
+$S_j \cap T$
+or
+$S_j \setminus T$
+is empty,
+which allows them to determine $I'$
+(they also know $I$, since they all agree on the iteration order).
+
+Finally, they know that $S_1$ contains only the captain, and therefore
+\[
+x_1 = 1.
+\]
+
+\begin{lemma}
+Under these constraints, there exists exactly one unique solution.
+Once this solution has been determined, the prisoners therefore know the exact size of each subset.
+They can then win simply by deducing that
+\[
+n = \sum_i x_i.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x_1,\ldots,x_k$ and $y_1,\ldots,y_k$ be two solutions satisfying the constraints.
+
+Define
+\[
+r \;=\; \min_i \frac{y_i}{x_i},
+\qquad
+z_i \;=\; y_i - r x_i.
+\]
+
+Observe the following three facts:
 \begin{itemize}
-  \item number of switches they activated,
-  \item number of flashes they observed.
+    \item Each $z_i \ge 0$, since
+    $r \le \frac{y_i}{x_i}$.
+    
+    \item There exists at least one index $i$ such that
+    $z_i = 0$,
+    because
+    $r = \frac{y_i}{x_i}$
+    for at least one $i$.
+    
+    \item The $z_i$ also form a solution,
+    since they are a linear combination of solutions.
 \end{itemize}
 
-Partition refinement yields a system of equations whose unique solution gives the sizes of all classes, hence $n$.
+Suppose, for contradiction, that some $z_i$ are nonzero.
 
+Let
+\[
+Z = \{\, i \mid z_i = 0 \,\},
+\]
+which, by hypothesis, is not the full set of indices.
+
+Now consider the equation associated with the subset $Z$.
+There exists a subset
+$Z' \not\subseteq Z$
+such that
+\[
+\sum_{i \in Z} z_i
+\;=\;
+\sum_{j \in Z'} z_j.
+\]
+
+The left-hand side is zero by definition of $Z$.
+
+The right-hand side contains at least one term
+$z_j > 0$,
+since
+$Z' \setminus Z$
+is nonempty and all $z_j$ are nonnegative.
+
+This yields a contradiction.
+
+Hence all $z_i$ must be zero, which implies
+\[
+y_i = r x_i
+\qquad \text{for all } i.
+\]
+
+Since
+$x_1 = y_1 = 1$,
+we deduce that
+$r = 1$,
+and therefore
+\[
+y_i = x_i
+\qquad \text{for all } i.
+\]
+
+Thus the two solutions are identical.
+\end{proof}
+
+\medskip
+
+\noindent {\bf Time complexity.}  
+The process must eventually terminate, since in the worst case we have $k=n$
+and all subsets have size $1$.
+
+The procedure can be executed at most $n-2$ times before all subsets have been reduced to singletons.
+
+At most $2^{n}-2$ subsets need to be examined, each requiring
+$2B+1 \le 2^{n+1}+1$ days.
+
+This yields a total of
+\[
+(n-2)\,(2^{n}-2)\,(2^{n+1}+1)
+\]
+days.
+
+The \texttt{Prisoner} class from the previous Python code can be modified as follows
+to implement the strategy.
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2.py}
+
+\item We can establish an upper bound $B$ on $n$ in the same way as before.
+
+\begin{lemma}
+The procedure can be controlled in such a way that, on day \(t\),
+each prisoner who has “already seen” the light performs at most \(t-1\) transmissions.
+
+Let \(S_t\) denote the number of (distinct) prisoners who have seen the light
+by the end of day \(t\)
+(the captain is regarded as a prisoner who has “seen” the light from the first day,
+i.e. \(S_1=1\)).
+
+The number of prisoners who may have seen the light after \(t\) days of propagation
+is bounded above by \(t!\).
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+\text{number of new prisoners reachable on day } t
+\le S_{t-1}\cdot (t-1).
+\]
+
+Thus,
+\[
+S_t \le S_{t-1} + S_{t-1}\cdot (t-1)
+= S_{t-1}\cdot t
+\le \dots \le t!.
+\]
+\end{proof}
+
+The prisoners determine
+an upper bound \(M\) on the maximum number of switches
+and \(L\) on the maximum number of lights a cell may contain.
+
+To do this, for each
+\(x = 1,2,\dots\),
+they make the successive announcements:
+
+\[
+\text{“Do you have more than \(x\) switches?”}
+\qquad\text{and}\qquad
+\text{“Do you have more than \(x\) light bulbs?”}
+\]
+
+Initially,
+\(k=2\),
+\(S_1=\{\text{captain}\}\),
+and
+\(S_2=\{\text{others}\}\).
+
+\begin{enumerate}
+  \item \textbf{Mass activation.}  
+        All prisoners belonging to
+        \(\bigcup_{i\in I} S_i\)
+        switch on \emph{all} their switches for one day.
+
+        Let \(T_{m,\ell}\) denote the set of prisoners who switched on exactly \(m\) switches
+        and saw exactly \(\ell\) lights.
+
+  \item \textbf{Announcement of the number of lights seen and switches used.}  
+        For each
+        \(i=1,\dots,k\),
+        \(m=1,\dots,M\),
+        and
+        \(\ell=0,\dots,L\),
+        the following announcement is made:
+        \[
+        \text{“Did you see exactly \(\ell\) lights and switch on exactly \(m\) switches while in \(S_i\)?”}
+        \]
+
+  \item \textbf{Splitting.}  
+        If \(S_i\) is split for some pair \((m,\ell)\)
+        (i.e.
+        \(S_i \cap T_{m,\ell} \neq \varnothing\)
+        and
+        \(S_i \setminus T_{m,\ell} \neq \varnothing\)),
+        then replace \(S_i\) by
+        \(S_i \cap T_{m,\ell}\),
+        and add
+        \(S_i \setminus T_{m,\ell}\)
+        as a new class.
+
+        The procedure is then interrupted and restarted with the new partition.
+
+  \item \textbf{Resulting equation.}  
+        If no class is split,
+        let
+        \(I'_{m,\ell}\)
+        denote the set of indices \(j\)
+        such that the prisoners in \(S_j\)
+        switched on exactly \(m\) switches
+        and saw exactly \(\ell\) lights.
+
+        The prisoners know whether
+        \(S_j\cap T_{m,\ell}\)
+        or
+        \(S_j\setminus T_{m,\ell}\)
+        is empty,
+        and therefore know
+        \(I'_{m,\ell}\).
+
+        For each \(j\),
+        let \(m_j,\ell_j\)
+        be such that
+        \(S_j\cap T_{m_j,\ell_j}=S_j\).
+
+        Then, writing
+        \(x_i=|S_i|\),
+        we obtain:
+        \[
+        \sum_{i\in I} x_i\cdot m_i
+        \;=\;
+        \sum_{m,\ell}\;
+        \sum_{j\in I'_{m,\ell}} x_j\cdot \ell.
+        \]
+
+        Since the graph is strongly connected,
+        the solution \((x_i)_i\) is unique
+        (because when all switches in
+        \(\bigcup_{i\in I} S_i\)
+        are turned on,
+        at least one light must turn on in
+        \(\bigcup_{i\notin I} S_i\)),
+        and therefore
+        \[
+        n=\sum_i x_i
+        \]
+        becomes known to all prisoners.
 \end{enumerate}
-
+\end{enumerate}
 \subsection*{Notes and references}
-This puzzle is known in the literature as “The Cyclic Prisoners”. It was first published with a full solution by Peter Winkler \cite{winkler2017cyclic}. Winkler attributes the original idea to Nathan Bowler (Universität Hamburg). The problem has also circulated widely online, including on StackExchange \cite{circular_prison_stackexchange}.
+This puzzle is known in the mathematical literature under the name
+\emph{The Cyclic Prisoners}.
+It was first published (together with its complete solution)
+by Peter Winkler \cite{winkler2017cyclic}.
 
-It belongs to the broader study of anonymous distributed systems, where identical agents must coordinate under symmetry and adversarial rearrangements. This area has been extensively studied in distributed computing, notably in work by Angluin, Fich, and Peleg.
+Winkler also traces the origin of the puzzle:
+Nathan Bowler of Universität Hamburg is credited as the original author
+of this prisoners puzzle.
+
+The puzzle has also circulated widely on the Internet.
+Before and after its official publication,
+it appeared on logic forums, recreational mathematics blogs,
+and especially in discussions on StackExchange
+\cite{circular_prison_stackexchange},
+where it gained considerable popularity.
+
+The cyclic prison puzzle belongs to the framework of anonymous distributed networks,
+a field in which identical agents attempt to coordinate despite perfect symmetry
+and the presence of a powerful adversary.
+
+This type of problem has been extensively studied in distributed algorithms,
+notably in the work of Angluin, Fich, and Peleg.
 
 \bibliography{\currfiledir../sources.bib}
 \newpage
