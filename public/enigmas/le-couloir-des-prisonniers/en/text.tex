@@ -1,34 +1,16 @@
 %computer science
 %graph theory
-\mysection{The Prisoners' Corridor}{Enigmath}{9 January 2026}
+\mysection{The prisoners' corridor}{Enigmath}{9 January 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
 
 \subsection*{Statement}
-In a prison, 100 numbered cells are arranged in a row along a corridor.
+In a prison, 100 numbered cells are arranged in a row along a corridor. Each cell is completely isolated from the others: there are no windows and no means of direct communication between prisoners. The warden then sets a challenge for the prisoners. Each day, the warden visits every prisoner twice: once in the morning and once in the evening. During the morning visit, each prisoner chooses a positive integer and announces it to the warden. During the evening visit, the warden announces to each prisoner at most two numbers, corresponding to the numbers chosen that morning by the prisoners in the immediately adjacent cells. The numbers are always transmitted in increasing order of cell indices, without indicating which one comes from the left or the right neighbour. Cells at the two ends of the corridor, having only one neighbour, receive only one number. 
 
-Each cell is completely isolated from the others: there are no windows and no means of direct communication between prisoners.
+At all times, no two prisoners in adjacent cells are allowed to choose the same number (otherwise all prisoners are executed). 
 
-The warden then sets a challenge for the prisoners.
-
-Each day, the warden visits every prisoner twice: once in the morning and once in the evening.
-
-During the morning visit, each prisoner chooses a positive integer and announces it to the warden.
-
-During the evening visit, the warden announces to each prisoner at most two numbers, corresponding to the numbers chosen that morning by the prisoners in the immediately adjacent cells.
-
-The numbers are always transmitted in increasing order of cell indices, without indicating which one comes from the left or the right neighbour.
-
-Cells at the two ends of the corridor, having only one neighbour, receive only one number.
-
-At all times, no two prisoners in adjacent cells are allowed to choose the same number (otherwise all prisoners are executed).
-
-Before being separated and starting the challenge, the prisoners meet to collectively design an “instruction manual” describing the strategy they will follow.
-
-Once this plan is established, they are put to sleep and lose all memory of its creation.
-
-Upon waking up, each prisoner finds themselves in a cell, with only the instruction manual they wrote together and their own cell number (cell numbers have been arbitrarily permuted by the warden).
+Before being separated and starting the challenge, the prisoners meet to collectively design an “instruction manual” describing the strategy they will follow. Once this plan is established, they are put to sleep and lose all memory of its creation. Upon waking up, each prisoner finds themselves in a cell, with only a copy of the instruction manual and their own cell number (cell numbers have been arbitrarily permuted by the warden). 
 
 The prisoners are released on the first day when each of them has chosen a number from the set $\{1,2,3\}$.
 
@@ -74,73 +56,214 @@ To show properness, consider an edge $\{u,v\}$:
 Thus, starting from 100 colors (each prisoner initially using their cell number), the algorithm reduces the number of colors by 1 per day:
 after 97 days, only 3 colors remain.
 
-\item We now show how to reduce the number of colors from $2^x+1$ to $2x+1$ in a single day.
+\item Let us show how to reduce the number of colors from \(2^{x}+1\) to \(2x+1\) in a single day.
 
-We first introduce the notion of \emph{successor}. A neighbour with a higher cell number is called a successor. These successors are fixed throughout this phase.
+We can then go from
+\(
+100 < 2^{8}+1
+\)
+colors to
+\(
+2\times 8 + 1 = 16 + 1 = 2^{4}+1
+\)
+colors, then to
+\(
+2\times 4 + 1 = 8 + 1 = 2^{3}+1
+\)
+colors, and finally to
+\(
+2\times 3 + 1 = 6 + 1 = 7
+\)
+colors, all in \(3\) days.
+Applying the strategy from the previous question during the remaining \(4\) days,
+we ultimately obtain \(3\) colors after \(7\) days.
 
-We reserve one special color for nodes with exactly two successors. These nodes choose this color permanently during this phase.
+The algorithm that reduces \(2^{x}+1\) colors to \(2x+1\) colors is as follows.
 
-It remains to reduce $2^x$ colors to $2x$ colors for the remaining nodes.
+Before describing the step \(2^{x}+1 \to 2x+1\), which will be repeated day after day,
+we introduce the notion of a \emph{successor}.
 
-Each node $u$ has:
+On the first morning, the prisoners choose as their number the index of their cell;
+the \emph{successors} of a vertex \(v\) are defined as its neighbors whose cell number is (strictly) larger than its own.
+
+It is important to note that successors are determined on the first evening,
+and remain fixed throughout the execution of the algorithm \(2^{x}+1 \to 2x+1\).
+A vertex may have \(0\), \(1\), or \(2\) successors.
+
+We reserve a special color, used only for vertices having exactly two successors.
+These vertices choose this color on the second day and keep it until the end
+of the execution of the algorithm \(2^{x}+1 \to 2x+1\).
+
+This rule is valid because two adjacent vertices cannot both have two successors.
+After setting aside this special color,
+it remains to show that for the other vertices,
+we can reduce the number of colors from \(2^{x}\) to \(2x\) in a single step.
+
+We may therefore restrict attention to vertices having \(0\) or \(1\) successor.
+
+Each vertex \(u\) then knows two values:
 \begin{itemize}
-\item $c_0(u)$: its current color,
-\item $c_1(u)$: the color of its successor.
+  \item \(c_0(u)\), the current color of \(u\);
+  \item \(c_1(u)\), the current color of its successor.
 \end{itemize}
 
-We interpret $c_0(u)$ and $c_1(u)$ as binary strings of length $x$.
+If a vertex has no successor, it proceeds as if it had one with a color different from \(c_0(u)\).
 
-Since $c_0(u)\neq c_1(u)$, there exists a first index $i(u)$ where they differ, and we define $b(u)$ as the bit of $c_0(u)$ at this index.
+We interpret \(c_0(u)\) and \(c_1(u)\) as binary strings of length \(x\),
+representing integers between \(0\) and \(2^{x}-1\).
 
-We assign:
+Since the current color of \(u\) differs from that of its successor,
+we have
 \[
-c(u)=2i(u)+b(u)\in\{0,\dots,2x-1\}.
+c_0(u)\neq c_1(u).
+\]
+Thus, there exists at least one bit position where these two binary strings differ.
+
+We then define:
+\begin{itemize}
+  \item \(i(u)\in\{0,1,\dots,x-1\}\) as the index of the first bit where \(c_0(u)\) and \(c_1(u)\) differ;
+  \item \(b(u)\in\{0,1\}\) as the value of the bit at position \(i(u)\) in \(c_0(u)\).
+\end{itemize}
+
+Finally, the vertex \(u\) chooses
+\[
+c(u)=2\,i(u)+b(u)\in\{0,1,\dots,2x-1\}
+\]
+as its new color.
+
+Let \(u\) and \(v\) be two adjacent vertices.
+
+If one of them has two successors,
+we already know that their final colors will be different
+(this is precisely the role of the special color).
+
+Otherwise, one of them is the successor of the other;
+without loss of generality, assume that \(v\) is the successor of \(u\).
+By definition, we have \(c_1(u)=c_0(v)\).
+
+It remains to show that
+\[
+c(u)\neq c(v).
 \]
 
-For adjacent nodes, one checks that colors differ whether they share or differ in $i(\cdot)$.
+Two cases must be distinguished:
 
-This yields the reduction $2^x+1 \to 2x+1$.
+\begin{itemize}
+  \item[$(a)$] \(i(u)=i(v)=i\).
 
-Iterating:
+  In this case, \(b(u)\) is the value of the bit at position \(i\) in \(c_0(u)\),
+  while \(b(v)\) is the value of the bit at position \(i\) in
+  \(c_1(u)=c_0(v)\neq c_0(u)\).
+
+  By the definition of \(i(u)\), these two bits are different.
+  Hence \(b(u)\neq b(v)\), and therefore \(c(u)\neq c(v)\).
+
+  \item[$(b)$] \(i(u)\neq i(v)\).
+
+  In this case, regardless of the choices of
+  \(b(u)\in\{0,1\}\) and \(b(v)\in\{0,1\}\),
+  we necessarily have \(c(u)\neq c(v)\).
+\end{itemize}
+
+\item The general structure of the new algorithm follows that of the previous one.
+In particular, we use the same definition of successor.
+
+This time, however, instead of reducing from \(2^{x}+1\) to \(2x+1\),
+we perform a reduction from
 \[
-100 < 2^8+1 \to 17 \to 9 \to 7,
+h(x)+1 \text{ to } 2x+1,
 \]
-and then applying the first algorithm gives 3 colors in 7 days.
-
-\item We now generalize the construction.
-
-Instead of reducing from $2^x+1$, we reduce from
+where
 \[
-h(x)+1 \to 2x+1,\quad h(x)=\binom{2x}{x}.
+h(x)\triangleq \binom{2x}{x}.
 \]
 
-We interpret colors as subsets of size $x$ of $\{1,\dots,2x\}$.
+The method for choosing the new color is therefore different:
+we no longer interpret colors as bit strings, but as sets.
 
-Let $L$ be a bijection between colors and such subsets.
+To this end, define \(H(x)\) as the set of all subsets
+\[
+X \subseteq \{1,2,\dots,2x\}
+\quad \text{such that} \quad |X|=x.
+\]
+There are exactly \(h(x)\) such subsets.
 
-Each node $v$ chooses:
+We may therefore fix a bijection
+\[
+L:\{1,2,\dots,h(x)\}\longrightarrow H(x).
+\]
+
+Since \(c_0(v)\neq c_1(v)\), we have
+\[
+L(c_0(v))\neq L(c_1(v)).
+\]
+
+As both \(L(c_0(v))\) and \(L(c_1(v))\) are subsets of size \(x\),
+it follows that
+\[
+L(c_1(v))\setminus L(c_0(v))\neq\varnothing.
+\]
+
+We then define the new color \(c(v)\) of a vertex \(v\in V\) by
 \[
 c(v)=\min\bigl(L(c_1(v))\setminus L(c_0(v))\bigr).
 \]
 
-If $u$ and $v$ are adjacent, one shows that their chosen values differ because the corresponding set differences are disjoint.
+Suppose that \(v\) is the successor of \(u\).
+Then \(c_1(u)=c_0(v)\).
 
-Thus we obtain:
+Set
 \[
-100 < h(10)+1 \to 21 \to 7 \to 5,
+A=L(c_1(u))=L(c_0(v)),\quad
+B=L(c_0(u)),\quad
+C=L(c_1(v)).
 \]
-and then 3 colors in 5 days.
+
+Then \(A\setminus B\) and \(C\setminus A\) are disjoint.
+In particular,
+\[
+c(u)=\min(A\setminus B)\neq \min(C\setminus A)=c(v).
+\]
+
+We can thus go from
+\(
+100 < h(10)+1
+\)
+colors to
+\(
+2\times 10 + 1 = 20 + 1 = h(3)+1
+\)
+colors, then to
+\(
+2\times 3 + 1 = 6 + 1 = h(2)+1
+\)
+colors, and finally to
+\(
+2\times 2 + 1 = 4 + 1 = 5
+\)
+colors, all in \(3\) days.
+
+Applying then the strategy from the first question during the remaining \(2\) days,
+we ultimately obtain \(3\) colors after \(5\) days.
 
 \end{enumerate}
 
 \subsection*{Notes and references}
-This puzzle belongs to distributed computing, where identical agents must coordinate without symmetry-breaking information.
+This puzzle, like \emph{The Cyclic Prisoners}, falls within the framework of distributed algorithms, where identical agents attempt to coordinate despite perfect symmetry.
+It originates from \cite{hirvonen2021distributed}.
+More precisely, the underlying model is that of \emph{unique identifiers} (such as IP addresses) in a network of interconnected computers, which is here restricted to a very simple graph topology: an undirected path.
 
-It is based on \cite{hirvonen2021distributed}. The underlying model is that of unique identifiers in a network, here restricted to a path graph.
+In distributed computing, one considers a set of nodes (or computers) connected by communication channels.
+Each node executes the same deterministic algorithm, exchanges messages only with its immediate neighbors, and must decide locally on its final state.
+A fundamental problem, often used as an introductory example, is that of \emph{coloring}, where each node must choose a color such that no two adjacent nodes share the same color.
 
-A fundamental problem in this area is graph coloring, where each node must choose a color different from its neighbours using only local information.
+In the unique identifier model, symmetry between nodes is broken by these identifiers.
+Each node is initially colored with its identifier.
+The algorithmic challenge is then to progressively reduce the number of colors while maintaining a valid coloring at every step.
+The puzzle presented here can be viewed as a narrative reformulation of this classical problem, where prisoners play the role of nodes executing a distributed algorithm on a path.
 
-The fast 3-coloring algorithm used in the second question is known as the Cole–Vishkin algorithm \cite{cole1986deterministic,goldberg1987parallel}.
+The fast $3$-coloring algorithm used in the second question was originally proposed by Cole and Vishkin \cite{cole1986deterministic} and refined by Goldberg et al. \cite{goldberg1987parallel}.
+In the literature, it is commonly referred to as the \emph{Cole--Vishkin algorithm}.
 
 \bibliography{\currfiledir../sources.bib}
 \newpage
