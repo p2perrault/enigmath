@@ -1,7 +1,7 @@
 %geometry
 %optimization
 %game theory
-\mysection{The Cat and the Duck}{Enigmath}{14 January 2026}
+\mysection{The cat and the duck}{Enigmath}{14 January 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
@@ -150,73 +150,176 @@ Equating arrival times yields:
 \]
 with numerical solution $k \approx 4.5329$.
 
-\item Let $k$ be the cat’s speed (duck speed $=1$). When $k$ is sufficiently large, the cat can always intercept the duck before it reaches the shore.
+\item Let $k$ be the speed of the cat and $1$ that of the duck.
+If the cat’s speed is sufficiently large compared to that of the duck,
+then the cat can always intercept the duck before it reaches the shore.
 
-We consider a small radial displacement between radii $r$ and $r+\Delta r$, where the duck’s trajectory is approximated as a line segment.
+Indeed, consider the motion of the duck between the radii $r$ and $r+\Delta r$,
+where $\Delta r$ is small enough so that the duck’s trajectory can be
+approximated by a straight segment.
+Let $\theta(r)$ denote the angle between this segment and the radial direction.
 
-Let $\theta(r)$ be the angle between this segment and the radial direction. Then:
+The time needed by the duck to travel this radial displacement is
 \[
-\Delta t(r) = \frac{\Delta r}{\cos\theta(r)}, \quad
-\omega(r) = \frac{\sin\theta(r)}{r}.
+\Delta t(r)=\frac{\Delta r}{\cos\theta(r)}.
+\]
+During this time, the angular velocity of the duck is
+\[
+\omega(r)=\frac{\sin\theta(r)}{r}.
+\]
+These expressions come from decomposing the duck’s velocity vector
+into a radial and a tangential component.
+Indeed, the radial component satisfies
+\[
+\cos\theta(r)=\frac{\Delta r}{\Delta t(r)},
+\]
+while the tangential component is related to the angular velocity by
+\[
+\sin\theta(r)=r\,\omega(r).
 \]
 
-The cat moves along the shore with angular speed:
+Meanwhile, the cat moves along the shore of radius $R$ at constant speed $k$,
+which gives it an angular velocity
 \[
-\omega' = \frac{k}{R}.
+\omega'=\frac{k}{R}.
 \]
 
-The angular lag is:
+The angular loss of the duck relative to the cat along this segment is therefore
 \[
-\delta\varphi(r) = (\omega' - \omega(r))\,\Delta t(r).
+\delta\varphi(r)=\bigl(\omega'-\omega(r)\bigr)\,\Delta t(r).
 \]
 
-Minimizing over $\theta(r)$ gives:
+We then minimize $\delta\varphi(r)$ with respect to the angle $\theta(r)$.
+A direct computation shows that the minimum is achieved when
 \[
-\sin\theta(r)=\frac{Rv}{rk},
+\sin\theta(r)=\frac{R}{rk},
 \]
-and
+and the corresponding angular loss is
 \[
 \delta\varphi(r)
 =
-\frac{k^2 r^2 -  R^2}{Rr\sqrt{k^2 r^2 - R^2}}\,\Delta r.
+\frac{k^2 r^2 - R^2}{Rr\sqrt{k^2 r^2 - R^2}}\,\Delta r.
 \]
 
-Integrating from $R/k$ to $R$:
+Integrating this expression from the initial position $R/k$ of the duck
+to the shore $R$, we obtain the total angular loss
 \[
 \Delta\varphi
 =
 \int_{R/k}^{R}
-\frac{k^2 r^2 -  R^2}{Rr\sqrt{k^2 r^2 -  R^2}}\,dr
+\frac{k^2 r^2 - R^2}{Rr\sqrt{k^2 r^2 - R^2}}\,dr
 =
-\sqrt{k^2 - 1}
+\sqrt{k^2-1}
 -
 \arccos\!\left(\frac{1}{k}\right).
 \]
 
-This becomes large as $k$ increases. The critical value satisfies:
+This quantity is strictly positive as soon as $k>1$,
+and it becomes arbitrarily large as $k$ increases.
+In particular, if the total angular loss exceeds $\pi$,
+the cat must necessarily align with the duck before it reaches the shore,
+which implies that the cat can intercept the duck.
+
+The critical value of $k$ is obtained by imposing that the total angular
+advantage of the cat is exactly $\pi$, leading to
 \[
-\pi = \sqrt{k^2-1}-\arccos\!\left(\frac{1}{k}\right),
+\pi
+=
+\sqrt{k^2-1}
+-
+\arccos\!\left(\frac{1}{k}\right).
 \]
-giving $k \approx 4.60334$.
-
-In the limiting case, the duck reaches the shore exactly as the cat catches it, following the same symmetry-breaking strategy as before.
-
-Finally, the duck’s distance is:
+The numerical solution is
 \[
-R\sqrt{1-\frac{1}{k^{2}}},
-\quad
-\text{and the cat’s distance is }
-R(\pi + \arccos(1/k)).
+k \approx 4.60334.
 \]
 
-Both times coincide exactly.
+In the limiting case where $k$ is exactly equal to this value,
+the duck reaches the shore exactly at the moment when the cat catches it.
+
+To achieve this, the duck first follows the same strategy as before,
+swimming along a circle of radius $R/k$ centered at the center of the pond,
+until it is diametrically opposite the cat.
+
+When it leaves this circular trajectory to head toward the shore,
+the cat chooses a direction along the shore.
+The duck then immediately turns by $90^\circ$ in the opposite direction;
+its trajectory becomes tangent to the smaller circle of radius $R/k$.
+
+At each instant, let $D$ be the line passing through the center of the pond
+and the position of the cat.
+After an infinitesimal time, the duck lies strictly on one side of the line $D$.
+
+As before, the cat then has two choices:
+either it continues in the same direction,
+or it turns back.
+In the latter case, assuming the duck keeps following its trajectory,
+there exists a time $M$ at which the line $D$ passes through the duck’s position.
+
+At that moment, the situation is identical to the initial one
+(up to a rotation), but the duck has made slight progress toward the shore.
+Thus, the cat has no incentive to turn back and must continue in the same direction.
+
+The final trajectories are therefore as follows.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+
+% Parameters
+\def\R{2}      % radius of the pond
+\def\r{2/4.6033}   % duck circular path (r < R/4)
+\def\angle{60} % position where duck escapes
+
+% Pond
+\draw (0,0) circle (\R);
+
+% Duck circular trajectory
+\draw[dashed, thick, blue] (0,0) circle (\r);
+
+% Duck position at escape
+\coordinate (D) at (\angle:\r);
+\fill[blue] (D) circle (1pt);
+\node[blue, right] at (D) {~~Canard};
+
+% Straight escape path
+\draw[thick, blue, ->] (D) -- (\angle+77.45:\R);
+
+% Cat position (diametrically opposite)
+\coordinate (C) at (\angle+180:\R);
+\fill[red] (C) circle (1pt);
+\node[red, left] at (C) {Chat~~};
+
+% Cat path on the shore
+\draw[thick, red, ->] (\angle+180:\R) arc (\angle+180:\angle+360+77.45:\R);
+
+% Center
+\fill (0,0) circle (0.8pt);
+
+
+\end{tikzpicture}
+\end{center}
+
+The distance traveled by the duck is
+\[
+R\sqrt{1-\frac{1}{k^2}}.
+\]
+
+The cat, on the other hand, travels a distance
+\[
+R\bigl(\pi+\arccos(1/k)\bigr).
+\]
+
+Taking into account the speed ratio $k$ between them,
+these two distances correspond exactly to the same travel time.
+Thus, the cat reaches the duck’s position at the precise moment
+the latter arrives at the shore.
 
 \end{enumerate}
 
 \subsection*{Notes and references}
 This optimization problem involving a “duck” and a “cat” (or “fox” in some formulations) belongs to the classical literature of pursuit–evasion games.
 
-It was first introduced in a simplified form by Martin Gardner in his *Mathematical Games* column \cite{gardner1957mathematical}, where he showed that the duck can escape for certain speed ratios by following a suitable trajectory.
+It was first introduced in a simplified form by Martin Gardner in his \emph{Mathematical Games} column \cite{gardner1957mathematical}, where he showed that the duck can escape for certain speed ratios by following a suitable trajectory.
 
 It was later studied in a continuous framework by \cite{unknown}, revealing that the optimal strategy significantly departs from naive intuition. This result illustrates how, in two-player games, one player can systematically break symmetry to its advantage.
 
