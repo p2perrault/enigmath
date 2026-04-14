@@ -1,6 +1,6 @@
 % probability
 % game theory
-\mysection{The Three Dice Challenge}{Enigmath}{January 7, 2026}
+\mysection{The three dice challenge}{Enigmath}{January 7, 2026}
 
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
@@ -26,44 +26,125 @@ If a player chooses to reroll, they irrevocably lose their previous score, even 
 \subsection*{Solution}
 \begin{enumerate}
 
-\item Let \(p_s\) denote the probability that a roll of three dice yields a total score equal to \(s\). A pure threshold strategy is defined by two integers \(t_1, t_2 \in \{4, \dots, 18\}\) such that:
+\item\label{Déterminer, en fonction de $K$} Let \(p_s\) denote the probability that a roll of three dice yields a total score equal to \(s\). A pure threshold strategy is defined by two integers \(t_1, t_2 \in \{4, \dots, 18\}\) such that:
 \begin{itemize}
 \item after the first roll yielding score \(s\), the player keeps the score if \(s \geq t_1\), otherwise rerolls;
 \item after the second roll yielding \(s'\), the player keeps the score if \(s' \geq t_2\), otherwise rerolls one last time.
 \end{itemize}
 
-We first assume that \(K \geq 2{,}887{,}502\). For the strategy \((4,4)\), let \(X\) denote the final score. We show that this strategy is a best response when all players play \((4,4)\), hence a symmetric Nash equilibrium.
+We first assume that \(K \geq 2{,}887{,}502\). For the strategy \((t_1, t_2)=(4,4)\), let \(X\) denote the final score. We show that this strategy is a best response when all players play \((4,4)\), in other words, the profile where all players play the strategy $(4,4)$ constitutes a symmetric \emph{Nash equilibrium}.
 
-The probability of losing given that the score is \(s\) is:
+The probability that the considered player \emph{loses}, given that their final score is \(s \in \{3, \dots, 18\}\), is:
 \begin{align*}
 f_X(s)
-&= 
+&\triangleq 
 \sum_{j=0}^{K-1} \binom{K-1}{j} 
 \mathbb{P}(X = s)^j 
 \mathbb{P}(X > s)^{K-1-j} 
 \frac{1}{j+1} \\
 &= 
-\frac{\mathbb{P}(X \geq s)^K - \mathbb{P}(X > s)^K}{K\,\mathbb{P}(X = s)}.
+\frac{\mathbb{P}(X \geq s)^K - \mathbb{P}(X > s)^K}{K\,\mathbb{P}(X = s)} 
+= \frac{1}{K} \sum_{j=0}^{K-1} \mathbb{P}(X > s)^j \mathbb{P}(X \geq s)^{K-1-j}
+.
 \end{align*}
+This last expression shows that \(f_X(s)\) is a non-increasing function of \(s\). 
 
-It follows that \(f_X(s)\) is decreasing in \(s\). The optimal threshold therefore satisfies:
+For a pure strategy \((t_1, t_2)\) to be a best response, each threshold \(t_i\) must satisfy:
 \[
-t_i = \min \{ s \mid f_X(s) \leq E_i \}.
+t_i \in 
+\arg\min_{t} 
+\left( 
+\sum_{s = t}^{18} p_s f_X(s) 
++ 
+\sum_{s = 3}^{t-1} p_s E_i 
+\right),
+\]
+where the quantities \(E_1\) and \(E_2\) are defined by:
+\[
+E_2 = \sum_{s=3}^{18} p_s f_X(s),
+\qquad
+E_1 = \sum_{s = t_2}^{18} p_s f_X(s) 
++ 
+\sum_{s = 3}^{t_2 - 1} p_s E_2.
+\]
+In other words, the optimal threshold can be written as:
+\[
+t_i = \min \{\, s \mid f_X(s) \leq E_i \,\}
+= \max \{\, s \mid f_X(s-1) > E_i \,\},
+\]
+this maximum existing since \(f_X(3) > E_i\) for all \(i \in \{1,2\}\).
+
+For the pure strategy \((4,4)\) to be a best response, it is therefore necessary that \(f_X(4) \leq E_i\) for all \(i \in \{1,2\}\), i.e.,
+\[
+f_X(4) \leq \sum_{s=3}^{18} p_s f_X(s),
+\quad
+f_X(4) \leq \sum_{s = 4}^{18} p_s f_X(s) + p_3 \sum_{s=3}^{18} p_s f_X(s).
 \]
 
-We obtain the stability conditions for \((4,4)\), in particular:
+These two conditions are satisfied if one shows that \(f_X(4) \leq p_3^2 f_X(3)\).
+Now, we have:
 \[
-f_X(4) \leq p_3^2 f_X(3),
+\mathbb{P}(X \geq 4) = 1 - p_3^3
+\quad \text{and} \quad
+\mathbb{P}(X > 4) = (1 - p_3^3) \frac{1 - p_3 - p_4}{1 - p_3}.
 \]
-which holds for \(K \geq 2{,}887{,}502\).
+Thus:
+\[
+f_X(4) = 
+\frac{(1 - p_3^3)^K 
+\left( 1 - \left( \frac{1 - p_3 - p_4}{1 - p_3} \right)^K \right)}
+{K p_4 \frac{1 - p_3^3}{1 - p_3}},
+\qquad
+f_X(3) = 
+\frac{1 - (1 - p_3^3)^K}{K p_3^3}.
+\]
 
-For other values of \(K\), a numerical algorithm (fixed-point iteration) yields the following equilibria:
+We deduce:
+\[
+\frac{f_X(4)}{p_3^2 f_X(3)} 
+= 
+\frac{(1 - p_3^3)^K \left( 1 - \left( \tfrac{1 - p_3 - p_4}{1 - p_3} \right)^K \right) p_3}
+{p_4 \tfrac{1 - p_3^3}{1 - p_3} \left( 1 - (1 - p_3^3)^K \right)} 
+\leq 
+\frac{(1 - p_3^3)^K p_3}
+{p_4 \tfrac{1 - p_3^3}{1 - p_3} \left( 1 - (1 - p_3^3)^K \right)}.
+\]
+This quantity is less than \(1\) as soon as
+\[
+(1 - p_3^3)^{-K} \geq 
+1 + 
+\frac{p_3}{p_4 \frac{1 - p_3^3}{1 - p_3}},
+\quad \text{i.e.} \quad
+K \geq 
+-\frac{
+\log\!\left( 
+1 + 
+\frac{p_3}{p_4 \frac{1 - p_3^3}{1 - p_3}} 
+\right)
+}{
+\log(1 - p_3^3)
+}
+\approx 2{,}887{,}501.82,
+\]
+which is indeed satisfied by assumption.
+
+For \(K \leq 2{,}887{,}501\), we use the following Python code to determine a symmetric Nash equilibrium for each \(K\).
+On a standard laptop, the full computation takes about \(400\) seconds. The resulting equilibria are summarized in the table below.
+
+In the code, we look for a fixed point of a certain mapping by iterating successive compositions,
+starting from the initial strategy \((4,4)\).
+Uniqueness of the Nash equilibrium is not guaranteed:
+several threshold profiles may simultaneously constitute equilibria for some values of \(K\).
+However, choosing the initial strategy \((4,4)\) ensures continuity between the two regimes
+\(K \leq 2{,}887{,}501\) and \(K \geq 2{,}887{,}502\): as soon as \((4,4)\) becomes an equilibrium,
+it is the one selected by the algorithm.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{c|c}
-\textbf{Range of \(K\)} & \textbf{Thresholds \((t_1, t_2)\)} \\
+\textbf{Range of \(K\)} & \textbf{Equilibrium thresholds \((t_1, t_2)\)} \\
 \hline
+$2 > K \geq 0$ & undefined \\
 $3 > K \geq 2$ & $(13, 12)$ \\
 $4 > K \geq 3$ & $(12, 12)$ \\
 $8 > K \geq 4$ & $(12, 11)$ \\
@@ -81,70 +162,283 @@ $31{,}019 > K \geq 6{,}509$ & $(6, 6)$ \\
 $77{,}495 > K \geq 31{,}019$ & $(6, 5)$ \\
 $713{,}156 > K \geq 77{,}495$ & $(5, 5)$ \\
 $2{,}852{,}409 > K \geq 713{,}156$ & $(5, 4)$ \\
-$K \geq 2{,}852{,}409$ & $(4, 4)$ \\
+$\infty > K \geq 2{,}852{,}409$ & $(4, 4)$ \\
 \end{tabular}
 \end{center}
 
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+\item\label{On s’intéresse à la stratégie}
+The coalition is represented by the first \(K-1\) players, and the “lone” player is player \(K\), whose probability of losing we study. Let \(X_i\) denote the random variable representing the final score obtained by player \(i \in \{1,\dots,K-1\}\). The probability that the lone player loses, given that their final score is \(s \in \{3, \dots, 18\}\), is:
+\[
+\sum_{S\subseteq \{1,\dots,K-1\}} 
+\prod_{i\in S}\mathbb{P}(X_i = s)\prod_{i\notin S}
+\mathbb{P}(X_i > s) 
+\frac{1}{\vert S\vert+1}.
+\]
+
+If we introduce a random variable \(U \sim \mathcal{U}(0,1)\), then \(\mathbb{E}(U^k) = \frac{1}{k+1}\) for all \(k \in \mathbb{N}\). The previous probability can therefore be rewritten as:
+\begin{align*}
+\mathbb{E}\left(\sum_{S\subseteq \{1,\dots,K-1\}} 
+\prod_{i\in S}\mathbb{P}(X_i = s)\prod_{i\notin S}
+\mathbb{P}(X_i > s) 
+U^{\vert S \vert}\right)
+&= \mathbb{E}\left(\prod_{i=1}^{K-1}\left(\mathbb{P}(X_i = s)U+\mathbb{P}(X_i > s)\right)\right).
+\end{align*}
+
+By the arithmetic–geometric inequality, we obtain the following upper bound:
+\[
+\mathbb{E}\left(\frac{1}{K-1}\sum_{i=1}^{K-1}\left(\mathbb{P}(X_i = s)U+\mathbb{P}(X_i > s)\right)^{K-1}\right)
+= \frac{1}{K-1}\sum_{i=1}^{K-1} f_{X_i}(s).
+\]
+
+Thus, from the coalition’s point of view, it is always at least as advantageous to play the \emph{symmetric mixed strategy} in which each player in the coalition adopts the same thresholds, chosen uniformly among the pairs
+\(\{(t_{i,1}, t_{i,2}) \mid i \in \{1, \dots, K-1\}\}\),
+rather than a \emph{heterogeneous pure strategy} in which each player \(i\) would have their own thresholds \((t_{i,1}, t_{i,2})\).
+
+In conclusion, when enumerating the pure strategies available to the coalition, one may, without loss of generality, restrict attention to \emph{symmetric coalition profiles}.
+
+\medskip
+
+Let \(X_{\tau}\) denote the random variable corresponding to the final score obtained when a player uses the strategy \(\tau=(\tau_1,\tau_2)\).
+We may then restrict attention to a two-player zero-sum game: the lone player versus the coalition.
+When the coalition adopts the pure strategy \(t=(t_1,t_2)\) (i.e., the symmetric pure strategy \((t_1,t_2),\dots,(t_1,t_2)\)) and the lone player uses the pure strategy \(\hat t =(\hat t_1,\hat t_2)\),
+the value of the game is given by
+\[
+\mathbb{E}\left(f_{X_{t}}(X_{\hat t})\right).
+\]
+
+As expected, this quantity increases when the distribution of the coalition becomes more favorable,
+that is, when \(\mathbb{P}(X_{t} \geq \cdot)\) increases.
+Similarly, it decreases when the distribution of the lone player becomes more favorable, i.e., when \(\mathbb{P}(X_{\hat t} \geq \cdot)\) increases.
+
+We may therefore eliminate a pure strategy \(\tau=(\tau_1, \tau_2)\) considered by either side whenever the associated survival function \(\mathbb{P}(X_{\tau} \geq \cdot)\) is pointwise dominated by a convex combination of two others:
+\[
+\mathbb{P}(X_{\tau} \geq \cdot)
+\leq
+\alpha \mathbb{P}(X_{\tau'} \geq \cdot)
++
+(1-\alpha) \mathbb{P}(X_{\tau''} \geq \cdot), 
+\qquad \text{with } \alpha \in [0,1].
+\]
+
+We write \(\tau \prec [\tau',\tau'']\) in this case, and say that the strategy \(\tau\) is dominated by a mixed strategy supported on the two pure strategies \(\tau'\) and \(\tau''\). The following lemma allows such an elimination.
+
+\begin{lemma}
+For \(\tau_1<\tau_2\), we have \((\tau_1, \tau_2) \prec [(\tau_1, \tau_1),(\tau_2, \tau_2)]\).
+In other words, it suffices to consider pure strategies of the form \((\tau_1, \tau_2)\) satisfying \(\tau_1 \geq \tau_2\).
+This restriction is natural: at the first decision point, two rerolls remain, allowing for a more aggressive strategy, i.e., a higher threshold than at the second roll.
+\end{lemma}
+
+\begin{proof}
+Let
+\(
+R(x)\triangleq\sum_{s\ge x} p_s,
+\)
+\(A=1-R(\tau_1)\), \(B=R(\tau_1)-R(\tau_2)\), \(C=R(\tau_2)\), and \(\displaystyle \alpha=\frac{A+B}{2A+B}\).
+The expressions for the probabilities of exceeding \(s\) are then as follows,
+where \(E(s)\) denotes the probability that the final score exceeds \(s\) given that two rerolls have been used (against \(\tau_1\) and \(\tau_2\)). In the present case, we have \(E(s) = R(s)\), but this identity will no longer hold in the next question.
+\begin{align*}
+\mathbb{P}(X_{(\tau_1,\tau_2)}\ge s)
+&= R(\max(s,\tau_1)) \;+\; A\Big( R(\max(s,\tau_2)) + (A+B)\,E(s)\Big),\\[4pt]
+\mathbb{P}(X_{(\tau_1,\tau_1)}\ge s)
+&= R(\max(s,\tau_1)) \;+\; A\Big( R(\max(s,\tau_1)) + A\,E(s)\Big),\\[4pt]
+\mathbb{P}(X_{(\tau_2,\tau_2)}\ge s)
+&= R(\max(s,\tau_2)) \;+\; (A+B)\Big( R(\max(s,\tau_2)) + (A+B)\,E(s)\Big).
+\end{align*}
+
+Define, for all \(s\),
+\[
+T(s)\;\triangleq\;\mathbb{P}(X_{(\tau_1,\tau_2)}\ge s)
+- \alpha\,\mathbb{P}(X_{(\tau_1,\tau_1)}\ge s) - (1-\alpha)\,\mathbb{P}(X_{(\tau_2,\tau_2)}\ge s).
+\]
+Observe that the terms involving \(E(s)\) cancel exactly in the expression of \(T(s)\). To show that \(T(s) \le 0\), we distinguish three cases:
+
+\textbf{Case 1: \(s<\tau_1\).}
+Here \(\max(s,\tau_1)=\tau_1\) and \(\max(s,\tau_2)=\tau_2\). Thus,
+\begin{align*}
+T(s)&= B + C + AC - \alpha(B+C+AB+AC) - (1-\alpha)C(1+A+B)\\
+&= \frac{AB(1 - A - B - C)}{B+2A}=0.
+\end{align*}
+
+\textbf{Case 2: \(\tau_1\le s < \tau_2\).}
+Here \(\max(s,\tau_1)=s\) and \(\max(s,\tau_2)=\tau_2\). We have
+\begin{align*}
+T(s)&= R(s) + AC - \alpha(1 + A)R(s) - (1-\alpha)(C + (A+B)C)\\
+& = -\frac{A(1-A)C}{B+2A} + \frac{A(1-A-B)}{B+2A}R(s).
+\end{align*}
+For \(R(s)=C\), we get
+\(
+T(s)= -\frac{ABC}{B+2A}\leq 0,
+\)
+and for \(R(s)=B+C\), we get
+\(
+T(s)=\frac{AB(1-A-B-C)}{B+2A}=0.
+\)
+Since \(R(s) \in [C, B+C]\), we have \(T(s)\leq 0\).
+
+\bigskip
+\textbf{Case 3: \(s \ge \tau_2\).}
+Here \(\max(s,\tau_1)=\max(s,\tau_2)=s\). We have
+\begin{align*}
+T(s)&=R(s)\Big[1 + A - \alpha(1 + A) - (1-\alpha)(1 + A+B)\Big]\\
+&= -\frac{AB}{B+2A}R(s) \leq 0.
+\end{align*}
+Thus, in all three cases we have shown that
+\(T(s)\le 0\).
+\end{proof}
+
+From the previous arguments (symmetrization of the coalition and elimination of strategies with \(\tau_1<\tau_2\) via convex combinations), we may, without loss of generality, restrict attention to the following reduced game:
+
+\begin{itemize}
+  \item the coalition is assumed to play \emph{symmetric} profiles: all its \(K-1\) members use the same pair of thresholds;
+  \item for both players, we only consider pure strategies \((\tau_1,\tau_2)\) such that \(\tau_1\ge\tau_2\).
+\end{itemize}
+
+Recall that the possible thresholds take integer values in
+\(\{4,5,\dots,18\}\), i.e., \(15\) values. The number of pairs \((\tau_1,\tau_2)\)
+satisfying \(\tau_1\ge\tau_2\) is therefore
+\[
+\#\{(\tau_1,\tau_2)\ :\ \tau_1,\tau_2\in\{4,\dots,18\},\ \tau_1\ge\tau_2\}
+= \frac{15\cdot 16}{2}=120.
+\]
+
 \item
-Consider a coalition of \(K-1\) players. By introducing an auxiliary uniform random variable, the probability that the isolated player loses can be written as the expectation of a product. Using symmetrization and the arithmetic–geometric inequality, one can restrict attention to symmetric strategies for the coalition.
-
-The game then reduces to a zero-sum game between two players:
+From the previous question, we are reduced to a two-player game.
+For \(t,\tau_1,\dots,\tau_k \in \{4,18\}^{\ell}\), we generalize the notion of dominance by writing \(t \prec [\tau_1,\dots,\tau_k]\).
+It is clear that
 \[
-\text{single player vs coalition}.
+t \prec [t,\tau_1,\dots,\tau_k] \;\Rightarrow\; t \prec [\tau_1,\dots,\tau_k].
 \]
-
-The remaining pure strategies are pairs \((t_1,t_2)\) with \(t_1 \ge t_2\), yielding:
+From the previous question, if \(t_i < t_{i+1}\) for some \(i \in \{1,\dots,\ell-1\}\), then
 \[
-\frac{15 \cdot 16}{2} = 120
+(t_1,\dots,t_{\ell}) \prec \big[(t_1,\dots,t_{i-1},t_i,t_i,t_{i+2},\dots,t_{\ell}),\; (t_1,\dots,t_{i-1},t_{i+1},t_{i+1},t_{i+2},\dots,t_{\ell})\big].
 \]
-strategies.
+More generally, we have the following lemma.
 
-Hence, the game is equivalent to a \(120 \times 120\) matrix.
-
-\item
-Generalizing to \(\ell+1\) rolls, strategies become vectors of length \(\ell\) with values in \(\{4,\dots,18\}\). After eliminating dominated strategies and applying symmetry, only non-increasing sequences remain.
-
-The number of such sequences is:
+\begin{lemma}
+Let \(a,b \in \{4,\dots,18\}\) with \(a<b\).
+Let \(r \in \{2,\dots,\ell\}\) and \(i \in \{0,\dots,\ell-r\}\).
+For \(x \in \{0,\dots,r\}\), define
 \[
-\binom{14 + \ell}{\ell}.
+H(x)\triangleq (t_1,\dots,t_{i},\underbrace{a,\dots,a}_{x \text{ times}},\underbrace{b,\dots,b}_{r-x \text{ times}},t_{i+r+1},\dots,t_{\ell}).
 \]
-
-Thus, the game reduces to a matrix:
+Then, for \(0<x<r\),
 \[
-\binom{14 + \ell}{\ell} \times \binom{14 + \ell}{\ell}.
+H(x)\prec [H(0),H(r)].
 \]
+\end{lemma}
+
+\begin{proof}
+We prove by induction on \(k \in \{2,\dots,r\}\) that
+\begin{align*}
+&(P_k): \quad H(x)\prec [H(x'),H(x'')], \quad 0\leq x'<x<x''\leq r,\quad x''-x' = k.
+\end{align*}
+As already mentioned, from the previous question we have
+\[
+H(x)\prec [H(x-1),H(x+1)] \quad \text{for } 0<x<r,
+\]
+i.e., \((P_2)\) holds.
+
+Assume that \((P_2),\dots,(P_k)\) hold, and let \(0\leq x'<x<x''\leq r\) with \(x''-x' = k+1\).
+
+\begin{itemize}
+    \item If \(x'+1<x\), then by \((P_k)\) we have \(H(x)\prec [H(x'+1),H(x'')]\).
+    By \((P_{x-x'})\), we have \(H(x'+1)\prec [H(x'),H(x)]\).
+    Hence
+    \[
+    H(x) \prec [H(x'),H(x),H(x'')],
+    \]
+    and therefore \(H(x) \prec [H(x'),H(x'')]\).
+
+    \item If \(x'+1=x\), then by \((P_2)\) we have \(H(x)\prec [H(x'),H(x+1)]\).
+    If \(x+1=x''\), there is nothing to prove.
+    If \(x+1<x''\), then by \((P_k)\) we have \(H(x+1)\prec [H(x),H(x'')]\).
+    Hence
+    \[
+    H(x)\prec [H(x'),H(x),H(x'')],
+    \]
+    and therefore \(H(x)\prec [H(x'),H(x'')]\).
+\end{itemize}
+
+Thus \((P_{k+1})\) holds, and by induction we obtain \((P_r)\).
+\end{proof}
+
+\begin{lemma}
+It suffices to consider pure strategies of the form \(t=(t_1,\dots,t_{\ell})\) with
+\[
+t_1 \geq \dots \geq t_{\ell}.
+\]
+Hence, one may restrict attention to a subset of pure strategies with
+\[
+\binom{14 + \ell}{\ell}
+\]
+elements.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on the number of indices \(i\) such that \(t_i \neq t_{i+1}\).
+If this number is \(0\), there is nothing to prove.
+
+Suppose now that this number is equal to \(k+1\).
+If the \(k+1\) indices \(i\) satisfy \(t_i > t_{i+1}\), there is nothing to prove.
+Otherwise, there exists an index \(i\) such that \(t_i < t_{i+1}\), and the previous lemma allows us to eliminate this index, which completes the induction.
+\end{proof}
 
 \item
 We now consider the dynamic case where players observe the number \(L\) of active players. We look for a pure equilibrium depending on \(L\).
 
 Numerical computations show that the optimal strategy is a threshold strategy depending on \(L\), with discrete transitions as \(L\) varies.
 
-The equilibrium profile for \(K \le 100\) is given by:
+We use the following Python code.  
+On a standard laptop, the computation takes about \(150\) seconds. The resulting equilibria are summarized in the table below.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{c|c|l}
 \hline
-$K$ & $t_1$ & Structure of $t_2(L)$ \\
+$K$ & $t_1$ & Structure of $t_2(L)$ \\ 
 \hline
-2 & 13 & $13\{L=0\}, 12\{L=1\}$ \\
-3–5 & 12 & $12\{0\le L\le1\}, 11\{2\le L\le K-1\}$ \\
-6 & 12 & $12\{0\le L\le1\}, 11\{2\le L\le4\}, 10\{L=5\}$ \\
-7–12 & 11 & $11\{0\le L\le4\}, 10\{5\le L\le K-1\}$ \\
-13–17 & 11 & $11\{0\le L\le4\}, 10\{5\le L\le11\}, 9\{12\le L\le K-1\}$ \\
-18–30 & 10 & $10\{0\le L\le11\}, 9\{12\le L\le K-1\}$ \\
-31–48 & 10 & $10\{0\le L\le11\}, 9\{12\le L\le29\}, 8\{30\le L\le K-1\}$ \\
-49–50 & 10 & $10\{0\le L\le11\}, 9\{12\le L\le29\}, 8\{30\le L\le49\}$ \\
-51–87 & 9 & $9\{0\le L\le29\}, 8\{30\le L\le K-1\}$ \\
-88–100 & 9 & $9\{0\le L\le29\}, 8\{30\le L\le87\}, 7\{88\le L\le K-1\}$ \\
+2 & 13 & $13\{L=0\},~12\{L=1\}$ \\
+3--5 & 12 & $12\{0\le L\le1\},~11\{2\le L\le K-1\}$ \\
+6 & 12 & $12\{0\le L\le1\},~11\{2\le L\le4\},~10\{L=5\}$ \\
+7--12 & 11 & $11\{0\le L\le4\},~10\{5\le L\le K-1\}$ \\
+13--17 & 11 & $11\{0\le L\le4\},~10\{5\le L\le11\},~9\{12\le L\le K-1\}$ \\
+18--30 & 10 & $10\{0\le L\le11\},~9\{12\le L\le K-1\}$ \\
+31--48 & 10 & $10\{0\le L\le11\},~9\{12\le L\le29\},~8\{30\le L\le K-1\}$ \\
+49--50 & 10 & $10\{0\le L\le11\},~9\{12\le L\le29\},~8\{30\le L\le49\}$ \\
+51--87 & 9 & $9\{0\le L\le29\},~8\{30\le L\le K-1\}$ \\
+88--100 & 9 & $9\{0\le L\le29\},~8\{30\le L\le87\},~7\{88\le L\le K-1\}$ \\
 \hline
 \end{tabular}
 \end{center}
 
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../4.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../4.py}
+
 \end{enumerate}
 
 \subsection*{Notes and references}
-This problem is inspired by game theory and Nash equilibria. It relies on the notion of optimal strategies in a multi-agent setting.
+The situation under study is inspired by the second wagon in the video \textit{Stop the Train} (2025) by the French content creator Squeezie.  
+From a mathematical perspective, this puzzle falls within the framework of \emph{game theory}, a branch of mathematics that models strategic interactions between rational agents~\cite{vonNeumannMorgenstern1944,Osborne2003}.  
+
+More specifically, Question~\ref{Déterminer, en fonction de $K$} consists in determining \emph{Nash equilibria}, a concept introduced by John~Nash in 1950~\cite{Nash1950}.  
+A Nash equilibrium is a strategy profile such that no player can improve their payoff by unilaterally deviating from their strategy.  
+
+To analyze the situation considered in Question~\ref{On s’intéresse à la stratégie}, we use the \emph{iterative elimination of dominated strategies}, a standard method in game theory~\cite{osborne1994course}.  
+This method consists in successively removing strategies that are always less effective than others, regardless of the opponent’s choices.  
+
+In the context of this puzzle, the notion of dominance between strategies is closely related to that of \emph{stochastic dominance}~\cite{QuirkSaposnik1962}, which compares the probability distributions associated with the players’ payoffs.  
+This relationship allows for a significant reduction of the strategy space while preserving all the relevant equilibria of the game.
 
 \bibliography{\currfiledir../sources.bib}
 \newpage
