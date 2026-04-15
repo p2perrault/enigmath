@@ -18,7 +18,7 @@ Avant même d'acheter un ticket $i,$ vous pouvez consulter deux informations ins
 
 1. 🌶️${}^{\color{red}1.5}$ Dans quel ordre devez-vous acheter et gratter les $n$ tickets afin de minimiser le coût espéré pour remporter le gros lot&nbsp;?
 
-2. 🌶️${}^{\color{red}2.4}$ Sachant que la même loterie est organisée **tous les mois**, quelle stratégie devez-vous adopter pour minimiser le coût espéré avant de gagner le gros lot au moins une fois&nbsp;?
+2. 🌶️${}^{\color{red}2.4}$ Sachant que la même loterie est organisée **tous les mois**, quelle stratégie devez-vous adopter pour minimiser le coût espéré avant de gagner le gros lot pour la première fois&nbsp;?
 
 3. 🌶️${}^{\color{red}1.9}$ Si le gros lot vaut $g,$ quelle stratégie faut-il adopter pour maximiser le gain total espéré&nbsp;?
 

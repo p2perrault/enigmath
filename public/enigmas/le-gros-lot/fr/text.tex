@@ -20,7 +20,7 @@ Vous pouvez acheter et gratter des tickets \emph{dans l'ordre de votre choix}.
 \textbf{Questions} :
 \begin{enumerate}
 \item\indicators{1.5}{0} Dans quel ordre devez-vous acheter et gratter les $n$ tickets afin de {minimiser le coût espéré} pour remporter le gros lot ?
-\item\indicators{2.4}{0} Sachant que la même loterie est organisée \textbf{tous les mois}, quelle stratégie devez-vous adopter pour {minimiser le coût espéré} avant de gagner le gros lot au moins une fois ?
+\item\indicators{2.4}{0} Sachant que la même loterie est organisée \textbf{tous les mois}, quelle stratégie devez-vous adopter pour {minimiser le coût espéré} avant de gagner le gros lot pour la première fois ?
 \item\indicators{1.9}{0} Si le gros lot vaut $g$, quelle stratégie faut-il adopter pour maximiser le gain total espéré ?
 \end{enumerate}
 
@@ -39,14 +39,14 @@ Si~$\sigma$ est une permutation des tickets correspondant à l'ordre dans lequel
 \[
 C(s_1,\dots,s_k) \triangleq \sum_{i=1}^{k} p_{s_{i}} \sum_{j=1}^i c_{s_{j}}.
 \]
-On peut montrer que
+Pour une permutation $\sigma$, on peut montrer (en exprimant $\sigma$ sous forme de produits de transpositions adjacentes et en télescopant) que 
 \[
 C(\sigma) - C(\text{id}_n) = \sum_{\{i,j\} \in I(\sigma),\, i<j} c_i c_j (r_i - r_j) \ge 0,
 \]
 où $I(\sigma)$ est l'ensemble des \textbf{inversions} de $\sigma$, c'est-à-dire des paires $\{i,j\}$ telles que $i<j$ et $\sigma(i) > \sigma(j)$. Ainsi, toute permutation \(\sigma\) différente de l'identité ne peut qu'augmenter le coût espéré. L'ordre décroissant des $r_i$ est donc \textbf{optimal}.
 
 
-\item\label{Sachant que la même loterie est organisée} On peut supposer sans perte de généralité que les probabilités $p_i$ sont toutes strictement positives. En effet, si un ticket $i$ vérifie $p_i = 0$, alors il ne peut jamais contenir le gros lot et peut donc être exclu du problème sans modifier la solution optimale. À chaque mois $t$, on note $S_t$ l'arrangement des tickets qu'on prévoit de gratter (si le gros lot ne se trouve pas dans $S_1$, alors aucun ticket supplémentaire n’est acheté au cours de ce mois et on attend le mois suivant pour recommencer la procédure en itérant sur les tickets de $S_2$, et ainsi de suite jusqu’à ce que le gros lot soit remporté). L’objectif est de choisir une stratégie $(S_1,S_2,\dots)$ minimisant le coût total espéré
+\item\label{Sachant que la même loterie est organisée} On peut supposer sans perte de généralité que les probabilités $p_i$ sont toutes strictement positives. En effet, si un ticket $i$ vérifie $p_i = 0$, alors il ne peut jamais contenir le gros lot et peut donc être exclu du problème sans modifier la solution optimale. À chaque mois $t$, on note $S_t$ l'arrangement des tickets qu'on prévoit d'acheter les uns après les autres (si le gros lot ne se trouve pas dans $S_1$, alors aucun ticket supplémentaire n’est acheté au cours de ce mois et on attend le mois suivant pour recommencer la procédure en itérant sur les tickets de $S_2$, et ainsi de suite jusqu’à ce que le gros lot soit remporté). L’objectif est de choisir une stratégie $(S_1,S_2,\dots)$ minimisant le coût total espéré
 \begin{align*}
  \mathcal{J}(S_1,S_2,\dots)&\triangleq\sum_{t=1}^{\infty}\left(\sum_{j\in S_t} p_j \sum_{u=1}^{t-1}\sum_{j\in S_u}c_j + C(S_t)\right)\prod_{u=1}^{t-1}\left(1-\sum_{j\in S_u} p_j\right)
  \\&= C(S_1) + \left(1-\sum_{j\in S_1} p_j\right)\left(\sum_{j\in S_1}c_j + \mathcal{J}(S_2,\dots)\right),
@@ -119,14 +119,14 @@ J(1,\dots,\ell,s_\ell,\dots,s_{|S^*|})
 \right).
 \]
 Par conséquent, l’un des deux arrangements du membre de droite appartient à $\mathcal S^*$.  
-Or, le premier appartient à $\mathcal S^*_\ell$ et contredit la minimalité du cardinal de $S^*$, tandis que le second appartient à $\mathcal S^*_{\ell+1}$, contredisant la maximalité de $\ell$. Ceci conclut la contradiction.
+Or, le premier appartiendrait à $\mathcal S^*_\ell$, contredisant la minimalité du cardinal de $S^*$, tandis que le second appartiendrait à $\mathcal S^*_{\ell+1}$, contredisant la maximalité de $\ell$. Ceci conclut la contradiction.
 \end{proof}
 \begin{remark}
 Il découle de ce qui précède que, pour déterminer une stratégie optimale, il suffit d’évaluer $J$ sur les $n$ arrangements de la forme
 \(
 (1,\dots,k), \qquad k \in \{1,\dots,n\}.
 \)
-Autrement dit, parmi toutes les stratégies possibles, une stratégie optimale est nécessairement obtenue en considérant un préfixe de l’ordre optimal.
+Autrement dit, parmi toutes les stratégies possibles, une stratégie optimale est nécessairement obtenue en considérant un préfixe de l'ordre optimal obtenu dans la question précédente.
 \end{remark}
 Le code Python ci-dessous présente une implémentation de l’algorithme résultant de cette analyse théorique.
 \begin{lstlisting}
@@ -136,14 +136,14 @@ Le code Python ci-dessous présente une implémentation de l’algorithme résul
 \vspace{-.455cm}
 \lstinputlisting{\currfiledir../2.py}
 
-\item\label{Si le gros lot vaut} Il suffit de considérer la stratégie optimale pour une unique loterie. Le gain total espéré associé à un support $S$ est alors donné par
+\item\label{Si le gros lot vaut} Il suffit de considérer la stratégie optimale pour une unique loterie. Le gain total espéré associé à un arrangement $S$ est alors donné par
 \[
 U(S) \triangleq g \sum_{j \in S} p_j 
 - C(S) 
 - \left(1 - \sum_{j \in S} p_j \right)\sum_{j \in S} c_j.
 \]
 
-On observe immédiatement que l’ordre optimal des tickets reste celui induit par les ratios $r_i$. Soit $S = (s_1,\dots,s_k)$ un support ordonné selon cet ordre. On a alors
+On observe immédiatement que l’ordre optimal des tickets reste celui induit par les ratios $r_i$. Soit $S = (s_1,\dots,s_k)$ un arrangement ordonné selon cet ordre. On a alors
 \begin{align*}
 U(S) - U(s_1,\dots,s_k,s_{k+1})
 &= - g p_{s_{k+1}} 

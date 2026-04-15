@@ -1,7 +1,7 @@
 %probability
 %operations research
 %optimization
-\mysection{The Jackpot}{Enigmath}{7 January 2026}
+\mysection{The jackpot}{Enigmath}{7 January 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
@@ -22,84 +22,220 @@ You may buy and scratch tickets in any order you choose.
 \begin{enumerate}
 \item\indicators{1.5}{0} In which order should you buy and scratch the $n$ tickets in order to \emph{minimize the expected cost} of obtaining the jackpot?
 
-\item\indicators{2.4}{0} Assuming the same lottery is organized \textbf{every month}, what strategy should you adopt to minimize the expected cost before winning the jackpot at least once?
+\item\indicators{2.4}{0} Assuming the same lottery is organized \textbf{every month}, what strategy should you adopt to minimize the expected cost before winning the jackpot for the first time?
 
 \item\indicators{1.9}{0} If the jackpot is worth $g$, what strategy should you use to maximize the expected total gain?
 \end{enumerate}
 
 \subsection*{Solution}
 \begin{enumerate}
-    \item Let $d(X,Y)$ denote the Euclidean distance between two points $X$ and $Y$.
-
-\begin{center}
-\begin{tikzpicture}[scale=2.7]
-
-% Unit circle
-\draw[thick] (0,0) circle (1);
-\def\px{0}
-\def\py{0.88}
-\def\ax{-0.8}
-\def\ay{-0.3}
-
-% Points
-\fill (0,0) circle (0.5pt) node[above] {$O$};
-\fill (\px,\py) circle (0.5pt) node[below] {$P$};
-\fill (\ax,\ay) circle (0.5pt) node[below] {$A$};
-
-% Segments
-\draw[dashed] (0,0) -- (\ax,\ay) node[midway,below] {$~~~~d(O,A)$};
-\draw[dashed] (\px,\py) -- (\ax,\ay) node[midway,above] {$d(P,A)~~~~~~~~$};
-
-\draw[red, thick]
-  plot[domain=0:360,samples=200]
-  ({0.5*sqrt((2-\py)^2 - \py^2)*cos(\x)},{\py/2+0.5*(2-\py)*sin(\x)});
-
-\end{tikzpicture}
-\end{center}
-
-Assume the island is a unit disk of radius $1$ and center $O$.
-Let $P$ be the water source point and $r$ the Euclidean distance between $P$ and the unit circle. Starting from a point $A$ on the island, we compare two routes:
-\begin{itemize}
-  \item a direct path of length $d(A,P)$;
-  \item a path going through the shore, of length $1 - d(A,O) + r$.
-\end{itemize}
-
-It is more advantageous to use a raft if and only if
-\[
-r + 1 - d(A,O) \le d(A,P).
-\]
-
-This inequality describes the exterior of an ellipse with foci $O$ and $P$.
-
-\item Let $r$ be the minimal Euclidean distance between the unit circle (centered at $O$) and the small circle representing the water source, centered at $P$ with radius $p$.
-When using the raft, the travelled distance equals the distance to the unit circle plus $r$.
-We thus seek points $A$ such that
-\[
-1 + r - d(A,O) \le d(A,P) - p.
-\]
-
-This inequality characterizes the exterior of an ellipse with foci $O$ and $P$.
-
-\item Let $r$ be the minimal Euclidean distance between the lake and the water source.
-Let $L$ denote the center of the lake and $\ell$ its radius (when the lake is a disk).
-We characterize points $A$ such that
-\[
-r + d(A,L) - \ell \le d(A,P) - p.
-\]
-
-The equality case describes a branch of a hyperbola with foci $L$ and $P$.
-In the special case where $p + r = \ell$, this hyperbola degenerates into a straight line.
-
-When the lake degenerates into a line $D$, we replace
+    \item\label{Dans quel ordre devez-vous acheter}
+For each ticket \(i\), define the ratio
 \(
-d(A,L) - \ell
+r_i = \frac{p_i}{c_i}.
 \)
-by $d(A,D)$, and the inequality becomes
+The tickets should then be bought and scratched in decreasing order of the \(r_i\). Indeed, suppose without loss of generality that
+\(
+r_1 \ge r_2 \ge \dots \ge r_n.
+\)
+If \(\sigma\) is a permutation of the tickets corresponding to the order in which you scratch them, then the expected cost before winning is \(C(\sigma)\), where \(C\) is the function defined on the set of partial permutation, also known as arrangements\footnote{We could have defined \(C\) only on the set of permutations, but the more general framework of arrangements will be useful for the following questions.} of \(\{1,\dots,n\}\) by:
 \[
-r + d(A,D) \le d(A,P) - p.
+C(s_1,\dots,s_k) \triangleq \sum_{i=1}^{k} p_{s_{i}} \sum_{j=1}^i c_{s_{j}}.
+\]
+For a permutation $\sigma$, one can show (expressing $\sigma$ as a product of adjacent transpositions and telescoping) that 
+\[
+C(\sigma) - C(\mathrm{id}_n) = \sum_{\{i,j\} \in I(\sigma),\, i<j} c_i c_j (r_i - r_j) \ge 0,
+\]
+where \(I(\sigma)\) is the set of \textbf{inversions} of \(\sigma\), that is, the pairs \(\{i,j\}\) such that \(i<j\) and \(\sigma(i) > \sigma(j)\).
+Thus, any permutation \(\sigma\) different from the identity can only increase the expected cost. The decreasing order of the \(r_i\) is therefore \textbf{optimal}.
+
+\item\label{Sachant que la même loterie est organisée} We may assume without loss of generality that the probabilities \(p_i\) are all strictly positive. Indeed, if a ticket \(i\) satisfies \(p_i = 0\), then it can never contain the jackpot and may therefore be removed from the problem without affecting the optimal solution. At each month \(t\), let \(S_t\) denote the arrangement of tickets that we plan to purchase one after another (if the jackpot is not in \(S_1\), then no additional ticket is purchased during that month, and we wait until the next month to restart the procedure by iterating on the tickets of \(S_2\), and so on until the jackpot is won).
+
+The objective is to choose a strategy \((S_1,S_2,\dots)\) minimizing the total expected cost
+\begin{align*}
+ \mathcal{J}(S_1,S_2,\dots)
+&\triangleq\sum_{t=1}^{\infty}\left(\sum_{j\in S_t} p_j \sum_{u=1}^{t-1}\sum_{j\in S_u}c_j + C(S_t)\right)\prod_{u=1}^{t-1}\left(1-\sum_{j\in S_u} p_j\right)
+ \\&= C(S_1) + \left(1-\sum_{j\in S_1} p_j\right)\left(\sum_{j\in S_1}c_j + \mathcal{J}(S_2,\dots)\right),
+\end{align*}
+where \(C\) is defined in the previous question.
+
+Letting \(\mathcal{J}^* \triangleq \mathcal{J}(S_1^*, S_2^*, \dots)\) denote the minimum value of \(\mathcal{J}\), the previous relation implies that
+\[
+\mathcal{J}^* 
+= \frac{C(S_1^*) + \left(1 - \sum_{j \in S_1^*} p_j \right)\sum_{j \in S_1^*} c_j}{\sum_{j \in S_1^*} p_j}
+= \mathcal{J}(S_1^*, S_1^*, \dots).
 \]
 
-We then obtain a parabola with focus $P$ and directrix $D$, translated by a distance $r + p$.
+This shows that there exists an optimal strategy that is \textbf{stationary}, i.e., of the form
+\[
+(S^*, S^*, \dots).
+\]
+We now define
+\[
+J(S) \triangleq \mathcal{J}(S,S,\dots)
+= \frac{C(S) + \left(1 - \sum_{j \in S} p_j \right)\sum_{j \in S} c_j}{\sum_{j \in S} p_j}
+= \frac{\sum_{i=1}^k c_{s_i}\left(1-\sum_{j=1}^{i-1}p_{s_j}\right)}{\sum_{i=1}^k p_{s_i}},
+\]
+for any arrangement \(S=(s_1,\dots,s_k)\) of tickets (with the convention \(J(\emptyset)=\infty\)).
+
+\begin{lemma}
+Let \(S=(s_1,\dots,s_k)\), with \(k\geq 1\), and let \(s_{k+1}\notin S\).
+If \(r_{s_{k+1}}\geq r_{s_k}\), then
+\[
+J(S) \geq \min\left(J(s_1,\dots,s_{k-1}),J(s_1,\dots,s_k,s_{k+1})\right).
+\]
+\end{lemma}
+
+\begin{proof}
+If \(k=1\), then using the assumption \(r_{s_{k+1}}\geq r_{s_k}\), we have
+\[
+J(s_k,s_{k+1})-J(s_k)
+=\frac{p_{s_{k+1}}}{p_{s_k}+p_{s_{k+1}}}
+\left(\frac{1-p_{s_k}}{r_{s_{k+1}}}-\frac{1}{r_{s_k}}\right)\leq 0.
+\]
+
+Assume now that \(k\ge 2\).
+If \(J(s_1,\dots,s_{k-1})< J(S)\), there is nothing to prove.
+Otherwise,
+\[
+J(S)\geq \frac{1}{p_{s_k}}\left(J(S)\sum_{i=1}^{k} p_{s_i} - J(s_1,\dots,s_{k-1})\sum_{i=1}^{k-1} p_{s_i}\right)
+= \frac{1-\sum_{j=1}^{k-1}p_{s_j}}{r_{s_k}}
+\geq \frac{1-\sum_{j=1}^{k}p_{s_j}}{r_{s_k}}.
+\]
+
+Hence,
+\begin{align*}
+J(s_1,\dots,s_k,s_{k+1}) - J(S)
+&= \frac{J(S)\sum_{i=1}^k p_{s_i}}{\sum_{i=1}^{k+1} p_{s_i}}
++ \frac{p_{s_{k+1}}\left(1-\sum_{i=1}^k p_{s_i}\right)}{r_{s_{k+1}}\sum_{i=1}^{k+1} p_{s_i}}
+- J(S)
+\\
+&= \frac{p_{s_{k+1}}}{\sum_{i=1}^{k+1} p_{s_i}}
+\left(\frac{1-\sum_{i=1}^k p_{s_i}}{r_{s_{k+1}}} - J(S)\right)
+\\
+&\leq \frac{p_{s_{k+1}}}{\sum_{i=1}^{k+1} p_{s_i}}
+\left(\frac{1-\sum_{i=1}^k p_{s_i}}{r_{s_{k+1}}} - \frac{1-\sum_{j=1}^{k}p_{s_j}}{r_{s_k}}\right)\leq 0,
+\end{align*}
+using again the assumption \(r_{s_{k+1}}\geq r_{s_k}\).
+\end{proof}
+
+\begin{theorem}
+Assume again without loss of generality that \(r_1 \ge r_2 \ge \dots \ge r_n\).
+Then there exists a minimizer of \(J\) of the form \(S^*=(1,2,\dots,k)\) for some \(k\in \{1,\dots,n\}\).
+\end{theorem}
+
+\begin{proof}
+For a fixed support \(S = (s_1,\dots,s_k)\), and viewed as a function of the order, \(J\) depends linearly on \(C\).
+From the previous question, an optimal ordering is given by
+\[
+s_{i_1} < s_{i_2} < \dots < s_{i_k},
+\]
+that is, the decreasing order of the ratios \(r_i\).
+We may therefore restrict attention to the set \(\mathcal S^*\) of minimizers of \(J\) satisfying this order.
+
+For \(\ell \ge 1\), let \(\mathcal S^*_\ell\) denote the set of arrangements \(S \in \mathcal S^*\) beginning with \((1,2,\dots,\ell-1)\).
+Let \(\ell\) be the largest integer such that \(\mathcal S^*_\ell \neq \varnothing\), and let \(S^* \in \mathcal S^*_\ell\) have minimal cardinality.
+
+Assume by contradiction that
+\[
+n > \ell, 
+\qquad
+S^* = (1,\dots,\ell-1,s_\ell,\dots,s_{|S^*|}),
+\qquad |S^*| \ge \ell.
+\]
+
+From the previous lemma, and since \(r_\ell \ge r_{s_{|S^*|}}\), we have
+\[
+J(S^*) \ge 
+\min\!\left(
+J(1,\dots,\ell-1,s_\ell,\dots,s_{|S^*|-1}),
+J(1,\dots,\ell-1,s_\ell,\dots,s_{|S^*|},\ell)
+\right),
+\]
+and thus equality holds.
+
+The arrangement \((1,\dots,\ell-1,s_\ell,\dots,s_{|S^*|},\ell)\) does not respect the ratio order, but we can fix this by moving \(\ell\) immediately after \(\ell-1\), which can only decrease the value of \(J\) by the previous question. Hence,
+\[
+J(S^*) =
+\min\!\left(
+J(1,\dots,\ell-1,s_\ell,\dots,s_{|S^*|-1}),
+J(1,\dots,\ell,s_\ell,\dots,s_{|S^*|})
+\right).
+\]
+
+Therefore, one of the two arrangements on the right-hand side belongs to \(\mathcal S^*\).
+The first would belong to \(\mathcal S^*_\ell\), contradicting the minimality of the cardinality of \(S^*\), while the second would belong to \(\mathcal S^*_{\ell+1}\), contradicting the maximality of \(\ell\).
+This yields the desired contradiction.
+\end{proof}
+
+\begin{remark}
+It follows that, to determine an optimal strategy, it suffices to evaluate \(J\) on the \(n\) arrangements of the form
+\[
+(1,\dots,k), \qquad k \in \{1,\dots,n\}.
+\]
+In other words, among all possible strategies, an optimal one is necessarily obtained by considering a prefix of the optimal ordering obtained in the previous question.
+\end{remark}
+
+The Python code below provides an implementation of the algorithm resulting from this theoretical analysis.
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2.py}
+
+\item\label{Si le gros lot vaut} It suffices to consider the optimal strategy for a single lottery. The total expected payoff associated with an arrangement \(S\) is then given by
+\[
+U(S) \triangleq g \sum_{j \in S} p_j 
+- C(S) 
+- \left(1 - \sum_{j \in S} p_j \right)\sum_{j \in S} c_j.
+\]
+
+We immediately observe that the optimal ordering of the tickets remains the one induced by the ratios \(r_i\).
+Let \(S = (s_1,\dots,s_k)\) be an arrangement ordered according to this rule. Then
+\begin{align*}
+U(S) - U(s_1,\dots,s_k,s_{k+1})
+&= - g p_{s_{k+1}} 
++ c_{s_{k+1}}\!\left(1 - \sum_{i=1}^{k} p_{s_i}\right), \\[0.5em]
+U(S) - U(s_1,\dots,s_{k-1})
+&= g p_{s_k} 
+- c_{s_k}\!\left(1 - \sum_{i=1}^{k-1} p_{s_i}\right).
+\end{align*}
+
+Dividing respectively by \(p_{s_{k+1}}\) and \(p_{s_k}\), we obtain
+\begin{align*}
+\frac{U(S) - U(s_1,\dots,s_k,s_{k+1})}{p_{s_{k+1}}}
+&= -g + \frac{1 - \sum_{i=1}^{k} p_{s_i}}{r_{s_{k+1}}}
+\le -g + \frac{1 - \sum_{i=1}^{k-1} p_{s_i}}{r_{s_{k+1}}}, \\[0.5em]
+\frac{U(S) - U(s_1,\dots,s_{k-1})}{p_{s_k}}
+&= g - \frac{1 - \sum_{i=1}^{k-1} p_{s_i}}{r_{s_k}}.
+\end{align*}
+
+Adding these two inequalities, we obtain, whenever \(r_{s_{k+1}} \ge r_{s_k}\),
+\[
+\frac{U(S) - U(s_1,\dots,s_k,s_{k+1})}{p_{s_{k+1}}}
++ \frac{U(S) - U(s_1,\dots,s_{k-1})}{p_{s_k}}
+\le 0.
+\]
+
+It follows that
+\begin{align*}
+U(S)
+&\le
+\frac{
+p_{s_{k+1}}\, U(s_1,\dots,s_{k-1})
++ p_{s_k}\, U(s_1,\dots,s_k,s_{k+1})
+}{
+p_{s_k} + p_{s_{k+1}}
+}
+\\&\le
+\max\!\left(
+U(s_1,\dots,s_{k-1}),
+U(s_1,\dots,s_k,s_{k+1})
+\right).
+\end{align*}
+
+This result is analogous to the lemma established in the previous question and allows, by applying the same theorem (replacing \(J\) with \(U\)), to conclude that the optimal strategy is obtained by considering a prefix of the decreasing order of the ratios \(r_i\).
 
 \end{enumerate}
 
