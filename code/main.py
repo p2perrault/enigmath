@@ -14,7 +14,7 @@ import argparse
 TRANSLATOR = {
     "fr" : {
         r"{Télécharger le code~}" : r"{Télécharger le code~}",
-        r"usepackage[french]{babel}" : r"usepackage[french]{babel}",
+        # r"usepackage[french]{babel}" : r"usepackage[french]{babel}",
         r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}",
         r"\newtheorem*{lemma}{Lemme}" : r"\newtheorem*{lemma}{Lemme}",
         r"\newtheorem*{remark}{Remarque}" : r"\newtheorem*{remark}{Remarque}",
@@ -24,7 +24,7 @@ TRANSLATOR = {
         },
     "en" : {
         r"{Télécharger le code~}" : r"{Download the code~}",
-        r"usepackage[french]{babel}" : r"usepackage[english]{babel}",
+        # r"usepackage[french]{babel}" : r"usepackage[english]{babel}",
         r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}" : r"{\scriptsize \color{gray!80} By \textbf{#2}, on #3}",
         r"\newtheorem*{lemma}{Lemme}" : r"\newtheorem*{lemma}{Lemma}",
         r"\newtheorem*{remark}{Remarque}" : r"\newtheorem*{remark}{Remark}",

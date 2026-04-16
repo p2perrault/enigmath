@@ -1,5 +1,5 @@
 %logic
-\mysection{The Three Gods}{Enigmath}{7 January 2026}
+\mysection{The three gods}{Enigmath}{7 January 2026}
 
 \newtheorem*{lqi}{Lemma of the Included Question}
 
@@ -27,7 +27,7 @@ The gods understand French but respond in their own language using “da” or �
 
 \subsection*{Solution}
 \begin{enumerate}
-\item
+\item\label{Quelles sont les trois questions que vous pouvez poser afin d’identifier avec certitude l’identité de chacun des trois dieux ?}
 We first use the following lemma, obtained by analyzing the 8 possible cases.
 
 \begin{lqi*}
@@ -72,52 +72,50 @@ bits of information.
 
 Each yes/no question provides at most one bit of information. Therefore, two questions provide at most 2 bits, which is insufficient to distinguish among 6 cases. Hence, certainty is impossible with only two questions.
 
-\item We now allow self-referential questions that Truth and Lie may be unable to answer.
+\item\label{En admettant que l’on ait le droit d’exploiter l’incapacité du dieu Vérité et du dieu Mensonge à répondre à certaines questions autoréférentielles} We can establish the following protocol:
+\begin{itemize}
+    \item Ask the following question (1) to A:
+    \begin{align*}
+    F(
+    \text{\og Is it the case that }
+    &
+    \text{\og B is not Random and you are Liar \fg~or}\\
+    &\text{\og B is Random and you would answer \og da\fg~to question (1)\fg ?\fg}).
+    \end{align*}
 
 \begin{itemize}
-    \item Ask A the following question (1):
-    \begin{align*}
-    F(
-    \text{\og Is it true that }
-    &
-    \text{\og B is not Random and you are Lie, or}\\
-    &\text{\og B is Random and you would answer ‘da’ to question (1)\fg ?\fg})
-    \end{align*}
-
-    \begin{itemize}
-        \item If A cannot answer, then B is Random.
-        \item If A answers “ja”, then either A is Random, or A is Lie and B is Truth.
-        \item If A answers “da”, then either A is Random, or A is Truth and B is Lie.
-    \end{itemize}
-
-    Thus, after question (1), we know that at least one of A or B is not Random.
-
-    \item Ask question (2) to a god known to be non-Random:
-    \begin{align*}
-    F(
-    \text{\og Is it true that }
-    &
-    \text{\og C is not Random and you are Lie, or}\\
-    &\text{\og C is Random and you would answer ‘da’ to question (2)\fg ?\fg})
-    \end{align*}
-
-    \begin{itemize}
-        \item If the god cannot answer, then C is Random, and the identities of A and B follow from (1).
-        \item If the answer is “ja”, then C is not Random; the interrogated god is Lie, so C is Truth.
-        \item If the answer is “da”, then C is not Random; the interrogated god is Truth, so C is Lie.
-    \end{itemize}
+    \item If A cannot answer, then B is Random.
+    \item If A answers ``ja'', then either A is Random, or A is Liar and B is Truth.
+    \item If A answers ``da'', then either A is Random, or A is Truth and B is Liar.
 \end{itemize}
 
-Thus, the identities of Truth, Lie, and Random are determined with only two questions.
+Thus, after this first question, we know that at least one of the two gods A or B is not Random.
+
+    \item Ask the following question (2) to a god known to be non-Random:
+    \begin{align*}
+    F(
+    \text{\og Is it the case that }
+    &
+    \text{\og C is not Random and you are Liar \fg~or}\\
+    &\text{\og C is Random and you would answer \og da\fg~to question (2)\fg ?\fg}).
+    \end{align*}
+\end{itemize}
+
+\begin{itemize}
+    \item If the god cannot answer, then C is Random, and the identities of the other two follow from the answer to (1).
+    \item If the god answers ``ja'', then C is not Random, and since our god is non-Random, they are Liar; hence C is Truth and the remaining god is Random.
+    \item If the god answers ``da'', then C is not Random, and our god is Truth; hence C is Liar and the remaining god is Random.
+\end{itemize}
+
+Thus, in only two questions, we can identify with certainty Truth, Liar, and Random.
 \end{enumerate}
 
 \subsection*{Notes and references}
+The article entitled \emph{The Hardest Logic Puzzle Ever} was originally published by the American philosopher and logician George Boolos in the newspaper \emph{La Repubblica} under the Italian title \emph{L'indovinello più difficile del mondo}. It was later republished in English under the title \emph{The Hardest Logic Puzzle Ever}~\cite{boolos1996hardest}. This puzzle was inspired by the work of Raymond Smullyan.
 
-The puzzle \emph{The Hardest Logic Puzzle Ever} was introduced by philosopher George Boolos in \emph{La Repubblica} under the Italian title \emph{L'indovinello più difficile del mondo}, and later published in English under its current name \cite{boolos1996hardest}. It was inspired by the work of Raymond Smullyan.
+The solution described in Question~\ref{Quelles sont les trois questions que vous pouvez poser afin d’identifier avec certitude l’identité de chacun des trois dieux ?} is due to T.~S.~Roberts~\cite{roberts2001some}. In Boolos’ original version, the god “Random” answers either by telling the truth as “True” or by lying as “False”. However, Brian Rabern and Landon Rabern observed that this formulation admits a simpler solution. In their paper~\cite{rabern2008simple}, they analyze the possibilities offered by Boolos’ formulation and propose the modern version.
 
-The solution to the three-question version presented in Question 1 is due to T. S. Roberts \cite{roberts2001some}. In Boolos’ original formulation, the Random god answers either truthfully or falsely in a fixed but unknown way. Brian and Landon Rabern later observed that the structure of the problem allows a simpler analysis under equivalent reformulations \cite{rabern2008simple}.
-
-The two-question self-referential variant in Question 3 is inspired by \cite{uzquiano2010solve}.
+Question~\ref{En admettant que l’on ait le droit d’exploiter l’incapacité du dieu Vérité et du dieu Mensonge à répondre à certaines questions autoréférentielles} is inspired by~\cite{uzquiano2010solve}.
 
 \bibliography{\currfiledir../sources.bib}
 \newpage
