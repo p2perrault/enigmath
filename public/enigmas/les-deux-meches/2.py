@@ -20,7 +20,7 @@ def gen_IPs(previous_IP):
 
 def show(n, IPs):
     DPs = [[x - y for x in IP for y in IP if x >= y] for IP in IPs]
-    print(f'durées que l’on peut mesurer à l’aide de {n} cordes: ', sorted(set(sum(DPs, []))))
+    print(f'durations that can be measured using {n} ropes: ', sorted(set(sum(DPs, []))))
 
 for n in range(5):
     if n == 0:
