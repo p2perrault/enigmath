@@ -23,7 +23,7 @@ We choose two integers $M$ and $N$ such that $2 \leq M < N$ and $M+N \le 5000.$ 
 
 **Questions :**
 
-1. 🌶️${}^{\color{red}1.6}$💻${}^{\color{blue}2.9}$ What are the values of $M$ and $N$?
+1. 🌶️${}^{\color{red}0.8}$💻${}^{\color{blue}2.9}$ What are the values of $M$ and $N$?
 
-2. 🌶️${}^{\color{red}1.6}$💻${}^{\color{blue}2.9}$ What changes if we allow $M$ and $N$ to be equal?
+2. 🌶️${}^{\color{red}0.8}$💻${}^{\color{blue}2.9}$ What changes if we allow $M$ and $N$ to be equal?
 

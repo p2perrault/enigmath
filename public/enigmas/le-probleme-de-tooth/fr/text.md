@@ -23,7 +23,7 @@ On choisit deux entiers $M$ et $N$ avec $2 \leq M < N$ et $M+N\le 5000.$ On donn
 
 **Questions :**
 
-1. 🌶️${}^{\color{red}1.6}$💻${}^{\color{blue}2.9}$ Quelles sont la valeur de $M$ et $N$&nbsp;?
+1. 🌶️${}^{\color{red}0.8}$💻${}^{\color{blue}2.9}$ Quelles sont la valeur de $M$ et $N$&nbsp;?
 
-2. 🌶️${}^{\color{red}1.6}$💻${}^{\color{blue}2.9}$ Que se passe-t-il si l’on autorise $M$ et $N$ à être égaux&nbsp;?
+2. 🌶️${}^{\color{red}0.8}$💻${}^{\color{blue}2.9}$ Que se passe-t-il si l’on autorise $M$ et $N$ à être égaux&nbsp;?
 

@@ -1,6 +1,6 @@
-1.6
+0.8
 2.9
-Tooth’s Problem
+Tooth’s problem
 Enigmath
 16 February 2026
 epistemic logic
