@@ -1,6 +1,6 @@
 3.4
 0
-Weighing Problem
+Weighing problem
 Enigmath
 January 7, 2026
 logic

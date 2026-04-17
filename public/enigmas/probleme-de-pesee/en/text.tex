@@ -1,5 +1,5 @@
 %logic
-\mysection{Weighing Problem}{Enigmath}{January 7, 2026}
+\mysection{Weighing problem}{Enigmath}{January 7, 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
@@ -64,13 +64,12 @@ Three cases may occur:
 
 \item \textbf{Solution for \(
 3 \leq N \leq \frac{3^P - 1}{2}
-\)}:
-
-We work in $\{0,1,2\}^P$ and define $A$ as the set of
+\)}:  
+We work in $\{0,1,2\}^P$ and define the set $A$ as the set of
 \(
 \frac{3^P - 3}{2}
 \)
-vectors in $\{0,1,2\}^P$ whose first change of digit from the start is either $0 \to 1$, $1 \to 2$, or $2 \to 0$.
+vectors in $\{0,1,2\}^P$ whose first change of digit after the beginning is a change from \(0\) to \(1\), from \(1\) to \(2\), or from \(2\) to \(0\).
 
 For example, when $P = 3$, $A$ contains
 \[
@@ -116,34 +115,184 @@ The vectors in $A$ can be grouped into
 \(
 \frac{3^{P-1} - 1}{2}
 \)
-triplets, each obtained by cyclic permutation of the digits $0,1,2$.
+groups of three, each group being obtained by cyclic permutation of the digits $0,1,2$ (that is, by simultaneously replacing $0 \mapsto 1$, $1 \mapsto 2$, and $2 \mapsto 0$).
 
-We label one ball with the vector consisting only of $1$s, and assign the remaining $N-1$ balls vectors from $A$, using each triplet fully before moving to the next.
+For example, when $P = 3$, the set
+\[
+\bigg\{
+\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix},
+\begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix},
+\begin{bmatrix} 2 \\ 2 \\ 0 \end{bmatrix}
+\bigg\}
+\]
+forms such a group.
 
-For $1 \leq i \leq P$ and $d \in \{0,1,2\}$, let $C(i,d)$ be the set of balls whose label has digit $d$ in position $i$.
+We label one ball by the vector consisting only of $1$'s, and the remaining $N-1$ balls by the vectors in $A$, following the rule that each group of three is used completely before moving to the next one. At the end, there may remain one or two balls from an incomplete group: if one remains, we choose the one whose first digit is $1$; if two remain, we choose those whose first digits are $0$ and $2$.
 
-The $P$ weighings are defined as follows: in the $i$-th weighing, balls in $C(i,0)$ are placed on the left pan, those in $C(i,2)$ on the right pan, and those in $C(i,1)$ are set aside.
+For $1 \leq i \leq P$ and $d \in \{0,1,2\}$, we denote by $C(i,d)$ the class of balls whose label has digit $d$ in position $i$. By construction, $C(1,0)$ and $C(1,2)$ have the same cardinality.
 
-We encode the outcome of the $i$-th weighing by $a_i \in \{0,1,2\}$:
+The $P$ weighings are defined as follows: in the $i$-th weighing, the balls in $C(i,0)$ are placed on the left pan, those in $C(i,2)$ on the right pan, and those in $C(i,1)$ are set aside. After the first weighing, we know that one of the sets $C(1,0)$, $C(1,1)$, or $C(1,2)$ does not contain the counterfeit ball.
+
+For $i > 1$, at most one ball may be missing in $C(i,0)$ or $C(i,2)$; this deficit is compensated by adding to one side a ball already identified as non-counterfeit during the first weighing (the sets $C(1,0)$, $C(1,1)$, and $C(1,2)$ are non-empty since $N \geq 3$).
+
+We encode the result of the $i$-th weighing by a digit $a_i \in \{0,1,2\}$:
 \[
 a_i \triangleq
 \begin{cases}
-0 & \text{left pan goes down},\\
-1 & \text{balanced},\\
-2 & \text{right pan goes down}.
+0 & \text{if the left pan goes down},\\
+1 & \text{if the scale is balanced},\\
+2 & \text{if the right pan goes down}.
 \end{cases}
 \]
 
-After $P$ weighings, the intruder is uniquely identified as either the ball labeled $a$ (heavier case) or $2-a$ (lighter case).
+We thus obtain a vector $a \triangleq (a_1,\dots,a_P)$. From the result of the $i$-th weighing, we deduce that the counterfeit ball is either heavier and has $a_i$ as its $i$-th digit, or lighter and has $2 - a_i$ as its $i$-th digit.
 
-\textbf{Impossibility for $N>\frac{3^P-1}{2}$} is proved by a counting argument based on intersections of the sets $C(i,a_i)$, showing that at most $\frac{3^P-1}{2}$ configurations can be distinguished.
+After $P$ weighings, the counterfeit ball is therefore uniquely identified as the ball labeled by $a$ or $2-a$.
+
+\textbf{Impossibility for $N > \frac{3^P - 1}{2}$}: Suppose that a solution exists for $N$ balls.  
+At the $i$-th weighing, we denote by
+\(
+C(i,0)
+\) the set of balls placed on the left pan, by
+\(
+C(i,2)
+\) the set of balls placed on the right pan, and by
+\(
+C(i,1)
+\) the set of balls not placed on the balance.
+
+A valid strategy must specify the sets $C(i,0)$, $C(i,1)$, and $C(i,2)$ using only the outcomes of the first $(i-1)$ weighings.
+
+We define
+\[
+a_i \triangleq
+\begin{cases}
+0 & \text{if the left pan goes down},\\
+1 & \text{if the balance remains balanced},\\
+2 & \text{if the right pan goes down},
+\end{cases}
+\]
+for the $i$-th weighing.
+
+The information obtained after the first $i$ weighings is that the counterfeit ball is either heavier and lies in $\bigcap_{j=1}^i C(j,a_j)$, or lighter and lies in $\bigcap_{j=1}^i C(j,2-a_j)$.
+
+Thus, for the strategy to be valid, we must have
+\[
+\left|\bigcap_{j=1}^P C(j,a_j)\;\cup\;\bigcap_{j=1}^P C(j,2-a_j)\right| = 1.
+\]
+
+Since the sets $C(P,b)$ for $b \in \{0,1,2\}$ must be chosen before knowing the outcome of the $P$-th weighing, they must satisfy
+\[
+\left|\left(\bigcap_{j=1}^{P-1} C(j,a_j)\cap C(P,b)\right)
+\cup
+\left(\bigcap_{j=1}^{P-1} C(j,2-a_j)\cap C(P,2-b)\right)\right|
+\leq 1
+\quad \forall b \in \{0,1,2\}.
+\]
+In particular,
+\[
+\left|\bigcap_{j=1}^{P-1} C(j,a_j)\cap C(P,b)\right|
++
+\left|\bigcap_{j=1}^{P-1} C(j,2-a_j)\cap C(P,2-b)\right|
+\leq 2
+\quad \forall b \in \{0,1,2\}.
+\]
+
+We now prove by induction the following statement, for all $b \in \{0,1,2\}$:
+\begin{align*}
+\left|\left(\bigcap_{j=1}^{P-i} C(j,a_j)\cap C(P+1-i,b)\right)
+\cup
+\left(\bigcap_{j=1}^{P-i} C(j,2-a_j)\cap C(P+1-i,2-b)\right)\right|
+&\leq 3^{i-1},\\
+\left|\bigcap_{j=1}^{P-i} C(j,a_j)\cap C(P+1-i,b)\right|
++
+\left|\bigcap_{j=1}^{P-i} C(j,2-a_j)\cap C(P+1-i,2-b)\right|
+&\leq 3^{i-1}+1.
+\end{align*}
+
+If the statement holds for $i$, then
+\begin{align*}
+&\left|\bigcap_{j=1}^{P-i} C(j,a_j)\cup\bigcap_{j=1}^{P-i} C(j,2-a_j)\right| \\
+&=
+\left|
+\bigcap_{j=1}^{P-i} C(j,a_j)\cap\Bigl(\bigcup_{b=0}^2 C(P+1-i,b)\Bigr)
+\;\cup\;
+\bigcap_{j=1}^{P-i} C(j,2-a_j)\cap\Bigl(\bigcup_{b=0}^2 C(P+1-i,2-b)\Bigr)
+\right|\\
+&\leq \sum_{b=0}^2
+\left|
+\bigcap_{j=1}^{P-i} C(j,a_j)\cap C(P+1-i,b)
+\;\cup\;
+\bigcap_{j=1}^{P-i} C(j,2-a_j)\cap C(P+1-i,2-b)
+\right|\\
+&\leq 3^{i-1}+3^{i-1}+3^{i-1} = 3^i,
+\end{align*}
+and similarly,
+\begin{align*}
+&\left|\bigcap_{j=1}^{P-i} C(j,a_j)\right|
++
+\left|\bigcap_{j=1}^{P-i} C(j,2-a_j)\right| \\
+&=
+\left|\bigcap_{j=1}^{P-i} C(j,a_j)\cap\Bigl(\bigcup_{b=0}^2 C(P+1-i,b)\Bigr)\right|
++
+\left|\bigcap_{j=1}^{P-i} C(j,2-a_j)\cap\Bigl(\bigcup_{b=0}^2 C(P+1-i,2-b)\Bigr)\right|\\
+&=
+\left|\bigcap_{j=1}^{P-i} C(j,a_j)\cap C(P+1-i,1)\right|
++
+\left|\bigcap_{j=1}^{P-i} C(j,2-a_j)\cap C(P+1-i,1)\right|\\
+&\quad + \sum_{b\in\{0,2\}}
+\left|
+\bigcap_{j=1}^{P-i} C(j,a_j)\cap C(P+1-i,b)
+\;\cup\;
+\bigcap_{j=1}^{P-i} C(j,2-a_j)\cap C(P+1-i,2-b)
+\right|\\
+&\leq 3^{i-1}+1 + 3^{i-1} + 3^{i-1} = 3^i + 1.
+\end{align*}
+
+Since the sets $C(P-i,b)$ for $b \in \{0,1,2\}$ must be chosen before knowing the outcome of the $(P-i)$-th weighing, we obtain for all $b \in \{0,1,2\}$:
+\begin{align*}
+\left|\bigcap_{j=1}^{P-i-1} C(j,a_j)\cap C(P-i,b)
+\;\cup\;
+\bigcap_{j=1}^{P-i-1} C(j,2-a_j)\cap C(P-i,2-b)\right|
+&\leq 3^i,\\
+\left|\bigcap_{j=1}^{P-i-1} C(j,a_j)\cap C(P-i,b)\right|
++
+\left|\bigcap_{j=1}^{P-i-1} C(j,2-a_j)\cap C(P-i,2-b)\right|
+&\leq 3^i+1.
+\end{align*}
+
+Thus the statement holds for $i+1$.
+
+For $i=P$, we obtain
+\[
+|C(1,b)\cup C(1,2-b)| \leq 3^{P-1}
+\quad \text{and} \quad
+|C(1,b)| + |C(1,2-b)| \leq 3^{P-1}+1
+\quad \forall b \in \{0,1,2\}.
+\]
+
+In particular,
+\[
+3^{P-1} \ge |C(1,0)\cup C(1,2)| = |C(1,0)| + |C(1,2)| = 2|C(1,0)| = 2|C(1,2)|,
+\]
+and
+\[
+3^{P-1}+1 \ge 2|C(1,1)|.
+\]
+
+Since $|C(1,0)|$ and $|C(1,2)|$ are integers, we conclude that
+\[
+N = |C(1,0)| + |C(1,1)| + |C(1,2)|
+\leq \frac{3^{P-1}-1}{2} + \frac{3^{P-1}+1}{2} + \frac{3^{P-1}-1}{2}
+= \frac{3^P - 1}{2}.
+\]
 \end{enumerate}
 
 \subsection*{Notes and references}
 
-A \emph{weighing problem} is a logical puzzle where one uses a balance scale with a limited number of weighings to determine which object among several differs in weight.
+A \emph{balance problem} or \emph{weighing problem} is a logical puzzle in which one is given a two-pan balance and a limited number of weighings in order to determine which among several objects---often coins or balls---has a different weight from the others.
 
-The solution of classical variants is summarized in the following table:
+The solution to the most common variants is summarized in the following table:
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
@@ -152,38 +301,37 @@ The solution of classical variants is summarized in the following table:
 \hline
 \textbf{Assumption} &
 \textbf{Goal} &
-\textbf{Weighings for $N$ balls} \\
+\textbf{Number of weighings for $N$ balls} \\
 \hline
-We know whether the intruder is lighter or heavier &
-Identify the intruder &
+We know whether the counterfeit is lighter or heavier &
+Identify the counterfeit &
 $P=\lceil \log_{3}(N) \rceil$ \\
 \hline
-The intruder is different (lighter or heavier) &
-Identify the intruder &
+The counterfeit is different (either heavier or lighter) &
+Identify the counterfeit &
 $P=\lceil \log_{3}(2N + 1) \rceil$ \\
 \hline
-The intruder may exist or all balls are identical &
-Detect existence and determine heavier/lighter &
+The counterfeit is different or all balls are identical &
+Determine whether a counterfeit exists and whether it is heavier or lighter &
 $P=\lceil \log_{3}(2N + 3) \rceil$ \\
 \hline
-Same as above, but one known normal ball is available &
-Detect existence and determine heavier/lighter &
+The counterfeit is different or all balls are identical, and one additional ball known to be genuine is available &
+Determine whether a counterfeit exists and whether it is heavier or lighter &
 $P=\lceil \log_{3}(2N + 1) \rceil$ \\
 \hline
-Same as above, but one known normal ball is available &
-Identify the intruder &
+The counterfeit is different or all balls are identical, and one additional ball known to be genuine is available &
+Identify the counterfeit &
 $P=\lceil \log_{3}(2N - 1) \rceil$ \\
 \hline
 \end{tabularx}
 \end{center}
 
-For example, with 3 weighings and $N=13$, it is not always possible to determine whether the intruder is heavier or lighter, but for $N=12$ it is possible to identify and classify it.
+For example, with $3$ weighings and $N=13$, it is not always possible to determine whether the counterfeit is heavier or lighter than the others, but for $N = 12$, it is possible to find and classify the counterfeit.
 
-This $N=12$ version of the problem has been known since at least 1945 and, as reported in \cite{guy1995coin},
-“it was popular on both sides of the Atlantic during World War II.”
-The solution presented here is due to~\cite{dyson19461931}.
+This latter version of the problem with $N=12$ has been known at least since 1945 and, as reported in \cite{guy1995coin},
+``it was popular on both sides of the Atlantic during World War II.'' The solution presented here is due to~\cite{dyson19461931}.
 
-The generalization to multiple unknown defective balls is given in~\cite{chudnov2015weighing}.
+The generalization of this problem to multiple coins of unknown weight is given in~\cite{chudnov2015weighing}.
 
 \bibliography{\currfiledir../sources.bib}
 \newpage
