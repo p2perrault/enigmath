@@ -1,8 +1,7 @@
 %optimization
 %graph
 %game theory
-
-\mysection{Eating as Much Pizza as Possible}{Enigmath}{7 January 2026}
+\mysection{Eating as much pizza as possible}{Enigmath}{7 January 2026}
 
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
@@ -36,52 +35,535 @@ The goal for Alice is to eat as much pizza as possible.
 
 Alice starts by choosing a red piece. At each step, Bob can only take a piece of the opposite color, which reveals a new red piece that Alice can take later. Thus Alice can eventually take all red pieces, hence at least half of the pizza.
 
-\item \label{Alice at least one third strategy}
-Let the pizza consist of $n$ pieces (with $n$ odd; the even case was handled above) with weights $(w_1,\dots,w_n)$ such that
+\item\label{Montrez qu’Alice peut manger au moins le tiers de la pizza en suivant une stratégie où}
+Let a pizza be cut into $n$ slices (with $n$ odd, the even case having been treated in the previous question), labeled $1,\dots,n$, with weights $(w_1,\dots,w_n)$ such that 
 \[
 \sum_{i=1}^n w_i = 1.
 \]
-For a set $S$, define its weight $|S|=\sum_{i\in S} w_i$. A cut $C$ is a boundary between two consecutive pieces. There are $n$ cuts.
+For a set $S$ of slices, we denote its weight by $\vert S \vert \triangleq \sum_{i \in S} w_i$.
 
-Given two cuts $C_i$ and $C_j$, they define two intervals: one with an odd number of pieces, denoted $[C_i,C_j]_1$, and one with an even number, denoted $[C_i,C_j]_0$.
+A cut $C$ is defined as a separation point between two consecutive slices of the pizza.  
+There are therefore exactly $n$ cuts: between $1$ and $2$, between $2$ and $3$, ..., between $n-1$ and $n$, and finally between $n$ and $1$.
 
-We define a canonical alternating coloring on each interval starting from $C_i$. Let $R(I)$ and $V(I)$ denote the red and green pieces in interval $I$.
+Given two cuts $C_i$ and $C_j$, they define two intervals of the pizza:  
+one containing an odd number of slices, denoted $[C_i, C_j]_1$,  
+and the other containing an even number of slices, denoted $[C_i, C_j]_0$.  
+Since the pizza has an odd number of slices, this distinction is always possible and unique.
 
-We say Alice follows Bob (sB strategy) if, after her first move, she always takes the piece revealed by Bob.
+To each interval $I$ (odd or even) between $C_i$ and $C_j$, we associate a canonical coloring of its slices: starting from $C_i$, we color the first slice red, then alternate red and green until reaching $C_j$.  
+
+In the case of an even interval, the order of the cuts matters: indeed, the red slices of $[C_i, C_j]_0$ correspond exactly to the green slices of $[C_j, C_i]_0$, and vice versa. We denote by $R(I)$ (respectively $G(I)$) the set of red (respectively green) slices of $I$.
+
+Since the pizza has an odd number of slices, it can be viewed as an odd interval by itself. Indeed, there are several odd intervals representing the whole pizza, each of the form
+\[
+[C, C]_1,
+\]
+where $C$ is a cut.
+
+\begin{definition}
+We say that Alice's strategy is to \emph{follow Bob}, denoted $fB$, if after choosing her first slice, she always takes the slice revealed by Bob.
+\end{definition}
 
 \begin{lemma}
-Alice can eat at least $\frac{1}{3}$ of the pizza using an sB strategy.
+Alice can eat at least $\frac{1}{3}$ of the pizza using an $fB$ strategy.
 \end{lemma}
 
 \begin{proof}
-Choose a cut $C$ minimizing $|R([C,C]_1)|$. Any sB strategy ensures Alice gets at least $|R([C,C]_1)|$.
+Choose a cut $C$ minimizing $\vert R([C, C]_1)\vert$. By adopting any $fB$ strategy, Alice eventually eats at least $\vert R([C, C]_1)\vert$. Indeed, at the end of such a strategy, there exists a cut $C'$ such that the slices eaten by Alice correspond exactly to $R([C', C']_1)$.
 
-Assume $|R([C,C]_1)|<\frac{1}{3}$, hence $|V([C,C]_1)|>\frac{2}{3}$.
+Assume therefore that $\vert R([C, C]_1)\vert < \frac{1}{3}$, and thus $\vert G([C, C]_1)\vert > \frac{2}{3}$.
 
-Let $p$ be a “central” green piece such that from $p$ in at least one direction toward $C$, the total green weight is at least $\frac{1}{2}|V([C,C]_1)|$.
+Let $p$ be the "central" green slice of $G([C, C]_1)$, that is, such that the weight of green slices from $p$ (included) to the cut $C$ in either direction is at least $\frac{1}{2}\,\vert G([C, C]_1)\vert$.
 
-Alice starts with $p$ and then follows Bob. She collects at least
+Alice starts by choosing $p$ and applies the $fB$ strategy. Thus, Alice eats all the green slices from $p$ to $C$ in at least one of the two directions, hence she eats at least
 \[
-\frac{1}{2}\cdot \frac{2}{3} = \frac{1}{3}.
+\frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}
+\]
+of the pizza.
+\end{proof}
+
+\item We consider the following pizza:
+
+\begin{center}
+\begin{tikzpicture}
+\def\radius{2.cm}
+\def\txtradius{1.5cm}
+
+% outer circle
+\draw[thick] (0,0) circle (\radius);
+
+% draw radii for 9 slices
+\foreach \i in {0,...,8} {
+  \draw[thick] (0,0) -- (\i*40:\radius); % 360/9 = 40
+}
+
+% labels
+\node at (20:\txtradius) {0};
+\node at (60:\txtradius) {0};
+\node at (100:\txtradius) {1/3};
+\node at (140:\txtradius) {0};
+\node at (180:\txtradius) {0};
+\node at (220:\txtradius) {1/3};
+\node at (260:\txtradius) {0};
+\node at (300:\txtradius) {0};
+\node at (340:\txtradius) {1/3};
+\end{tikzpicture}
+\end{center}
+
+Suppose Alice starts by taking a slice of weight $0$. Then Bob immediately eats the adjacent $1/3$. Continuing with the strategy of always taking the slice revealed by Alice, Bob eventually (after conceding one $1/3$ to Alice) obtains a second $1/3$.
+
+Conversely, if Alice starts with a slice of weight $1/3$, then Bob can ensure that he eats the two other $1/3$ slices by following the rule:
+\begin{itemize}
+    \item if a $1/3$ slice is available, Bob takes it;
+    \item if a $0$ slice adjacent to a $1/3$ is available, Bob chooses the other one.
+\end{itemize}
+
+\item Here is the Python code used to determine Bob's pizza.  
+Since the denominator of the ratio in the question is $9$, it is reasonable to assume that the total weight of the pizza to be found (before normalization) is $9$.  
+In the code below, the search is therefore restricted to pizzas whose total weight is $9$, with integer slice weights.  
+
+A dynamic programming algorithm is used. On a standard laptop, the execution takes about 50 seconds to find a solution. Finally, note that a proof (without using computer assistance) is possible, but it requires knowing the solution in advance in order to analyze it.
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../4.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../4.py}
+
+The solution is :
+
+\begin{center}
+\begin{tikzpicture}
+\def\radius{2.2cm}
+
+% cercle extérieur
+\draw[thick] (0,0) circle (\radius);
+
+% tracer les rayons pour 9 parts
+\foreach \i in {0,...,14} {
+  \draw[thick] (0,0) -- (\i*24:\radius); % 360/9 = 40
+}
+
+% labels écrits à la main
+\node at (12:1.7) {0};
+\node at (36:1.7) {2/9};
+\node at (60:1.7) {0};
+\node at (84:1.7) {2/9};
+\node at (108:1.7) {0};
+\node at (132:1.7) {0};
+\node at (156:1.7) {1/9};
+\node at (180:1.7) {0};
+\node at (204:1.7) {1/9};
+\node at (228:1.7) {0};
+\node at (252:1.7) {0};
+\node at (276:1.7) {1/9};
+\node at (300:1.7) {0};
+\node at (324:1.7) {2/9};
+\node at (348:1.7) {0};
+\end{tikzpicture}
+\end{center}
+
+\item Let’s consider the case where $n$ is odd and use the notation from the question~\ref{Montrez qu’Alice peut manger au moins le tiers de la pizza en suivant une stratégie où}.
+
+\begin{definition}[Heavy green property]
+\leavevmode
+\begin{itemize}
+    \item $[C_1, C_2]_0$ has the heavy green property if, for every $[C_1, C]_0 \subseteq [C_1, C_2]_0$, one has 
+    \[
+        |G([C_1, C]_{0})| \ge |R([C_1, C]_{0})|.
+    \]
+    \item $[C_1, C_2]_{1}$ has the heavy green property if, for all $[C_1, C]_0, [C_2, C']_0 \subseteq [C_1, C_2]_1$, one has 
+    \[
+        |G([C_2, C']_{0})| \ge |R([C_2, C']_{0})|
+        \quad \text{and} \quad
+        |G([C_1, C]_{0})| \ge |R([C_1, C]_{0})|.
+    \]
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Bob's best response]
+When Alice plays the follow-Bob strategy after an odd interval $[C_1, C_2]_1$ has already been eaten, Bob's behavior amounts to choosing a cut $C$ that splits $[C_1, C_2]_0$ into two even intervals $[C, C_1]_0$ and $[C, C_2]_0$.  
+
+In this case, Alice obtains
+\[
+R([C, C_1]_0) \cup R([C, C_2]_0),
+\]
+and Bob obtains
+\[
+G([C, C_1]_0) \cup G([C, C_2]_0).
+\]
+
+A \emph{best response} of Bob to $[C_1, C_2]_1$ is any cut $C$ that minimizes the quantity
+\[
+\big| R([C, C_1]_0) \cup R([C, C_2]_0) \big|,
+\]
+among all cuts $C$ such that $[C, C_1]_0 \subseteq [C_1, C_2]_0$.  
+
+If $[C_1, C_2]_1$ contains only a single slice, we say that $C$ is a best response to a single slice (brss).  
+In this case, Alice's $fB$ strategy is said to be associated with $C$.
+\end{definition}
+
+\begin{lemma}[Heavy greens]
+Let $C$ be such that $[C, C_1]_0 \subseteq [C_1, C_2]_0$. Then $C$ is a best response to $[C_1, C_2]_1$ if and only if both $[C, C_1]_0$ and $[C, C_2]_0$ satisfy the heavy green property.
+\end{lemma}
+
+\begin{proof}
+A cut $C$ is a best response to $[C_1, C_2]_1$ if and only if for every cut $\widetilde{C}$ with $[C, \widetilde{C}]_0 \subseteq [C_1, C_2]_0$, one has
+\[
+|R([C, C_1]_0) \cup R([C, C_2]_0)|
+\le
+|R([\widetilde{C}, C_1]_0) \cup R([\widetilde{C}, C_2]_0)|.
+\]
+
+Since
+\begin{align*}
+R([C, \widetilde{C}]_0) &\subseteq R([C, C_1]_0) \cup R([C, C_2]_0), \\
+G([C, \widetilde{C}]_0) &\subseteq R([\widetilde{C}, C_1]_0) \cup R([\widetilde{C}, C_2]_0), \\
+(R([C, C_1]_0) \cup R([C, C_2]_0)) \setminus R([C, \widetilde{C}]_0)
+&=
+(R([\widetilde{C}, C_1]_0) \cup R([\widetilde{C}, C_2]_0)) \setminus G([C, \widetilde{C}]_0),
+\end{align*}
+the above inequality is equivalent to
+\[
+|G([C, \widetilde{C}]_0)| \ge |R([C, \widetilde{C}]_0)|,
+\]
+which is precisely the heavy green property for $[C, C_1]_0$ if $[C, \widetilde{C}]_0 \subseteq [C, C_1]_0$, and for $[C, C_2]_0$ otherwise.
+\end{proof}
+
+\begin{definition}[Easy and hard pizzas]
+A pizza is said to be easy if Alice has an $fB$ strategy that guarantees her at least half of the pizza.  
+Otherwise, the pizza is said to be hard.
+\end{definition}
+
+\begin{lemma}[Easy pizzas]
+If two adjacent cuts $C$ and $C'$ are each best responses to a single slice (brss), then the pizza is easy.
+\end{lemma}
+
+\begin{proof}
+Alice can guarantee
+\[
+\max\bigl( |R([C, C]_{1})|, \, |R([C', C']_{1})| \bigr)
+\]
+by choosing the better of the two $fB$ strategies associated with $C$ and $C'$.
+
+Let $p$ be the slice between $C$ and $C'$.  
+Since 
+\[
+R([C', C']_{1}) \;=\; G([C, C]_{1}) \cup \{p\},
+\]
+it follows that 
+\[
+R([C, C]_{1}) \cup R([C', C']_{1})
+\]
+covers the entire pizza.  
+In particular, one of the two covers at least half of the pizza.
+\end{proof}
+
+\begin{theorem}[Hard pizzas]
+If a pizza is hard and  
+\[
+C_1 \in \arg\min_{C} \, |R([C, C]_{1})|,
+\]
+then there exist two brss cuts $C_2$ and $C_3$ that partition the pizza into three disjoint odd intervals
+\[
+[C_1, C_2]_{1}, \quad [C_1, C_3]_{1}, \quad [C_2, C_3]_{1},
+\]
+each satisfying the heavy green property.
+\end{theorem}
+
+\begin{proof}
+For a cut $C$, let $A(C)$ denote the set of single slices for which $C$ is a best response.
+
+\begin{itemize}
+    \item Choose $C_2 \in \arg\max_{\text{brss } C} |R([C, C]_{1})|$ so as to maximize $|A(C_2) \setminus A(C_1)|$.
+    \item Choose $C_3$ as a best response to the slice $\hat{p} \in G([C_1,C_2]_{1})$ closest to $C_2$.
+\end{itemize}
+
+The canonical colorings of $[C_1,C_1]_{1}$ and $[C_2,C_2]_{1}$ coincide on $[C_1,C_2]_{1}$ and are reversed on $[C_2,C_1]_{0}$. Thus, if $C_2$ is a best response to a slice $p \in [C_1,C_2]_{1}$, then $C_1$ is as well. In other words:
+\[
+A(C_2) \setminus A(C_1) \subseteq R([C_2, C_1]_{0}).
+\]
+
+Let $\widetilde{p}$ be the last slice of $A(C_2) \setminus A(C_1)$ when traversing $[C_2,C_1]_{0}$ starting from $C_2$.  
+The slices $\hat{p}$ and $\widetilde{p}$, together with the cut $C_2$, divide the pizza into three intervals, one of which reduces to a single slice.
+
+\textbf{Claim.} The cut $C_3$ lies in the interval between $C_2$ and $\widetilde{p}$ that does not contain $\hat{p}$.
+
+\begin{proof}[Proof of the claim]
+If $C_3$ lies in the interval between $\hat{p}$ and $C_2$ that does not contain $\widetilde{p}$, 
+then $C_3$ and $C_2$ are adjacent, and the pizza is easy by the lemma on easy pizzas, a contradiction.
+
+Suppose now that $C_3$ lies in the interval between $\hat{p}$ and $\widetilde{p}$ that does not contain $C_2$.  
+Since $C_3$ is a best response to $\hat{p}$, we have $\hat{p} \in [C_3,C_2]_{0}$ (because $\hat{p} \in G([C_2,C_2]_1)$), hence $\widetilde{p} \in [C_3,C_2]_{1}$ and
+\[
+A(C_2) \setminus A(C_1) \subseteq R([C_3,C_2]_{1}) \subseteq R([C_3,C_3]_{1}).
+\]
+This means that $C_3$ is a valid response of Bob to all slices in $A(C_2)\setminus A(C_1)$.  
+
+Since $C_2$ is a best response to all slices in $A(C_2)\setminus A(C_1)$, we have
+\[
+|R([C_2,C_2]_{1})| \leq |R([C_3,C_3]_{1})|.
+\]
+But since $C_3$ is also a brss and $C_2$ maximizes $|R([C_2,C_2]_{1})|$ among all brss, equality holds. Hence $C_3$ is a best response to all slices in $A(C_2)\setminus A(C_1)$ and also to $\hat{p} \notin A(C_2)\setminus A(C_1)$, contradicting the choice rule for $C_2$.
+\end{proof}
+
+By the claim, $C_3$ lies in $[C_2,C_1]_{0}$. Since $\hat{p} \in R([C_3,C_3]_{1})$, the cut $C_3$ splits $[C_1,C_2]_{0}$ into two odd intervals, yielding a partition into three odd intervals
+\[
+[C_1,C_2]_{1}, \quad [C_1,C_3]_{1}, \quad [C_2,C_3]_{1}.
+\]
+
+We now consider the canonical coloring of each of these intervals. Each $C_i$ is a best response to a green slice in the opposite interval:
+\begin{itemize}
+    \item $C_1$ is a best response to all slices in $R([C_1,C_1]_1)\supseteq G([C_2,C_3]_1)\neq \emptyset$, otherwise the pizza would be easy by the lemma on easy pizzas,
+    \item $C_2$ is a best response to $\widetilde p \in G([C_1,C_3]_1)$,
+    \item $C_3$ is a best response to $\hat{p}\in G([C_1,C_2]_1)$.
+\end{itemize}
+
+By the heavy greens lemma, each interval satisfies the heavy green property.  
+For each interval, we apply the lemma twice: once with each endpoint, where the endpoint plays the role of the cut $C$, and the green slice in the opposite interval plays the role of the odd interval in the lemma.  
+This yields the two required conditions, establishing the heavy green property for each odd interval.
+\end{proof}
+
+\begin{notation}[Partial pizza]
+We consider the odd interval $[C_2, C_3]_{1}$ as an independent pizza, obtained by removing the two other intervals and gluing together the cuts $C_2$ and $C_3$.  
+
+The resulting pizza is called the \emph{partial pizza}, and the cut obtained from the gluing is denoted $C_{2,3}$.
+
+Since $[C_2, C_3]_{1}$ satisfies the heavy green property, the glued cut $C_{2,3}$ of the partial pizza belongs to
+\[
+\arg\min_{C} |R([C, C]_{1})|
+\]
+(where the $\arg\min$ is taken over the cuts of the partial pizza).
+\end{notation}
+
+\begin{notation}
+For $i \in \{1,2,3\}$, let $R_i$ denote the set of red slices in the odd interval 
+opposite to $C_i$, and let $r_i$ be their total weight, for example 
+$r_2 = |R_2| = |R([C_1, C_3]_1)|$.  
+
+Similarly, let $G_i$ denote the set of green slices in the odd interval opposite to $C_i$, 
+and let $g_i$ be their total weight, for example 
+$g_1 = |G_1| = |G([C_2, C_3]_1)|$.  
+
+Suppose Alice plays an $fB$ strategy associated with a cut $C \in \{C_1, C_2, C_3\}$.  
+Then Alice obtains at least $|R([C, C]_1)|$, which can be expressed in terms of the $r_i$ and $g_i$ as in the following table:
+
+\[
+\begin{array}{|c|c|c|}
+\hline
+\text{Cut} & \text{Alice's gain} & \text{Bob's gain} \\
+\hline
+C_1 & g_1 + r_2 + r_3 & r_1 + g_2 + g_3 \\
+C_2 & r_1 + g_2 + r_3 & g_1 + r_2 + g_3 \\
+C_3 & r_1 + r_2 + g_3 & g_1 + g_2 + r_3 \\
+\hline
+\end{array}
+\]
+
+By definition of $C_1$ (resp. $C_2$), the gain $g_1 + r_2 + r_3$ (resp. $r_1 + g_2 + r_3$) 
+is the smallest (resp. the largest) among the three possible gains for Alice.  
+Thus,
+\[
+g_1 + r_2 + r_3 \;\le\; r_1 + r_2 + g_3 \;\le\; r_1 + g_2 + r_3.
+\]
+
+On the other hand, since the pizza is hard, each of Alice’s gains in the table is 
+strictly less than $\tfrac{1}{2}$, and therefore strictly less than Bob’s gain.  
+By summing each pair of inequalities obtained in this way, we deduce that for all 
+$i \in \{1,2,3\}$, one has $g_i > r_i$.  
+
+We denote by $p_i \in G_i$ the “central” slice such that the total weight of all green slices from $p_i$ (included), in each direction until reaching a cut in $\{C_1, C_2, C_3\}$, is at least $\frac{g_i}{2}$.
+\end{notation}
+
+\begin{definition}[Modified $fB$ strategy, $fBm$]
+For $i \in \{1,2,3\}$, the $i$-th $fBm$ strategy, denoted $\mathrm{fBm}_i$, is defined as follows:
+\begin{enumerate}
+    \item Alice starts by eating $p_i \in G_i$.
+    \item As long as Bob’s moves reveal slices in $G_i$, Alice takes them as well, i.e., she follows Bob.
+    \item When Bob’s move reveals the first red slice from one of the other two odd intervals, Alice makes a single move where she does not follow Bob, by taking a slice in $R_i$.
+    \item From that point on, Alice follows Bob until the end of the game.
+\end{enumerate}
+
+Thus, an $fBm$ strategy contains exactly one move where Alice does not follow Bob. After this special move, an odd interval $[C, C_j]_1 \subseteq [C_i, C_j]_1$ with $C_i \neq C_j \in \{C_1, C_2, C_3\}$ is completely eaten. Alice then follows Bob after this interval has been consumed.
+
+According to the following lemma, either $C_i$ or $C_j$ is a best response to any odd interval $[C, C_j]_1 \subseteq [C_i, C_j]_1$.  
+In the worst case, Alice therefore obtains either $r_i + g_j$ or $g_i + r_j$ outside of $[C_i, C_j]_1$.  
+The smaller of these two quantities can thus be considered as Alice’s guaranteed gain.  
+
+Combining this with the definition of the central slice $p_i$, we obtain the following guaranteed gains for the $fBm$ strategies:
+
+\[
+\begin{array}{|c|c|}
+\hline
+\text{Strategy } fBm & \text{Guaranteed gain for Alice} \\
+\hline
+\mathrm{fBm}_1 & \frac{g_1}{2} + g_2 + r_3 \\
+\mathrm{fBm}_2 & g_1 + \frac{g_2}{2} + r_3 \\
+\mathrm{fBm}_3 & g_1 + r_2 + \frac{g_3}{2} \\
+\hline
+\end{array}
+\]
+\end{definition}
+
+\begin{lemma}[$fBm$ lemma]
+For a hard pizza, let $C_i, C_j \in \{C_1, C_2, C_3\}$ be two distinct cuts, and let $C$ be such that
+\[
+[C, C_j]_1 \subseteq [C_i, C_j]_1.
+\]
+Then $C_i$ or $C_j$ is a best response to $[C, C_j]_1$.
+\end{lemma}
+
+\begin{proof}
+Suppose that there exists a cut $\widetilde{C} \notin \{C_i, C_j\}$ which is a best response to $[C, C_j]_1$. Since we have
+\[
+[\widetilde C, C_j]_0 \subseteq [C, C_j]_0,
+\]
+we also obtain
+\[
+[\widetilde C, C_i]_0 \subseteq [C, C_j]_0.
+\]
+
+Thus, either $[\widetilde C, C_i]_0$ or $[\widetilde C, C_j]_0$ is entirely contained in one of the three intervals of the partition.  
+By the Hard Pizzas Theorem, each interval in the partition satisfies the heavy green property.  
+We deduce that, for $k = i$ or $k = j$, one has
+\[
+|G([C_k, \widetilde{C}]_0)| \ge |R([C_k, \widetilde{C}]_0)|.
+\]
+
+Since $\widetilde{C}$ is a best response, the heavy green lemma implies
+\[
+|G([\widetilde C, C_k]_0)| \ge |R([\widetilde C, C_k]_0)|,
+\]
+i.e.
+\[
+|G([C_k, \widetilde{C}]_0)| = |R([C_k, \widetilde{C}]_0)|.
+\]
+
+Thus,
+\[
+|R([\widetilde C, C]_0) \cup R([\widetilde C, C_j]_0)|
+=
+|R([C_k, C]_0) \cup R([C_k, C_j]_0)|.
+\]
+
+This shows that $C_k \in \{C_i, C_j\}$ is also a best response to $[C, C_j]_1$.
+\end{proof}
+
+\begin{lemma}[Partial pizza lemma]
+Consider a pizza with an odd number of slices (not necessarily hard), and an intermediate state of the game in which the even interval $[C,C']_{0}$ has been eaten, where
+\[
+C \in \arg\min_C |R([C, C]_{1})|.
+\]
+Let $p$ and $p'$ be the slices adjacent to $C$ and $C'$, respectively, but not included in $[C,C']_{0}$. Then, if Alice chooses $p'$ and then follows Bob, she obtains at least as much as if she chooses $p$ and then plays optimally.
+\end{lemma}
+
+\begin{proof}
+Suppose Alice chooses $p'$ and then follows Bob. Since $C \in \arg\min_C |R([C, C]_{1})|$, the odd interval $[C,C]_{1}$ satisfies the heavy green property.  
+
+By the heavy green lemma, $C$ is a best response to the interval $[C,C']_{0} \cup \{p'\}$.  
+Thus, in the worst case, Alice obtains the red slices $R([C,C']_{1})$ and Bob obtains the green slices $G([C,C']_{1})$.
+
+On the other hand, if Alice chooses $p$ and then plays optimally, Bob can enforce the same distribution by simply following Alice until the entire pizza is eaten.  
+
+Therefore, choosing $p'$ and following Bob can never yield a worse outcome for Alice.
+\end{proof}
+
+\begin{definition}[Good strategy for the partial pizza]
+We say that a strategy for the partial pizza is \emph{good} if, at the moment when $C_{2,3}$ is revealed, it already instructs Alice to follow Bob (in the partial pizza) until the end of the game. (Of course, in the context of the full pizza, Alice cannot directly apply this instruction.)
+
+A good strategy is said to be \emph{connected to the full pizza} if the following conditions hold:
+\begin{enumerate}
+    \item Alice starts in $[C_2,C_3]_{1}$ as if it were the partial pizza, and applies the good strategy there as long as neither $C_2$ nor $C_3$ is revealed.
+    \item If Bob reveals $C_2$ or $C_3$ (which corresponds to $C_{2,3}$ in the partial pizza), then Alice plays according to the first variant of the partial pizza lemma rather than the second.
+    \item Whenever Bob chooses a slice outside $[C_2,C_3]_{1}$, Alice follows Bob.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}
+A good strategy connected to the full pizza guarantees Alice at least the gain guaranteed by this strategy in the partial pizza, plus $r_2 + g_3$.
+\end{lemma}
+
+\begin{proof}
+Since the strategy in the partial pizza is good, the partial pizza lemma ensures that within $[C_2,C_3]_{1}$, Alice obtains at least the gain guaranteed by this strategy for the partial pizza.
+
+Indeed, as long as the cut $C_{2,3}$ is not revealed, the game takes place entirely inside the partial pizza and Alice follows her strategy. When $C_{2,3}$ is eventually revealed, she applies the first variant of the lemma, which guarantees her a result at least as good as what she would have obtained using her partial-pizza strategy.
+
+Outside $[C_2,C_3]_{1}$, Alice follows Bob after an odd interval $[C,C_2]_{1} \subseteq [C_2,C_3]_{1}$ or $[C,C_3]_{1} \subseteq [C_2,C_3]_{1}$ has been eaten. By the $fBm$ lemma, a best response is then given either by $C_2$ or by $C_3$.  
+
+Thus, in the worst case, Alice obtains either $r_2 + g_3$ or $g_2 + r_3$ outside $[C_2,C_3]_{1}$. Moreover,
+\[
+r_2 + g_3 \leq g_2 + r_3.
 \]
 \end{proof}
 
-\item We consider the following configuration (details omitted here in the statement). One shows that if Alice always follows Bob after her first move, then Bob can force outcomes showing that Alice cannot do better than $\frac{1}{3}$. Hence the strategy is optimal.
 
-\item A specific construction shows that Bob can force a structure where he secures at least $\frac{5}{9}$ of the pizza using optimal play, by controlling the distribution of weights and forcing cyclic advantage patterns.
+\begin{theorem}
+Alice can eat at least $4/9$ of any pizza.
+\end{theorem}
 
-\item We now prove that Alice can always guarantee at least $\frac{4}{9}$ of the pizza.
+\begin{proof}
+We first consider the partial pizza and distinguish two cases.
 
-We consider two cases.
+\textbf{Case 1. The partial pizza is easy.} \\
+By definition, there exists an $fB$ strategy for the partial pizza guaranteeing Alice at least half of its total weight. Every $fB$ strategy is a good strategy and can therefore be connected to the full pizza.
 
-\textbf{Case 1: the partial pizza is easy.} Alice can use an sB strategy guaranteeing at least half of the partial structure. Combining three strategies (standard sB, modified sBm, and connected strategy), an averaging argument shows that at least one guarantees at least $\frac{4}{9}$ of the full pizza.
+We consider three strategies for Alice on the full pizza:
+\begin{enumerate}
+    \item The $fB$ strategy associated with $C_2$, which guarantees at least $r_1 + g_2 + r_3$,
+    \item The $fBm$ strategy, denoted $\mathrm{fBm}_2$, which guarantees at least $g_1 + \frac{g_2}{2} + r_3$,
+    \item The $fB$ strategy connected to the full pizza, which guarantees at least $\frac{g_1 + r_1}{2} + r_2 + g_3$ (by the previous lemma).
+\end{enumerate}
 
-\textbf{Case 2: the partial pizza is hard.} Using a tripartition theorem and “heavy green” structures, one constructs four strategies and combines their guarantees via a weighted averaging argument, yielding:
+The $4/9$ ratio follows by computing a suitable convex combination of these strategies (so at least one of them ensures Alice an average gain of $4/9$):
+\begin{align*}
+&\frac{3}{9}(r_1+g_2+r_3)
++ \frac{2}{9}\left(g_1+\frac{g_2}{2}+r_3\right)
++ \frac{4}{9}\left(\frac{g_1+r_1}{2}+r_2+g_3\right) \\
+&\ge \frac{4}{9}(r_1+g_1+r_2+g_2+r_3+g_3).
+\end{align*}
+
+\textbf{Case 2. The partial pizza is hard.} \\
+By the Hard Pizzas Theorem, the partial pizza can be partitioned using the cut $C'_1 \triangleq C_{2,3}$ and two other best responses $C'_2$ and $C'_3$, forming three disjoint odd intervals satisfying the heavy green property.
+
+We use the usual shorthand notation for total red and green weights in these intervals, e.g.
+$r'_1 = |R([C'_2,C'_3]_1)|$ and $g'_2 = |G([C'_1,C'_3]_1)|$.
+
+The $fB$ strategy for the partial pizza associated with $C'_2$, as well as the $\mathrm{fBm}_1$ strategy for the partial pizza, are good strategies and can be connected to the full pizza. We consider four strategies for Alice on the full pizza:
+\begin{enumerate}
+    \item The $fB$ strategy associated with $C_2$, giving at least $r_1 + g_2 + r_3$,
+    \item The $\mathrm{fBm}_2$ strategy, giving at least $g_1 + \frac{g_2}{2} + r_3$,
+    \item The $fB$ strategy associated with $C'_2$ connected to the full pizza, giving at least $r'_1 + g'_2 + r'_3 + r_2 + g_3$ (previous lemma),
+    \item The $\mathrm{fBm}_1$ strategy connected to the full pizza, giving at least $\frac{g'_1}{2} + g'_2 + r'_3 + r_2 + g_3$ (previous lemma).
+\end{enumerate}
+
+Thus,
+\begin{align*}
+&\frac{3}{9}(r_1 + g_2 + r_3)
++ \frac{2}{9}\left(g_1 + \tfrac{g_2}{2} + r_3\right)
++ \frac{2}{9}\left(r'_1 + g'_2 + r'_3 + r_2 + g_3\right)
++ \frac{2}{9}\left(\tfrac{g'_1}{2} + g'_2 + r'_3 + r_2 + g_3\right) \\
+&\ge
+\frac{3}{9}(g_2+r_3+r_1)
++ \frac{2}{9}\left(\tfrac{g_2}{2}+r_3+g_1\right)
++ \frac{2}{9}(r_2+g_3+g_1)
++ \frac{2}{9}(r_2+g_3+\tfrac{r_1}{2}) \\
+&\ge \frac{4}{9}(r_1+g_1+r_2+g_2+r_3+g_3),
+\end{align*}
+using
 \[
-\frac{4}{9}\cdot (\text{total pizza}) \le \text{Alice’s guaranteed gain}.
+g'_2+r'_3 \ge r'_2+g'_3,
+\quad
+r_1 = g'_1 + r'_2 + r'_3,
+\quad
+g_1 = r'_1 + g'_2 + g'_3.
 \]
+\end{proof}
 
-Thus Alice can always eat at least $\frac{4}{9}$.
+
+
+
+
+
 \end{enumerate}
 
 \subsection*{Notes and references}
