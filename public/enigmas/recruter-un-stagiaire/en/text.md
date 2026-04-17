@@ -15,7 +15,7 @@ The list of interviews contains $n \geq 2$ rounds (the company knows the value o
 
 1. 🌶️${}^{\color{red}1.6}$💻${}^{\color{blue}0.9}$ Can we design a strategy that guarantees the company will recruit, with probability at least $1/e,$ the student with the best score among the $n$?
 
-2. 🌶️${}^{\color{red}1.0}$ The company has consulted past records and now knows the score distribution of students at the university.  
+2. 🌶️${}^{\color{red}1.4}$ The company has consulted past records and now knows the score distribution of students at the university.  
 Moreover, the university has followed a special protocol when generating the interview list, designed to avoid selecting an excellent candidate too early at the expense of intermediate profiles: the student at position $i$ is drawn uniformly from those whose score lies in the interval $[a_i, b_i],$ where $(a_i)$ is decreasing and $(b_i)$ is increasing. These sequences are known to the company.  
 Show that the company can adopt a strategy such that the expected score of the selected student is at least half the expected score of the best among the $n$ students. Can we do better?
 

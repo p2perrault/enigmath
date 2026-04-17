@@ -1,6 +1,6 @@
 %probability
 %optimization
-\mysection{Hiring an Intern}{Enigmath}{January 7, 2026}
+\mysection{Hiring an intern}{Enigmath}{January 7, 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
@@ -17,7 +17,7 @@ The list of interviews contains $n \geq 2$ rounds (the company knows the value o
 \textbf{Questions}:
 \begin{enumerate}
 \item\indicators{1.6}{0.9} Can we design a strategy that guarantees the company will recruit, with probability at least $1/e$, the student with the best score among the $n$?
-\item\indicators{1.0}{0} The company has consulted past records and now knows the score distribution of students at the university.  
+\item\indicators{1.4}{0} The company has consulted past records and now knows the score distribution of students at the university.  
 Moreover, the university has followed a special protocol when generating the interview list, designed to avoid selecting an excellent candidate too early at the expense of intermediate profiles: the student at position \(i\) is drawn uniformly from those whose score lies in the interval $[a_i, b_i]$, where $(a_i)$ is decreasing and $(b_i)$ is increasing. These sequences are known to the company.  
 Show that the company can adopt a strategy such that the expected score of the selected student is at least half the expected score of the best among the $n$ students. Can we do better?
 \item\indicators{2.2}{0} Suppose the company can now freely reorder the sequence of interviews before they begin. Applying the optimal strategy afterward, what order should be chosen to maximize the expected score of the selected student?
@@ -26,76 +26,217 @@ Show that the company can adopt a strategy such that the expected score of the s
 \subsection*{Solution}
 \begin{enumerate}
 \item \label{Can we design a strategy that guarantees}
-We first order the students' scores (breaking ties randomly). The probability of selecting the best student is bounded below by the probability of selecting the student ranked first in this ordering. Hence, we may assume the best student is unique and uniformly distributed among positions $1$ to $n$.
+We first order the students’ scores (breaking ties uniformly at random). The probability of selecting the best student is bounded below by the probability of selecting the student ranked first in this order. Hence, we may assume that the best student is unique and uniformly distributed among the positions \(1\) to \(n\).
 
-We fix a threshold $r$, with $1 \leq r \leq n$. We observe and reject the first $r-1$ students. Let $M$ be the best among these first $r-1$ students. From student $r$ onward, we select the first student better than $M$.  
-When the best student is at position $k$, the strategy succeeds only if:
+Fix a threshold \(r\), with \(1 \leq r \leq n\). We observe and reject the first \(r-1\) students. Let \(M\) be the best among these first \(r-1\) students. Starting from student \(r\), we select the first student who is better than \(M\).
+
+When the best student is at position \(k\), the strategy selects them only if the following two conditions hold:
 \begin{itemize}
-    \item $k \geq r$ (it appears after the observation phase),
-    \item the best among the first $k-1$ students lies within the first $r-1$.
+    \item \(k \geq r\) (they appear after the observation phase),
+    \item the best among the first \(k-1\) students lies within the first \(r-1\) students.
 \end{itemize}
 
-The probability that the best among the first $k-1$ students lies in the first $r-1$ is $\frac{r-1}{k-1}$. Hence, the success probability is
-\(
+The probability that the best among the first \(k-1\) students lies in the first \(r-1\) positions is \(\frac{r-1}{k-1}\). Hence, the probability that the strategy selects the best student is
+\[
 \sum_{k=r}^n \frac{1}{n} \cdot \frac{r-1}{k-1}.
-\)
+\]
 
-We now show this is at least $\frac{1}{e}$. For $n \geq 7$, we consider $r \geq \frac{n}{e} + 1$. Using the trapezoidal method, we obtain the lower bound
-\(
-f(r)\triangleq~\frac{r-1}{n} \left( \log\left(\frac{n-1}{r-2}\right)+\frac{1}{2}\left( \frac{1}{n-1} - \frac{1}{r-2}\right)\right).
-\)
+We now show that this probability is bounded below by \(\frac{1}{e}\). We assume that \(n \geq 7\), while the remaining cases can be checked numerically. We consider values of \(r\) such that \(r \geq \frac{n}{e} + 1\).
 
-Moreover, $f$ is concave:
+By the trapezoidal method, the probability is bounded below by
+\[
+f(r)\triangleq \frac{r-1}{n} \left( \log\left(\frac{n-1}{r-2}\right)
++ \frac{1}{2}\left( \frac{1}{n-1} - \frac{1}{r-2}\right)\right),
+\]
+since
+\[
+\log\left(\frac{n-1}{r-2}\right)
+= \int_{r-2}^{n-1} \frac{1}{t}\,dt
+\le \sum_{k=r-1}^{n-1} \frac{1}{2}\left(\frac{1}{k-1}+\frac{1}{k}\right).
+\]
+
+Moreover, \(f\) is concave, since
 \begin{align*}
-f'(r)&=\frac{1}{2n} \left(
+f'(r) &= \frac{1}{2n} \left(
 \frac{1}{n - 1}
 - \frac{1}{r - 2}
 - \frac{(r - 1)(2r - 5)}{(r - 2)^2}
 + 2 \log\left( \frac{n - 1}{r - 2} \right)
-\right)\\
-f''(r)&=- \frac{r^2 - 5r + 7}{n (r - 2)^3} \leq 0.
+\right),\\[4pt]
+f''(r) &= - \frac{r^2 - 5r + 7}{n (r - 2)^3} \leq 0.
 \end{align*}
 
-Hence the minimum is attained at the endpoints, and one shows that $f(r) \geq \frac{1}{e}$ for $r=\lceil \frac{n}{e} + 1 \rceil$.
+For \(\alpha \in [0,1]\), we thus have
+\[
+f\!\left(\frac{n}{e} + 1 + \alpha\right)
+\geq \min\!\left(f\!\left(\frac{n}{e} + 1\right),
+f\!\left(\frac{n}{e} + 2\right)\right).
+\]
+
+We now lower bound \(f\!\left(\frac{n}{e} + 2\right)\). We obtain
+\[
+f\!\left(\frac{n}{e} + 2\right)\geq P\!\left(\frac{1}{n}\right)
+\triangleq \left(\frac{1}{e}+\frac{1}{n}\right)
+\left(1-\frac{{\frac{7 + (8-e)e}{2(7 + e)}}}{n}
++\frac{1}{2}\left(\frac{1}{n}-\frac{e}{n}\right)\right).
+\]
+
+The polynomial
+\[
+P(X)-\frac{1}{e}=\frac{e}{7 + e} X (1 - 7X)
+\]
+has degree \(2\), negative leading coefficient, and roots \(0\) and \(\frac{1}{7}\). Hence \(P(1/n)\geq \frac{1}{e}\).
+
+On the other hand,
+\[
+f(r)=\frac{r-1}{n}\int_{r-2}^{n-1}\left(\frac{1}{t} - \frac{1}{2t^2}\right)\,dt
+\geq \frac{r-1}{n}\int_{r-2}^{n-1}\frac{1}{t+1}\,dt
+= -\frac{r-1}{n}\log\left(\frac{r-1}{n}\right),
+\]
+where we used \(t \geq r-2 \geq 1\).
+
+Thus, for \(r = \frac{n}{e} + 1\), we have \(f(r)\geq \frac{1}{e}\). In conclusion,
+\[
+f\!\left(\frac{n}{e} + 1 + \alpha\right) \geq \frac{1}{e}
+\quad \text{for all } \alpha \in [0,1].
+\]
+
+It suffices to choose
+\[
+r=\left\lceil \frac{n}{e} + 1 \right\rceil
+\]
+to guarantee a strategy whose success probability is at least \(\frac{1}{e}\).
 
 \item \label{The company now knows the distribution of scores}
-We consider the strategy that accepts the first score $X_i$ such that $X_i \geq \tau$. Let $r$ be the index of the first such score and define $p=\mathbb{P}[\max_i X_i > \tau]$.
-
-If $x \leq \tau$, then $\mathbb{P}[X_r > x]=p$. Otherwise,
+We consider the strategy that accepts the first score \(X_i\) such that \(X_i \geq \tau\). Let \(r\) be the index of this first accepted score and define
 \[
-\mathbb{P}[X_r > x] \geq (1-p)\mathbb{P}[\max_i X_i > x].
+p \triangleq \mathbb{P}\!\left[\max_i X_i > \tau \right].
 \]
 
-Thus,
+If \(x \leq \tau\), then
 \[
-\mathbb{E}[X_r] \geq p\tau + (1-p)\left(\mathbb{E}[\max_i X_i]-\tau\right).
+\mathbb{P}\!\left[X_r > x \right] = p.
 \]
 
-Choosing $\tau$ as the median of $\max_i X_i$ gives $p=\frac{1}{2}$ and therefore
+Otherwise, if \(x > \tau\), we have
 \[
-\mathbb{E}[X_r] \geq \frac{1}{2}\mathbb{E}[\max_i X_i].
+\mathbb{P}\!\left[X_r > x \right]
+= \sum_{i=1}^n \mathbb{P}\!\left[X_i > x \right]
+\prod_{j=1}^{i-1} \mathbb{P}\!\left[X_j \leq \tau \right]
+\geq \sum_{i=1}^n \mathbb{P}\!\left[X_i > x \right](1-p)
+\geq (1-p)\,\mathbb{P}\!\left[\max_i X_i > x \right].
 \]
 
-The constant $\frac{1}{2}$ is optimal.
+Hence,
+\begin{align*}
+\mathbb{E}[X_r]
+&= \int_0^{\infty} \mathbb{P}\!\left[X_r > x \right] \, dx \\
+&\geq p\tau + \int_\tau^\infty \mathbb{P}\!\left[\max_i X_i > x \right](1-p)\,dx \\
+&\geq p\tau + (1-p)\bigl(\mathbb{E}[\max_i X_i] - \tau\bigr),
+\end{align*}
+where we used
+\[
+\mathbb{E}[\max_i X_i]
+= \int_0^\infty \mathbb{P}\!\left[\max_i X_i > x \right] dx
+\leq \tau + \int_\tau^\infty \mathbb{P}\!\left[\max_i X_i > x \right] dx.
+\]
+
+Choosing \( \tau \) as the median of the distribution of \( \max_i X_i \), we obtain \( p = \tfrac{1}{2} \), and therefore
+\[
+\mathbb{E}[X_r] \geq \frac{1}{2}\,\mathbb{E}\!\left[\max_i X_i \right].
+\]
+
+Another possible choice is
+\[
+\tau = \frac{1}{2}\,\mathbb{E}\!\left[\max_i X_i \right].
+\]
+
+The constant \( \frac{1}{2} \) is optimal. Indeed, let \( \varepsilon > 0 \) and consider the following distribution:
+\[
+X =
+\begin{cases}
+0 & \text{with probability } (1 - \varepsilon)^2, \\
+\varepsilon & \text{with probability } \varepsilon, \\
+1 & \text{with probability } (1 - \varepsilon)\varepsilon.
+\end{cases}
+\]
+
+Now take \(n = 2\), with \(a_1 = b_1 = \varepsilon\) and \(a_2 = 0\), \(b_2 = 1\). Then
+\[
+X_1 = \mathbb{E}[X_2] = \varepsilon.
+\]
+Thus, regardless of the strategy used, the expected score of the selected student is always \(\varepsilon\), whereas
+\[
+\mathbb{E}[\max(X_1, X_2)] = \varepsilon\bigl(1 + (1 - \varepsilon)^2\bigr).
+\]
+
+The ratio is therefore
+\[
+\frac{1}{1 + (1 - \varepsilon)^2} \xrightarrow[\varepsilon \to 0]{} \frac{1}{2}.
+\]
 
 \item \label{The company can reorder interviews}
-Let $V(X_1,\dots,X_n)$ be the optimal expected score. By dynamic programming:
+We consider \(V(X_1,\dots,X_n)\) as the expected score of the optimal (online) strategy. By dynamic programming, we have the recurrence
 \[
-V(X_1,\dots,X_n)=\mathbb{E}[\max(X_1, V(X_2,\dots,X_n))].
+V(X_1, \dots, X_n)
+= \mathbb{E}\!\left[\max\!\bigl(X_1, V(X_2, \dots, X_n)\bigr)\right].
 \]
 
-We show that the optimal order is the reverse order $X_n,\dots,X_1$. Since any permutation is a composition of adjacent swaps, it suffices to show that swapping improves or preserves value.
-
-We define a relation $Y \succ Z$ if
+We aim to show that the optimal order is the reverse order, namely \(X_n, \dots, X_1\). Since any permutation can be written as a composition of adjacent transpositions, it suffices to prove that
 \[
-V(Y,Z,c) \geq V(Z,Y,c)\quad \forall c.
+V(X_{k_1}, \dots, X_{k_n})
+\geq 
+V(X_{k_1}, \dots, X_{k_{j-1}}, X_{k_{j+1}}, X_{k_j}, X_{k_{j+2}}, \dots, X_{k_n}),
 \]
-
-If two variables have disjoint supports, then $Y \succ Z$. Stability under mixtures implies that larger intervals dominate smaller ones. Using the nested interval structure, one shows that
+for some \(j\) such that \(k_j \geq k_{j+1}\). By the dynamic programming formula, this reduces to showing that
 \[
-X_{k_j} \succ X_{k_{j+1}},
+V(X_{k_j}, X_{k_{j+1}}, c) \geq V(X_{k_{j+1}}, X_{k_j}, c),
 \]
-hence sorting in reverse order is optimal.
+where \(c = V(X_{k_{j+2}}, \dots, X_{k_n})\).
+
+\begin{definition}
+Two random variables \(Y\) and \(Z\) satisfy the relation \(Y \succ Z\) if, for all \(c \in [0,1]\),
+\[
+V(Y, Z, c) \geq V(Z, Y, c).
+\]
+\end{definition}
+
+\begin{remark}
+If \(Y\) and \(Z\) are random variables with disjoint supports, then \(Y \succ Z\).
+\end{remark}
+
+\begin{lemma}
+Let \(Y, Y'\), and \(Z\) be random variables such that \(Y \succ Z\) and \(Y' \succ Z\). Then any random variable \(M(Y,Y')\) defined as a mixture of \(Y\) and \(Y'\), i.e.
+\[
+M(Y,Y') \sim B Y + (1 - B) Y',
+\quad \text{where } B \text{ is a Bernoulli variable independent of } Y, Y',
+\]
+also satisfies \(M(Y,Y') \succ Z\).
+\end{lemma}
+
+\begin{proof}
+Let \(\lambda \triangleq \mathbb{E}[B]\). The function \(V(Z,\cdot)=\mathbb{E}[\max(Z,\cdot)]\) is convex, hence
+\[
+\begin{aligned}
+V(Z, M(Y,Y'), c)
+&= V\!\bigl(Z, V(M(Y,Y'), c)\bigr) \\
+&= V\!\bigl(Z, \lambda V(Y,c) + (1-\lambda)V(Y',c)\bigr) \\
+&\leq \lambda V(Z, V(Y,c)) + (1-\lambda)V(Z, V(Y',c)) \\
+&= \lambda V(Z,Y,c) + (1-\lambda)V(Z,Y',c) \\
+&\leq \lambda V(Y,Z,c) + (1-\lambda)V(Y',Z,c) \\
+&= V(M(Y,Y'), Z, c).
+\end{aligned}
+\]
+\end{proof}
+
+From the context, for every \(k \in \{1,\dots,n\}\), the random variable \(X_k\) follows the distribution of the university scores conditioned on taking values in the interval \([a_k,b_k]\). Since these intervals are nested, the law of \(X_{k_j}\), conditioned on \(X_{k_j} \in [a_{k_{j+1}}, b_{k_{j+1}}]\), is exactly that of \(X_{k_{j+1}}\).
+
+Therefore, the distribution of \(X_{k_j}\) can be viewed as a mixture of three distributions: a variable \(Y\) supported on \([a_{k_j}, a_{k_{j+1}})\), the variable \(X_{k_{j+1}}\), and a variable \(Z\) supported on \((b_{k_{j+1}}, b_{k_j}]\). We denote this mixture by \(M(Y, X_{k_{j+1}}, Z)\).
+
+We clearly have \(X_{k_{j+1}} \succ X_{k_{j+1}}\). From the previous remark, we also have \(Y \succ X_{k_{j+1}}\) and \(Z \succ X_{k_{j+1}}\). Applying the previous lemma twice (to form a mixture of three distributions), we deduce that
+\[
+X_{k_j} \sim M(Y, X_{k_{j+1}}, Z) \succ X_{k_{j+1}}.
+\]
 
 \end{enumerate}
 
