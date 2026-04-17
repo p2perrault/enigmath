@@ -1,5 +1,5 @@
 %algebra
-\mysection{Nothing Left on the Line}{Enigmath}{January 7, 2026}
+\mysection{Nothing left on the line}{Enigmath}{January 7, 2026}
 \begin{center}
     \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
 \end{center}
@@ -137,16 +137,17 @@ is the game solvable?
 \subsection*{Solution}
 \begin{enumerate}
 \item 
-Let $B^{-1}$ denote applying action $B$ in reverse. We have:
+Let $B^{-1}$ denote applying the action $B$ in the reverse direction. We have:
 \begin{align*}
 (\dots,0,0,1,0,0,0,0,\dots)
-&\overset{B}{\to}(\dots,0,1,2,0,0,0,0,\dots)\overset{B}{\to}(\dots,0,1,3,1,0,0,0,\dots)\\
+&\overset{B}{\to}(\dots,0,1,2,0,0,0,0,\dots)
+\overset{B}{\to}(\dots,0,1,3,1,0,0,0,\dots) \\
 &\overset{A}{\to}
 (\dots,0,0,2,1,1,2,0,\dots)
 \overset{B}{\to}
 (\dots,0,0,2,2,2,2,0,\dots)
 \overset{B^{-1}}{\to}
-(\dots,0,0,1,1,2,2,0,\dots)\\
+(\dots,0,0,1,1,2,2,0,\dots) \\
 &\overset{B^{-1}}{\to}
 (\dots,0,0,1,1,1,1,0,\dots)
 \overset{B^{-1}}{\to}
@@ -155,5 +156,257 @@ Let $B^{-1}$ denote applying action $B$ in reverse. We have:
 (\dots,0,0,0,0,0,0,0,\dots).
 \end{align*}
 
-\item (…)
+\item\label{Montrez que, pour que le jeu soit résoluble}
+Suppose that a finite sequence of moves leads to the zero configuration, and consider the last move applied to a block $I$. Just before this move, all tokens were contained in $I$, whose configuration corresponded to one of the two patterns of the action. For the move to produce the zero configuration, the other pattern must be the zero vector.
+
+\item The parity of the total number of tokens is invariant under the actions and is always equal to $1$ (the initial token). Therefore, the zero configuration is unreachable.
+
+\item We denote by $\mathbb{F}_2 = \{0,1\}$ the finite field with two elements.
+Let $\omega$ be a primitive cube root of unity, i.e. $1+\omega+\omega^2=0$.
+
+For a configuration $a=(a_n)_{n\in\mathbb Z}$ of tokens (with finite support), we define the weighted sum
+\[
+S=\sum_{n\in\mathbb Z} a_n\,\omega^n \in \mathbb{F}_2[\omega].
+\]
+
+We examine the effect of the allowed moves on $S$. The move $B$ adds
+\[
+\omega^i+\omega^{i+1}+\omega^{i+2}=0
+\]
+to $S$, and the move $A$ adds
+\[
+-\omega^i+\omega^{i+1}+\omega^{i+2}+\omega^{i+3}+\omega^{i+4}+\omega^{i+5}
+= -2\omega^i = 0
+\]
+to $S$. Hence, $S$ remains invariant throughout the game.
+
+Moreover, the value of $S$ on the initial configuration (a single token at position $0$) is $1$, whereas the value for the empty configuration is $0$. Hence the game is unsolvable.
+
+We can also prove impossibility by assigning periodic labels $(\omega_n) = (\dots, 1, 1, 0, 1, 1, 0, \dots)$ with $\omega_0 = 1$, and showing that the parity of
+\[
+S = \sum_{n \in \mathbb{Z}} a_n \omega_n
+\]
+is an invariant under the allowed transformations.
+
+\item\label{À chaque action} We denote by $A_1, \dots, A_m$ the allowed actions.
+We assign to each cell the labels $X^{n}$ for $n \in \mathbb{Z}$. We represent a configuration $a=(a_n)_{n\in\mathbb Z}$ by the Laurent polynomial
+\[
+S = \sum_{n \in \mathbb{Z}} a_n X^n.
+\]
+
+Applying the action $A_{\ell}$ at position $i \in \mathbb Z$ (i.e., on the cells $i,\dots,i+\deg(A_\ell)$) adds $X^{i}A_{\ell}(X)$ to $S$ (and in the reverse direction, subtracts $X^{i}A_{\ell}(X)$ from $S$).
+
+We begin by showing that the two conditions are sufficient.
+We have an identity
+\[
+  0 \;=\; X^q + \sum_{\ell=1}^m A_\ell(X)\Biggl(\sum_{j=0}^{d_{\ell}} c_{\ell,j}\,X^{j}\Biggr),
+\]
+where we assume $0\neq A_1\in\mathbb{N}[X]$.
+Dividing by $X^q$ yields
+\[
+  -1 \;=\; \sum_{\ell=1}^m A_\ell(X)\Biggl(\sum_{j=0}^{d_{\ell}} c_{\ell,j}\,X^{\,j-q}\Biggr).
+\]
+
+The combinatorial interpretation is as follows: for each pair $(\ell,j)$, one must apply the action $A_\ell$ exactly $|c_{\ell,j}|$ times at position $j-q$ (in the forward direction if $c_{\ell,j}>0$, and in the reverse direction if $c_{\ell,j}<0$). By the above identity, these actions cancel the initial configuration.
+
+However, some of these operations may a priori be impossible due to a lack of tokens. Since $A_1 \neq 0$ has only positive coefficients, one can choose a Laurent polynomial $P=\sum_{j\in \mathbb Z} p_jX^j$ with coefficients in $\mathbb{N}$ and first apply $P(X)A_1(X)$ (i.e., apply $p_j$ times $A_1$ at position $j$, for all $j\in\mathbb Z$), so that there are enough tokens and all planned moves become feasible.
+
+After performing these moves, one obtains $S = P(X)A_1(X)$. By then applying $A_1$ in the reverse direction the same number of times as initially added, we remove the added tokens and obtain the empty configuration.
+
+The first condition has already been shown to be necessary in Question~\ref{Montrez que, pour que le jeu soit résoluble}. It remains to establish the necessity of the second condition.
+
+Suppose that a finite sequence of $T$ moves leads to the empty configuration: at time $1 \le t \le T$, the action $A_{\ell_t}$ is applied at position $i_t$ (in the forward direction if $\varepsilon_t=1$ and in the reverse direction if $\varepsilon_t=-1$). We then have
+\[
+0 = 1 + \sum_{t=1}^T \varepsilon_t X^{i_t}A_{\ell_t}(X)
+  = 1 + \sum_{\ell=1}^m A_{\ell}(X) \left(\sum_{t=1}^T \varepsilon_t X^{i_t} \mathbb{I}\{\ell_t=\ell\}\right),
+\]
+where $\mathbb{I}$ denotes the indicator function.
+
+Multiplying by $X^q$, for $q$ sufficiently large to eliminate negative powers, we obtain a Bézout identity in $\mathbb{Z}[X]$:
+\[
+X^q \;=\; \sum_{\ell=1}^m A_{\ell}(X)\,U_{\ell}(X),
+\]
+with $U_{1}(X),\dots,U_m(X)\in\mathbb{Z}[X]$.
+
+
+\item\label{On suppose que les coefficients constants des polynômes associés aux actions autorisées 
+sont premiers entre eux dans leur ensemble.} We start again from the identity
+\[
+  X^q \;=\; \sum_{\ell=1}^m A_{\ell}(X)\,U_{\ell}(X).
+\]
+
+By the assumption on the constant coefficients, there exist
+$\alpha_1,\dots,\alpha_m \in \mathbb{Z}$ and $P\in\mathbb{Z}[X]$ such that
+\[
+  \sum_{\ell=1}^m \alpha_{\ell} A_{\ell}(X) + 1 \;=\; X P(X).
+\]
+
+Hence, we obtain
+\[
+  \sum_{\ell=1}^m A_{\ell}(X)\,U_{\ell}(X)P(X)^q
+  \;=\; (X P(X))^q
+  \;=\; \Biggl(\sum_{\ell=1}^m \alpha_{\ell} A_{\ell}(X) + 1\Biggr)^q
+  \;=\; 1 \,+\, Q(X)\sum_{\ell=1}^m \alpha_{\ell} A_{\ell}(X),
+\]
+with $Q\in \mathbb{Z}[X]$.
+
+We deduce that the ideal generated by the polynomials associated with the allowed actions is the whole ring $\mathbb{Z}[X]$.
+
+\item \label{On suppose maintenant qu'il y a exactement deux actions} If $\operatorname{Res}(P,Q)=\pm1$, then, since the resultant belongs to the ideal generated by $P$ and $Q$, this ideal is the whole ring $\mathbb{Z}[X]$.
+Given the assumptions of the statement, this provides a sufficient condition for solvability, according to Question~\ref{À chaque action}.
+
+Conversely, if the game is solvable, we obtain by Question~\ref{On suppose que les coefficients constants des polynômes associés aux actions autorisées 
+sont premiers entre eux dans leur ensemble.} (using that $P(0)$ and $Q(0)$ are coprime) a Bézout identity
+\[
+UP + VQ = 1.
+\]
+
+Assuming that $Q$ has leading coefficient in $\{\pm1\}$, and using the properties of the resultant, we compute
+\[
+\pm1 \;=\; \operatorname{Res}(1,Q)
+     \;=\; \operatorname{Res}(UP+VQ,Q)
+     \;=\; \pm\,\operatorname{Res}(UP,Q)
+     \;=\; \pm\,\operatorname{Res}(U,Q)\,\operatorname{Res}(P,Q).
+\]
+
+Thus, $\operatorname{Res}(P,Q)$ divides $\pm1$ in $\mathbb{Z}$, hence $\operatorname{Res}(P,Q)=\pm1$.
+
+\item For
+\[
+A(X)\triangleq a_n X^n + a_{n-1} X^{n-1} + \cdots + a_0,
+\qquad
+B(X)\triangleq b_m X^m + b_{m-1} X^{m-1} + \cdots + b_0,
+\]
+we define the Sylvester matrix $M$ associated with $(A,B)$ by
+\[
+M \triangleq
+\begin{pmatrix} 
+a_n     & 0      & \cdots & 0      & b_m     & 0      & \cdots & 0      \\
+a_{n-1} & a_n    & \ddots & \vdots & \vdots & b_m    & \ddots & \vdots \\
+\vdots  & a_{n-1}& \ddots & 0      & \vdots & \vdots & \ddots & 0      \\
+\vdots  & \vdots & \ddots & a_n    & b_1    &        &        & b_m    \\
+a_0     &        &        & a_{n-1}& b_0    & \ddots & \vdots & \vdots \\
+0       & \ddots & \vdots & \vdots & 0      & \ddots & b_1    & \vdots \\
+\vdots  & \ddots & a_0    & \vdots & \vdots & \ddots & b_0    & b_1    \\
+0       & \cdots & 0      & a_0    & 0      & \cdots & 0      & b_0
+\end{pmatrix}.
+\]
+
+By definition, the resultant is
+\[
+\operatorname{Res}(A,B) = \det(M).
+\]
+
+We aim to show that, in our setting, the resultant is greater than or equal to the leading coefficient of $P$. For instance,
+\[
+\operatorname{Res}(2X+1,\,1-X)
+=
+\begin{vmatrix} 
+2 & -1 \\
+1 & 1 
+\end{vmatrix}
+= 3 \ge 2.
+\]
+
+This condition implies that the resultant is not equal to $\pm 1$, which is sufficient to guarantee non-solvability by Question~\ref{On suppose maintenant qu'il y a exactement deux actions} (the constant coefficient of $1 + X Q(X)$ is $1$, hence coprime with that of $P$, and the leading coefficient is $-1$).
+
+To establish this, we consider the LU decomposition of the Sylvester matrix. More precisely, the following lemma introduces a family of matrices satisfying the desired bound; the Sylvester matrix belongs to this class under the assumptions on $P$ and $Q$.
+
+\begin{lemma}
+Let $\mathcal{F}_n$ be the family of $n \times n$ real matrices $M$ such that, for every $j \in \{1,\dots,n\}$:
+\begin{align*}
+&(M_{ij})_{i} \text{ is negative and decreasing for } i\in \{1,\dots,j-1\},\\
+&M_{jj} \geq 1,\\ 
+&(M_{ij})_{i} \text{ is positive and decreasing for } i \in \{j,\dots,n\}.
+\end{align*}
+Then, for all $M \in \mathcal{F}_n$,
+\[
+\det(M)\geq \prod_{j=1}^n M_{jj} \geq M_{11}.
+\]
+\end{lemma}
+
+\begin{proof}
+We perform Gaussian elimination on $M \in \mathcal{F}_n$ to eliminate all entries above the diagonal, transforming $M$ into a lower triangular matrix.
+
+If the elimination is not yet complete, there exists $(i,j)$ with $i<j$ and $M_{ij}<0$. We choose the smallest such $j$, and then the smallest corresponding $i$. We then add to the $j$-th column $\frac{-M_{ij}}{M_{ii}}$ times the $i$-th column. This operation does not change the determinant, and the resulting matrix $M'$ remains in $\mathcal{F}_n$.
+
+Indeed, all other columns remain unchanged, and the $j$-th column becomes
+\[
+\left(\frac{-M_{ij}}{M_{ii}} M_{k i} + M_{k j}\right)_{1\le k\le n}.
+\]
+
+For $k \in \{i,\dots,j-1\}$, we obtain a sum of two decreasing sequences whose first term cancels, yielding a negative decreasing sequence. For $k \in \{1,\dots,i-1\}$, the entries remain zero, hence the negativity and monotonicity are preserved.
+
+For $k=j$, since $M_{ji} \ge 0$ (because $j \ge i$), we obtain $M'_{jj} \ge M_{jj} \ge 1$.
+
+For $k \in \{j,\dots,n\}$, we again obtain a sum of two positive decreasing sequences, hence a positive decreasing sequence.
+
+By induction over the elimination steps, the determinant equals the product of the diagonal entries after the final step, each of which is greater than or equal to the corresponding initial diagonal entry. Since all initial diagonal entries are at least $1$, the result follows.
+\end{proof}
+
+\item \label{Soient} If $p$ divides $q$, then the game can clearly be solved by applying $A$, followed by $\frac{q}{p}$ applications of $B^{-1}$.
+
+Otherwise, write the Euclidean division of $q$ by $p$ as
+\[
+q = pm + r, \qquad 0 < r < p.
+\]
+
+We then consider the game with the two actions
+\[
+Q \triangleq (0,\underbrace{1,\dots,1}_{r \text{ times}}) 
+\longleftrightarrow (1,0,\dots,0),
+\qquad
+P \triangleq (0,\dots,0) 
+\longleftrightarrow (\underbrace{1,\dots,1}_{p-r-1 \text{ times}}, 2).
+\]
+
+We observe that the actions $A$ and $B$ can be reconstructed from $P$ and $Q$: the action $B$ is obtained by applying $P$ followed by $Q^{-1}$, and the action $A$ is obtained by applying $Q^{-1}$ followed by $m$ applications of $B$.
+
+By the previous question, the game with actions $P$ and $Q$ is not solvable. It follows that the game with actions $A$ and $B$ is not solvable either.
+
+\item By a direct generalization of Question~\ref{À chaque action}, we obtain the following necessary and sufficient condition:
+at least one of the allowed actions must have one side consisting entirely of zeros, and the ideal of $\mathbb{Z}[X,Y]$ generated by the bivariate polynomials associated with the allowed actions must contain a monomial $X^i Y^j$ for some $i,j \in \mathbb{N}$.
+
+\item We denote by $q$ (resp. $p$) the horizontal dimension of $A$ (resp. $B$). The game is solvable if and only if $p$ divides $q$.
+
+Indeed, if $p \mid q$, it is clear that the game can be solved by first applying $A$, then applying $B^{-1}$ exactly $\frac{q}{p}$ times.
+
+Now suppose, by contradiction, that the game is solvable while $p \nmid q$. By the previous question, there would exist polynomials $U(X,Y)$ and $V(X,Y)$ such that
+\[
+X^i Y^j = U(X,Y)\,A(X,Y) + V(X,Y)\,B(X,Y).
+\]
+
+Evaluating at $X=Y$, we obtain that the game considered in Question~\ref{Soient}, with the same values of $p$ and $q$, would be solvable, which is a contradiction.
+
+
 \end{enumerate}
+
+\subsection*{Notes and references}
+
+The puzzle belongs to a broad family of combinatorial games studied on structures such as lines, grids, or more generally graphs. These games share the feature of simple local rules which, when iterated, lead to rich and sometimes difficult-to-predict global behavior. Among the classical examples, one can mention:
+
+\begin{itemize}
+    \item the classical \emph{peg solitaire} \cite{berlekamp2001winning}, with many variants
+    such as \emph{multichip peg solitaire}, as well as its generalization
+    to infinite graphs \cite{vito2021peg};
+
+    \item the electronic game \emph{Lights Out} \cite{anderson1998turning}, introduced in the 1990s,
+    where pressing a cell in a grid changes the state of that cell and its neighbors simultaneously,
+    leading to a natural analysis in terms of linear algebra over finite fields;
+
+    \item the \emph{chip-firing game} \cite{biggs1999chip},
+    consisting of redistributing chips on the vertices of a graph according to local firing rules,
+    and which is closely related to the problem of counting spanning trees;
+
+    \item \emph{cellular automata}, the most famous example being Conway’s \emph{Game of Life}
+    \cite{conway1970game}, illustrating how very simple local rules can generate complex and
+    unpredictable global behavior;
+
+    \item the problem of \emph{Conway’s Soldiers} \cite{berlekamp2001winning}, a variant of peg solitaire
+    on an infinite checkerboard: pieces (soldiers) occupy all squares below a horizontal line,
+    and each move consists of jumping a soldier over another, horizontally or vertically,
+    removing the jumped piece. The goal is to reach a configuration where a soldier is as high as possible above the line.
+\end{itemize}
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
