@@ -93,7 +93,7 @@ The computation of a median and its objective value can be done in quasi-linear 
 To determine the optimal slope $a$, we proceed as follows: for each $i_0$, we consider the ratios
 \(\tfrac{y_j - y_{i_0}}{x_j - x_{i_0}}\) weighted by
 \(\lvert x_j - x_{i_0}\rvert\).  
-We then apply the median computation algorithm to this family, yielding a median $m_{i_0}$ and a value $v_{i_0}$.  
+We then apply the median computation algorithm to this family, yielding a median $m_{i_0}$ and the corresponding value of the objective function, denoted $v_{i_0}$.  
 We choose $a$ by minimizing over $i_0$, i.e.
 \(
 a \triangleq m_{i_0^*} \) with \(v_{i_0^*} = \min_{i_0} v_{i_0},
@@ -102,6 +102,12 @@ which yields quasi-quadratic complexity. Once $a$ is chosen, we deduce
 \(
 b \triangleq y_{i_0^*} - a x_{i_0^*}.
 \)
+We can verify the optimality of the pair \((a,b)\) as follows:
+\begin{align*}
+\min_{a,b} \sum_{i=1}^n \lvert ax_i+b-y_i\rvert
+&= \min_a \min_{i_0\in \{1,\dots,n\}} \sum_{i=1}^n \lvert a(x_i-x_{i_0})+y_{i_0}-y_i\rvert \\
+&= \min_{i_0\in \{1,\dots,n\}} \min_a \sum_{i=1}^n \lvert x_i-x_{i_0}\rvert \cdot \left|a-\frac{y_i-y_{i_0}}{x_i-x_{i_0}}\right|.
+\end{align*}
 
 \item\label{Before construction begins}
 By an analogous argument to Question \ref{Propose an algorithm in quasi-quadratic time}, it suffices to solve
@@ -123,20 +129,27 @@ a=\frac{y_{kj}-y_{ki_k}}{x_{kj}-x_{ki_k}}.
 \]
 There are at most $dn^2$ such candidate ratios.  
 We first sort these candidates in $\mathcal O(d n^2 \log(d n))$.  
-We then perform a binary search over them to find the optimal $a$, using a lemma ensuring convexity and piecewise linearity.
+We then perform a binary search over them to find the optimal $a$. Thanks to the following lemma, this search is feasible: at each step, we evaluate the function and its slope in order to decide on which side the minimum lies (i.e., where the derivative changes sign).  
+The total cost of this search is $\mathcal{O}(\log(d n)\cdot d n \log n)$.  
+Since this complexity is lower than that of the initial sorting step, the overall result is preserved.
 
 \begin{lemma}
 The function
 \[
-a \mapsto \min_{b_1,\dots,b_d} \sum_{k=1}^d \sum_{i=1}^n \lvert a x_{ki} + b_k - y_{ki} \rvert
+a \;\mapsto\; \min_{b_1,\dots,b_d} \sum_{k=1}^d \sum_{i=1}^n \lvert a x_{ki} + b_k - y_{ki} \rvert
 \]
-is convex and affine on each open interval between consecutive candidate ratios.
+is convex and affine on each open interval delimited by two consecutive ratios.  
+Both the evaluation of the function and the computation of its slope can be performed in time $\mathcal{O}(d n \log n)$.
 \end{lemma}
 
 \begin{proof}
-Convexity follows from being a partial minimization of a jointly convex function.  
-On each interval, the ordering of residuals remains fixed, so each $b_k$ stays of the form $b_k = y_{ki_k} - a x_{ki_k}$, making the function linear in $a$ there.  
-Evaluation and slope computation take $\mathcal O(dn\log n)$.
+Convexity follows from the fact that this is a partial minimization of a function that is jointly convex in $(a, b_1, \dots, b_d)$.
+
+For a fixed $k$, and for any $a$ in an open interval delimited by two consecutive ratios, the ordering of the quantities $a x_{ki} + b_k - y_{ki}$ remains unchanged.  
+Thus, the optimal $b_k$ remains of the form $b_k = y_{ki_k} - a x_{ki_k}$ with a fixed index $i_k$ throughout the interval, and the function is therefore linear in $a$ on that interval.
+
+Finally, for each candidate $a$, the optimal values of the $b_k$ are obtained via $d$ median computations, each costing $\mathcal{O}(n \log n)$, yielding a total cost of $\mathcal{O}(d n \log n)$.  
+Once the $b_k$ are determined, the evaluation of the function and its slope can be performed in time $\mathcal{O}(d n)$.
 \end{proof}
 
 \end{enumerate}
