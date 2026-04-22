@@ -107,6 +107,8 @@ def template(language):
             elif path.is_file():
                 if path.name=='solution.tex':
                     zipf.write(path, 'main.tex')
+                elif path.name=="README.md":
+                    zipf.write(path, "README.md")
                 else:
                     zipf.write(path, f'freudenthal/{path.name}')
 
