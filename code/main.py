@@ -90,7 +90,12 @@ def template(language):
     to_include = [
         Path("solution.tex"),
         Path(f"enigmas/freudenthal/{language}"),
-        Path("enigmas/freudenthal/*.*"),
+        Path("enigmas/freudenthal/1.py"),
+        Path("enigmas/freudenthal/2a.py"),
+        Path("enigmas/freudenthal/2b.py"),
+        Path("enigmas/freudenthal/image.py"),
+        Path("enigmas/freudenthal/image.png"),
+        Path("enigmas/freudenthal/sources.bib"),
         Path("code/img_lib"),
         Path("README.md"),
     ]
