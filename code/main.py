@@ -77,7 +77,14 @@ def main(language, target_enigma=None):
 
 def template(language):
     template_zip = Path("template.zip")
-    Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(r"\input{all.tex}", r"\input{" + f"enigmas/freudenthal/{language}/text.tex" + "}"), encoding="utf-8")
+    Path("solution.tex").write_text(
+        eval(
+            "Path('main.tex').read_text(encoding='utf-8')"
+            ".replace(r'\\input{all.tex}', rf'\\input{{enigmas/freudenthal/{language}/text.tex}}')"
+            + "".join(f".replace({old!r}, {new!r})" for old, new in TRANSLATOR[language].items())
+        ),
+        encoding="utf-8"
+    )
     os.system(f'scp -r ../public/Introduction/{language}/README.md README.md')
     os.system(f'mkdir code')
     os.system(f'scp -r img_lib code/img_lib')
@@ -85,7 +92,7 @@ def template(language):
     os.system(f'rm enigmas/freudenthal/{language}/solution.pdf')
     os.system(f'rm enigmas/freudenthal/{language}/text.md')
     os.system(f'rm enigmas/freudenthal/{language}/tags.txt')
-    Path("enigmas/freudenthal/image.py").write_text(Path("enigmas/freudenthal/image.py").read_text(encoding="utf-8").replace(r'sys.path.append(str(Path("../../../code")))', r'sys.path.append(str(Path("../../code")))'), encoding="utf-8")
+    Path("enigmas/freudenthal/image.py").write_text(Path("enigmas/freudenthal/image.py").read_text(encoding="utf-8").replace(r'sys.path.append(str(Path("../../../code")))', r'sys.path.append(str(Path("../code")))'), encoding="utf-8")
 
     to_include = [
         Path("solution.tex"),
