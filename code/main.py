@@ -108,7 +108,7 @@ def template(language):
                 if path.name=='solution.tex':
                     zipf.write(path, 'main.tex')
                 else:
-                    zipf.write(path, path.name)
+                    zipf.write(path, f'freudenthal/{path.name}')
 
     os.system(f"rm solution.tex")
     os.system(f"rm -r code")
