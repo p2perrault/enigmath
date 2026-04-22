@@ -1,7 +1,7 @@
 from manim import *
 import os, sys
 from pathlib import Path
-sys.path.append(str(Path("../../code")))
+sys.path.append(str(Path("../../../code")))
 from img_lib import characters, objects, img
 
 class Img(img.Img_):

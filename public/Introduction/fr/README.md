@@ -2,10 +2,10 @@ Voici les étapes à suivre pour soumettre votre énigme :
 
 ## 1. Édition de l’énigme
 
-Commencez par éditer le fichier `/enigmas/l-enigme-de-freudenthal/text.tex`.
+Commencez par éditer le fichier `/enigmas/freudenthal/text.tex`.
 
 Vous pouvez aussi :
-- modifier l’image associée à l’énigme `/enigmas/l-enigme-de-freudenthal/image.png` en utilisant Manim via `image.py`. 
+- modifier l’image associée à l’énigme `/enigmas/freudenthal/image.png` en utilisant Manim via `image.py`. 
 - inclure du code Python :
     - `1.py` pour la question 1,
     - `2.py` pour la question 2, etc.
@@ -29,7 +29,7 @@ Ces indices sont affichés avec les symboles suivants :
 
 ## 2. Renommage du dossier
 
-Une fois l’énigme éditée, vous pouvez renommer le dossier `l-enigme-de-freudenthal`.
+Une fois l’énigme éditée, vous pouvez renommer le dossier `freudenthal`.
 
 Pour de bonnes pratiques, limitez-vous aux caractères suivants :
 - lettres (`a–z`, `A–Z`)
@@ -67,7 +67,7 @@ Citez vos sources en ajoutant la ligne suivante dans le fichier `.tex` :
 Revenez dans le dossier racine parent et modifiez `main.tex`, en mettant à jour la ligne :
 
 ```latex
-\input{enigmas/l-enigme-de-freudenthal/text.tex}
+\input{enigmas/freudenthal/text.tex}
 ```
 
 afin d’inclure la version correcte de votre énigme.

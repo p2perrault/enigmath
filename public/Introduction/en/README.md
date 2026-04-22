@@ -2,10 +2,10 @@ Here are the steps to follow to submit your puzzle:
 
 ## 1. Editing the puzzle
 
-Start by editing the file `/enigmas/l-enigme-de-freudenthal/text.tex`.
+Start by editing the file `/enigmas/freudenthal/text.tex`.
 
 You can also:
-- modify the image associated with the puzzle `/enigmas/l-enigme-de-freudenthal/image.png` using Manim via `image.py`.
+- modify the image associated with the puzzle `/enigmas/freudenthal/image.png` using Manim via `image.py`.
 - include Python code:
   - `1.py` for question 1,
   - `2.py` for question 2, etc.
@@ -29,7 +29,7 @@ These indices are displayed with the following symbols:
 
 ## 2. Renaming the folder
 
-Once the puzzle has been edited, you may rename the folder `l-enigme-de-freudenthal`.
+Once the puzzle has been edited, you may rename the folder `freudenthal`.
 
 For best practices, use only the following characters:
 - letters (`a–z`, `A–Z`)
@@ -67,7 +67,7 @@ Cite your sources by adding the following line in the `.tex` file:
 Go back to the parent root folder and edit `main.tex`, updating the line:
 
 ```latex
-\input{enigmas/l-enigme-de-freudenthal/text.tex}
+\input{enigmas/freudenthal/text.tex}
 ```
 
 so that it includes the correct version of your puzzle.
