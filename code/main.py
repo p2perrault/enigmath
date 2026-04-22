@@ -66,12 +66,6 @@ def main(language, target_enigma=None):
                 ),
                 encoding="utf-8"
             )
-            # Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(
-            #     r"\input{all.tex}", r"\input{" + f"enigmas/{enigma.name}/{language}/text.tex" + "}"
-            #     ).replace(r"{Télécharger le code~}", TRANSLATOR[language][r"{Télécharger le code~}"]
-            #     ).replace(r"usepackage[french]{babel}", TRANSLATOR[language][r"usepackage[french]{babel}"]
-            #     ).replace(r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}", TRANSLATOR[language][r"{\scriptsize \color{gray!80} Par \textbf{#2}, le #3}"]
-            #     ), encoding="utf-8")
             os.system("lualatex solution")
             os.system("bibtex solution")
             os.system("lualatex solution")
@@ -83,20 +77,20 @@ def main(language, target_enigma=None):
 
 def template(language):
     template_zip = Path("template.zip")
-    Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(r"\input{all.tex}", r"\input{" + f"enigmas/l-enigme-de-freudenthal/{language}/text.tex" + "}"), encoding="utf-8")
+    Path("solution.tex").write_text(Path("main.tex").read_text(encoding="utf-8").replace(r"\input{all.tex}", r"\input{" + f"enigmas/freudenthal/{language}/text.tex" + "}"), encoding="utf-8")
     os.system(f'scp -r ../public/Introduction/{language}/README.md README.md')
     os.system(f'mkdir code')
     os.system(f'scp -r img_lib code/img_lib')
 
-    os.system(f'rm enigmas/l-enigme-de-freudenthal/{language}/solution.pdf')
-    os.system(f'rm enigmas/l-enigme-de-freudenthal/{language}/text.md')
-    os.system(f'rm enigmas/l-enigme-de-freudenthal/{language}/tags.txt')
-    Path("enigmas/l-enigme-de-freudenthal/image.py").write_text(Path("enigmas/l-enigme-de-freudenthal/image.py").read_text(encoding="utf-8").replace(r'sys.path.append(str(Path("../../../code")))', r'sys.path.append(str(Path("../../code")))'), encoding="utf-8")
+    os.system(f'rm enigmas/freudenthal/{language}/solution.pdf')
+    os.system(f'rm enigmas/freudenthal/{language}/text.md')
+    os.system(f'rm enigmas/freudenthal/{language}/tags.txt')
+    Path("enigmas/freudenthal/image.py").write_text(Path("enigmas/freudenthal/image.py").read_text(encoding="utf-8").replace(r'sys.path.append(str(Path("../../../code")))', r'sys.path.append(str(Path("../../code")))'), encoding="utf-8")
 
     to_include = [
         Path("solution.tex"),
-        Path(f"enigmas/l-enigme-de-freudenthal/{language}"),
-        Path("enigmas/l-enigme-de-freudenthal/*.*"),
+        Path(f"enigmas/freudenthal/{language}"),
+        Path("enigmas/freudenthal/*.*"),
         Path("code/img_lib"),
         Path("README.md"),
     ]
@@ -139,6 +133,7 @@ if __name__ == "__main__":
         main('fr', args.enigma)
         main('en', args.enigma)
         shutil.copytree("enigmas", "../public/enigmas", dirs_exist_ok=True)
+
         template('fr')
         template('en')
         os.system(f"rm enigmath.zip")

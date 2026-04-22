@@ -7,7 +7,7 @@ cd code; python main.py -p
 ## push a specific enigma
 
 ```
-cd code; python main.py -e le-defi-des-trois-des
+cd code; python main.py -e freudenthal
 ```
 
 ## push all enigmas

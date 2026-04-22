@@ -761,3 +761,14 @@ class Switch:
 
     def make(self):
         return VGroup(self.r, Text('ON', color=BLACK).shift(UP*1.5),Text('OFF', color=BLACK).shift(-UP*1.5))
+    
+class Card:
+    def __init__(self, value='A', suit='spades', stroke_width=6):
+        self.card = VGroup(
+            RoundedRectangle(width=2, corner_radius=0.25, height=2, color=BLACK, fill_color="#FFFFFF", fill_opacity=1, stroke_width=stroke_width),
+            Rectangle(width=.2, height=9, color=BLACK, fill_color="#3D3D3D", fill_opacity=1, stroke_width=stroke_width).shift(UP*.7),
+            Polygon([-2,0,0],[1.5,0,0], [2,-1,0], [1.5,-2,0], [-2,-2,0], color=BLACK, fill_color="#B09090", fill_opacity=1, stroke_width=stroke_width).scale(.5).shift(5*UP).rotate(-PI/3.8, axis=UP)
+        )
+
+    def make(self):
+        return VGroup(self.card)
