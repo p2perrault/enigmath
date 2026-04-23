@@ -418,9 +418,14 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         </div>
 
         {/* ---------------- Gallery ---------------- */}
+        {/*.sort((a, b) => (a.folderName ?? "").localeCompare(b.folderName ?? "")) */}
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
           {filteredImages
-            .sort((a, b) => (a.folderName ?? "").localeCompare(b.folderName ?? ""))
+            .sort((a, b) => {
+              const dateA = a.date ? new Date(a.date).getTime() : 0;
+              const dateB = b.date ? new Date(b.date).getTime() : 0;
+              return dateB - dateA; // newest first
+            })
             .map((img) => (
               <div
                 key={img.id}
