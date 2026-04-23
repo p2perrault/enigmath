@@ -32,7 +32,7 @@ We call such a move an *elementary operation*.
     into the ordered sequence
     $$
     \begin{align*}
-    (1\; 2\; 3\; 4\; 5\; 6\; 7\; 8\; 9\; 10\; V\; D\; R)&nbsp;?
+    (1\; 2\; 3\; 4\; 5\; 6\; 7\; 8\; 9\; 10\; V\; D\; R) ?
     \end{align*}
     $$
 

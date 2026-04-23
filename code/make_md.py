@@ -224,7 +224,9 @@ class MD:
         for i in range(len(parts)):
             if not re.match(r'^\$|^\\begin\{align\*\}', parts[i]):
                 # Remove braces {…} outside math
-                parts[i] = re.sub(r'\{([^{}]+)\}', r'\1', parts[i].replace("&nbsp;", " "))
+                parts[i] = re.sub(r'\{([^{}]+)\}', r'\1', parts[i])
+            else:
+                parts[i] = parts[i].replace("&nbsp;", " ")
         t = ''.join(parts)
 
 
