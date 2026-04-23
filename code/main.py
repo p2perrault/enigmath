@@ -54,8 +54,12 @@ def copytree_no_overwrite(src, dst):
             os.makedirs(os.path.join(dst_root, d), exist_ok=True)
 
 def main(language, target_enigma=None):
-    enigmas_path = Path("enigmas")
-    enigmas = [enigmas_path / target_enigma] if target_enigma else enigmas_path.iterdir()
+    if target_enigma is None:
+        enigmas = Path("enigmas").iterdir()
+    elif len(target_enigma) == 1:
+        enigmas = [Path("enigmas") / target_enigma]
+    else:
+        enigmas = [Path("enigmas") / enigma for enigma in target_enigma]
     for enigma in enigmas:
         if enigma.is_dir():
             Path("solution.tex").write_text(
@@ -128,7 +132,7 @@ def template(language):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("-e", "--enigma", help="Run only one enigma (folder name)")
+    parser.add_argument("-e", "--enigma", nargs="+", help="Run only one enigma (folder name)")
     parser.add_argument("-p", "--push_only", action="store_true")
     args = parser.parse_args()
     if not args.push_only:
