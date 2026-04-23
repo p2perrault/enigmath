@@ -1,0 +1,756 @@
+%combinatoire
+\usetikzlibrary{arrows.meta}
+\mysection{Tri de cartes}{Enigmath}{21 avril 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé} 
+Pour trier un jeu de cartes, on sélectionne un certain nombre de cartes consécutives puis on les insère entre deux autres cartes.
+
+Par exemple, à partir de la main
+\[
+(1\; 2\; 8\; 4\; 6\; 5\; 3),
+\]
+on peut obtenir la séquence
+\[
+(1\; 4\; 6\; 5\; 2\; 8\; 3)
+\]
+en insérant le bloc \((4\; 6\; 5)\) entre les cartes \(1\) et \(2\). On appellera une telle manipulation une \emph{opération élémentaire}.
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{2.6}{0.4} Quel est le nombre minimal d’opérations élémentaires nécessaires pour transformer la séquence
+    \[
+    (R\; D\; V\; 10\; 9\; 8\; 7\; 6\; 5\; 4\; 3\; 2\; 1)
+    \]
+    en la séquence ordonnée
+    \[
+    (1\; 2\; 3\; 4\; 5\; 6\; 7\; 8\; 9\; 10\; V\; D\; R)\, ?
+    \]
+
+\item\indicators{3.4}{0.2} Généraliser ce résultat au cas d’un nombre quelconque de cartes.
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Une suite d’opérations élémentaires permettant d’obtenir la séquence voulue est la suivante :
+    \[
+    \begin{aligned}
+    &(R\; D\; V\; 10\; 9\; 8\; 7\; 6\; 5\; 4\; 3\; 2\; 1) \\
+    \rightarrow\;&(7\; 6\; R\; D\; V\; 10\; 9\; 8\; 5\; 4\; 3\; 2\; 1) \\
+    \rightarrow\;&(7\; 8\; 5\; 6\; R\; D\; V\; 10\; 9\; 4\; 3\; 2\; 1) \\
+    \rightarrow\;&(7\; 8\; 9\; 4\; 5\; 6\; R\; D\; V\; 10\; 3\; 2\; 1) \\
+    \rightarrow\;&(7\; 8\; 9\; 10\; 3\; 4\; 5\; 6\; R\; D\; V\; 2\; 1) \\
+    \rightarrow\;&(7\; 8\; 9\; 10\; V\; 2\; 3\; 4\; 5\; 6\; R\; D\; 1) \\
+    \rightarrow\;&(7\; 8\; 9\; 10\; V\; D\; 1\; 2\; 3\; 4\; 5\; 6\; R) \\
+    \rightarrow\;&(1\; 2\; 3\; 4\; 5\; 6\; 7\; 8\; 9\; 10\; V\; D\; R).
+    \end{aligned}
+    \]
+    Cette construction montre que l’on peut effectuer le tri en \(7\) opérations élémentaires. Nous allons à présent démontrer qu’il est impossible de faire mieux que 7 opérations élémentaires. Considérons une permutation donnée $\pi$, que nous étendons en posant
+\[
+\pi_0 = 0 \quad \text{et} \quad \pi_{n+1} = n+1.
+\]
+Une opération élémentaire \(\rho(i,j,k)\) (définie pour tous
+\(1 \leq i < j \leq n+1\) et \(1 \leq k \leq n+1\) tel que \(k \notin [i,j]\)) consiste à
+\emph{insérer} l’intervalle \([i,j-1]\) de \(\pi\) entre \(\pi_{k-1}\) et \(\pi_k\). Ainsi, la composition \(\pi \cdot \rho(i,j,k)\) a pour effet de déplacer le bloc
+\(\pi_i, \pi_{i+1}, \dots, \pi_{j-1}\) vers une nouvelle position dans la permutation.
+De plus, pour \(i<j<k\), l'opération élémentaire \(\rho(i,j,k)\) a pour effet
+d’échanger les blocs \(\pi_i,\dots,\pi_{j-1}\) et \(\pi_j,\dots,\pi_{k-1}\).
+On a en outre
+\(
+\rho(i,j,k) = \rho(j,k,i).
+\)
+En particulier, toute opération élémentaire peut être représentée sous la forme
+\(\rho(i,j,k)\) avec \(i<j<k\).
+
+\medskip
+On considère un graphe orienté \(G(\pi)\) dont l’ensemble des sommets est
+\[
+\{0,1,\dots,n+1\},
+\]
+et dont les arêtes sont définies comme suit :
+\begin{itemize}
+    \item pour tout \(1 \leq i \leq n+1\), une arête \emph{rouge} est tracée de \(i-1\) vers \(i\),
+    \item pour tout \(1 \leq i \leq n+1\), une arête \emph{bleue} est tracée de \(\pi_i\) vers \(\pi_{i-1}\).
+\end{itemize}
+
+Un \emph{cycle alterné} est un cycle orienté dans lequel les arêtes alternent entre
+rouge et bleu. On remarque que, pour chaque sommet de $G(\pi)$, chaque arête entrante est associée de manière unique à une
+arête sortante de couleur différente. Cela implique qu’il existe une partition unique de
+l’ensemble des arêtes de $G(\pi)$ en cycles alternés. Il y a au total \(2(n+1)\) arêtes et au plus \(n+1\) cycles alternés dans le graphe \(G(\pi)\)
+(l’identité est la seule permutation possédant \(n+1\) cycles alternés). Pour une permutation \(\pi\), on note \(c(\pi)\) le nombre de cycles alternés dans \(G(\pi)\). Toute suite d’opérations élémentaires qui trie \(\pi\) doit augmenter le nombre de cycles alternés
+de \(c(\pi)\) jusqu’à \(n+1\). Pour une permutation \(\pi\) et une opération élémentaire \(\rho\), on note
+\[
+\Delta c(\rho) \triangleq c(\pi \cdot \rho) - c(\pi)
+\]
+la variation du nombre de cycles alternés induite par l'opération élémentaire \(\rho\).
+
+\medskip
+Pour $n=13$ et $\pi = (0,13,12,11,10,9,8,7,6,5,4,3,2,1,14)$, on a le graphe $G(\pi)$ suivant, avec $c(\pi)=2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{1.25}
+\def\vsep{.75}
+\def\bend{70}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {0,13,12,11,10,9,8,7,6,5,4,3,2,1,14} {
+    \node at (\i*\sep,0) {\val};
+    \ifnum\i<14
+        \draw[<-, blue, thick] (\i*\sep,\vsep) -- (\i*\sep + \sep,\vsep);
+    \fi
+}
+\draw[->, red, thick, bend left=\bend] (0*\sep,\vsep) to (13*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (13*\sep,\vsep) to (12*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (12*\sep,\vsep) to (11*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (11*\sep,\vsep) to (10*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (10*\sep,\vsep) to (9*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (9*\sep,\vsep) to (8*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (8*\sep,\vsep) to (7*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (7*\sep,\vsep) to (6*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (6*\sep,\vsep) to (5*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (5*\sep,\vsep) to (4*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (4*\sep,\vsep) to (3*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (3*\sep,\vsep) to (2*\sep,\vsep);
+\draw[->, red, thick, bend left=\bend] (2*\sep,\vsep) to (1*\sep,\vsep);
+\draw[->, red, thick, bend right=\bend] (1*\sep,\vsep) to (14*\sep,\vsep);
+
+\end{tikzpicture}
+\end{center}
+
+
+\begin{lemma}
+On a \(\Delta c(\rho) \in \{2,0,-2\}\).
+\end{lemma}
+
+\begin{proof}
+Une opération élémentaire \(\rho(i,j,k)\) implique six sommets du graphe \(G(\pi)\),
+à savoir :
+\[
+(\pi_{i-1}, \pi_i, \pi_{j-1}, \pi_j, \pi_{k-1}, \pi_k).
+\]
+
+Elle consiste à supprimer trois arêtes bleues :
+\[
+(\pi_i,\pi_{i-1}), \quad (\pi_j,\pi_{j-1}), \quad (\pi_k,\pi_{k-1}),
+\]
+et à ajouter trois nouvelles arêtes bleues :
+\[
+(\pi_j,\pi_{i-1}), \quad (\pi_i,\pi_{k-1}), \quad (\pi_k,\pi_{j-1}).
+\]
+
+Les trois arêtes supprimées appartiennent soit à trois cycles alternés, soit à deux cycles alternés,
+soit à un seul cycle alterné dans la décomposition en cycles alternés de \(G(\pi)\).
+
+\medskip
+
+\textbf{Cas 1 : trois cycles alternés.}  
+Dans ce cas, ces trois cycles alternés fusionnent en un seul cycle alterné dans \(G(\pi\cdot\rho)\), d’où :
+\[
+c(\pi\cdot\rho) = c(\pi) - 3 + 1.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{2}
+\def\vsep{.55}
+\def\bend{100}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {$i-1$,$i$,$j-1$,$j$,$k-1$,$k$} {
+    \node at (\i*\sep,0) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep) -- (1*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (1*\sep,\vsep) to (0*\sep,\vsep);
+
+\draw[<-, blue, thick] (2*\sep,\vsep) -- (3*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (3*\sep,\vsep) to (2*\sep,\vsep);
+
+\draw[<-, blue, thick] (4*\sep,\vsep) -- (5*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep) to (4*\sep,\vsep);
+
+\draw[-, thick] (.5*\sep, 0) -- (.5*\sep, -.5);
+\draw[-, thick] (.5*\sep, -.5) -- (2.5*\sep, -.5);
+\draw[-, thick] (2.5*\sep, -.5) -- (2.5*\sep, 0);
+\draw[-, thick] (1.5*\sep, -.5) -- (1.5*\sep, -1);
+\draw[-, thick] (4.5*\sep, -1) -- (1.5*\sep, -1);
+\draw[->, thick] (4.5*\sep, -1) -- (4.5*\sep, 0);
+
+\draw[->, thick] (2.5*\sep,-1.2) -- (2.5*\sep,-1.6);
+
+\foreach \val [count=\i from 0] in {$i-1$,$j$,$k-1$,$i$,$j-1$,$k$} {
+    \node at (\i*\sep,-4) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep-4) -- (1*\sep,\vsep-4);
+\draw[-, gray, thick, bend right=\bend] (3*\sep,\vsep-4) to (0*\sep,\vsep-4);
+
+\draw[<-, blue, thick] (2*\sep,\vsep-4) -- (3*\sep,\vsep-4);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep-4) to (2*\sep,\vsep-4);
+
+\draw[<-, blue, thick] (4*\sep,\vsep-4) -- (5*\sep,\vsep-4);
+\draw[-, gray, thick, bend left=\bend] (1*\sep,\vsep-4) to (4*\sep,\vsep-4);
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{Cas 2 : deux cycles alternés.}  
+Ces deux cycles alternés correspondent à deux cycles alternés dans \(G(\pi\cdot\rho)\) :
+\[
+c(\pi\cdot\rho) = c(\pi) - 2 + 2.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{2}
+\def\vsep{.55}
+\def\bend{100}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {$i-1$,$i$,$j-1$,$j$,$k-1$,$k$} {
+    \node at (\i*\sep,0) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep) -- (1*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (3*\sep,\vsep) to (0*\sep,\vsep);
+
+\draw[<-, blue, thick] (2*\sep,\vsep) -- (3*\sep,\vsep);
+\draw[-, gray, thick, bend left=\bend] (1*\sep,\vsep) to (2*\sep,\vsep);
+
+\draw[<-, blue, thick] (4*\sep,\vsep) -- (5*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep) to (4*\sep,\vsep);
+
+\draw[-, thick] (.5*\sep, 0) -- (.5*\sep, -.5);
+\draw[-, thick] (.5*\sep, -.5) -- (2.5*\sep, -.5);
+\draw[-, thick] (2.5*\sep, -.5) -- (2.5*\sep, 0);
+\draw[-, thick] (1.5*\sep, -.5) -- (1.5*\sep, -1);
+\draw[-, thick] (4.5*\sep, -1) -- (1.5*\sep, -1);
+\draw[->, thick] (4.5*\sep, -1) -- (4.5*\sep, 0);
+
+\draw[->, thick] (2.5*\sep,-1.2) -- (2.5*\sep,-1.6);
+
+\foreach \val [count=\i from 0] in {$i-1$,$j$,$k-1$,$i$,$j-1$,$k$} {
+    \node at (\i*\sep,-4) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep-4) -- (1*\sep,\vsep-4);
+\draw[-, gray, thick, bend right=\bend] (1*\sep,\vsep-4) to (0*\sep,\vsep-4);
+
+\draw[<-, blue, thick] (2*\sep,\vsep-4) -- (3*\sep,\vsep-4);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep-4) to (2*\sep,\vsep-4);
+
+\draw[<-, blue, thick] (4*\sep,\vsep-4) -- (5*\sep,\vsep-4);
+\draw[-, gray, thick, bend right=\bend] (4*\sep,\vsep-4) to (3*\sep,\vsep-4);
+
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{2}
+\def\vsep{.55}
+\def\bend{100}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {$i-1$,$i$,$j-1$,$j$,$k-1$,$k$} {
+    \node at (\i*\sep,0) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep) -- (1*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (1*\sep,\vsep) to (0*\sep,\vsep);
+
+\draw[<-, blue, thick] (2*\sep,\vsep) -- (3*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep) to (2*\sep,\vsep);
+
+\draw[<-, blue, thick] (4*\sep,\vsep) -- (5*\sep,\vsep);
+\draw[-, gray, thick, bend left=\bend] (3*\sep,\vsep) to (4*\sep,\vsep);
+
+\draw[-, thick] (.5*\sep, 0) -- (.5*\sep, -.5);
+\draw[-, thick] (.5*\sep, -.5) -- (2.5*\sep, -.5);
+\draw[-, thick] (2.5*\sep, -.5) -- (2.5*\sep, 0);
+\draw[-, thick] (1.5*\sep, -.5) -- (1.5*\sep, -1);
+\draw[-, thick] (4.5*\sep, -1) -- (1.5*\sep, -1);
+\draw[->, thick] (4.5*\sep, -1) -- (4.5*\sep, 0);
+
+\draw[->, thick] (2.5*\sep,-1.2) -- (2.5*\sep,-1.6);
+
+\foreach \val [count=\i from 0] in {$i-1$,$j$,$k-1$,$i$,$j-1$,$k$} {
+    \node at (\i*\sep,-4) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep-4) -- (1*\sep,\vsep-4);
+\draw[-, gray, thick, bend right=\bend] (3*\sep,\vsep-4) to (0*\sep,\vsep-4);
+
+\draw[<-, blue, thick] (2*\sep,\vsep-4) -- (3*\sep,\vsep-4);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep-4) to (4*\sep,\vsep-4);
+
+\draw[<-, blue, thick] (4*\sep,\vsep-4) -- (5*\sep,\vsep-4);
+\draw[-, gray, thick, bend right=\bend] (2*\sep,\vsep-4) to (1*\sep,\vsep-4);
+
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{2}
+\def\vsep{.55}
+\def\vsepp{5.2}
+\def\bend{100}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {$i-1$,$i$,$j-1$,$j$,$k-1$,$k$} {
+    \node at (\i*\sep,0) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep) -- (1*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep) to (0*\sep,\vsep);
+
+\draw[<-, blue, thick] (2*\sep,\vsep) -- (3*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (3*\sep,\vsep) to (2*\sep,\vsep);
+
+\draw[<-, blue, thick] (4*\sep,\vsep) -- (5*\sep,\vsep);
+\draw[-, gray, thick, bend left=\bend] (1*\sep,\vsep) to (4*\sep,\vsep);
+
+\draw[-, thick] (.5*\sep, 0) -- (.5*\sep, -.5);
+\draw[-, thick] (.5*\sep, -.5) -- (2.5*\sep, -.5);
+\draw[-, thick] (2.5*\sep, -.5) -- (2.5*\sep, 0);
+\draw[-, thick] (1.5*\sep, -.5) -- (1.5*\sep, -1);
+\draw[-, thick] (4.5*\sep, -1) -- (1.5*\sep, -1);
+\draw[->, thick] (4.5*\sep, -1) -- (4.5*\sep, 0);
+
+\draw[->, thick] (2.5*\sep,-1.2) -- (2.5*\sep,-1.6);
+
+\foreach \val [count=\i from 0] in {$i-1$,$j$,$k-1$,$i$,$j-1$,$k$} {
+    \node at (\i*\sep,-\vsepp) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep-\vsepp) -- (1*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep-\vsepp) to (0*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (2*\sep,\vsep-\vsepp) -- (3*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (1*\sep,\vsep-\vsepp) to (4*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (4*\sep,\vsep-\vsepp) -- (5*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (2*\sep,\vsep-\vsepp) to (3*\sep,\vsep-\vsepp);
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{Cas 3 : un seul cycle alterné \(C\).}  
+Il existe deux sous-cas :
+
+\begin{itemize}
+    \item Dans ce cas, le cycle alterné \(C\) reste un cycle alterné unique :
+    \[
+    c(\pi\cdot\rho) = c(\pi) - 1 + 1.
+    \]
+
+    \begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{2}
+\def\vsep{.55}
+\def\vsepp{5.2}
+\def\bend{100}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {$i-1$,$i$,$j-1$,$j$,$k-1$,$k$} {
+    \node at (\i*\sep,0) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep) -- (1*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep) to (0*\sep,\vsep);
+
+\draw[<-, blue, thick] (2*\sep,\vsep) -- (3*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (2*\sep,\vsep) to (1*\sep,\vsep);
+
+\draw[<-, blue, thick] (4*\sep,\vsep) -- (5*\sep,\vsep);
+\draw[-, gray, thick, bend left=\bend] (3*\sep,\vsep) to (4*\sep,\vsep);
+
+\draw[-, thick] (.5*\sep, 0) -- (.5*\sep, -.5);
+\draw[-, thick] (.5*\sep, -.5) -- (2.5*\sep, -.5);
+\draw[-, thick] (2.5*\sep, -.5) -- (2.5*\sep, 0);
+\draw[-, thick] (1.5*\sep, -.5) -- (1.5*\sep, -1);
+\draw[-, thick] (4.5*\sep, -1) -- (1.5*\sep, -1);
+\draw[->, thick] (4.5*\sep, -1) -- (4.5*\sep, 0);
+
+\draw[->, thick] (2.5*\sep,-1.2) -- (2.5*\sep,-1.6);
+
+\foreach \val [count=\i from 0] in {$i-1$,$j$,$k-1$,$i$,$j-1$,$k$} {
+    \node at (\i*\sep,-\vsepp) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep-\vsepp) -- (1*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep-\vsepp) to (0*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (2*\sep,\vsep-\vsepp) -- (3*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (1*\sep,\vsep-\vsepp) to (2*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (4*\sep,\vsep-\vsepp) -- (5*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (3*\sep,\vsep-\vsepp) to (4*\sep,\vsep-\vsepp);
+
+\end{tikzpicture}
+\end{center}
+
+    \item Dans ce cas, le cycle alterné \(C\) se scinde en trois cycles alternés :
+    \[
+    c(\pi\cdot\rho) = c(\pi) - 1 + 3.
+    \]
+
+    \begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{2}
+\def\vsep{.55}
+\def\vsepp{2.9}
+\def\bend{100}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {$i-1$,$i$,$j-1$,$j$,$k-1$,$k$} {
+    \node at (\i*\sep,0) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep) -- (1*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (3*\sep,\vsep) to (0*\sep,\vsep);
+
+\draw[<-, blue, thick] (2*\sep,\vsep) -- (3*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep) to (2*\sep,\vsep);
+
+\draw[<-, blue, thick] (4*\sep,\vsep) -- (5*\sep,\vsep);
+\draw[-, gray, thick, bend left=\bend] (1*\sep,\vsep) to (4*\sep,\vsep);
+
+\draw[-, thick] (.5*\sep, 0) -- (.5*\sep, -.5);
+\draw[-, thick] (.5*\sep, -.5) -- (2.5*\sep, -.5);
+\draw[-, thick] (2.5*\sep, -.5) -- (2.5*\sep, 0);
+\draw[-, thick] (1.5*\sep, -.5) -- (1.5*\sep, -1);
+\draw[-, thick] (4.5*\sep, -1) -- (1.5*\sep, -1);
+\draw[->, thick] (4.5*\sep, -1) -- (4.5*\sep, 0);
+
+\draw[->, thick] (2.5*\sep,-1.2) -- (2.5*\sep,-1.6);
+
+\foreach \val [count=\i from 0] in {$i-1$,$j$,$k-1$,$i$,$j-1$,$k$} {
+    \node at (\i*\sep,-\vsepp) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep-\vsepp) -- (1*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend right=\bend] (1*\sep,\vsep-\vsepp) to (0*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (2*\sep,\vsep-\vsepp) -- (3*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (2*\sep,\vsep-\vsepp) to (3*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (4*\sep,\vsep-\vsepp) -- (5*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (4*\sep,\vsep-\vsepp) to (5*\sep,\vsep-\vsepp);
+
+\end{tikzpicture}
+\end{center}
+\end{itemize}
+\end{proof}
+Ce lemme fournit immédiatement une borne inférieure sur \(d(\pi)\), le nombre
+minimal d’opérations élémentaires nécessaires pour trier \(\pi\) :
+\[
+2\,d(\pi) \;\geq\; n+1 - c(\pi).
+\]
+Dans le cas \(n=13\) et
+\[
+\pi = (0,13,12,11,10,9,8,7,6,5,4,3,2,1,14),
+\]
+on obtient donc
+\(
+d(\pi) \geq 6.
+\)
+Cette borne n’est pas encore optimale dans notre contexte. En fait, à l’aide du code Python suivant, on vérifie que pour toute opération
+élémentaire \(\rho\), on a
+\[
+c(\pi \cdot \rho) = 2.
+\]
+Ainsi, après une première opération, le nombre de cycles alternés reste inchangé, ce qui
+donne la contrainte plus forte :
+\[
+2\,(d(\pi) - 1) \;\geq\; n+1 - c(\pi),
+\]
+d’où
+\[
+d(\pi) \geq 7.
+\]
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+\item Pour \(x \in \{2,0,-2\}\), on appelle \emph{\(x\)-mouvement} sur \(\pi\) une opération élémentaire \(\rho\) vérifiant \(\Delta c(\rho) = x\). On numérote les arêtes bleues du graphe \(G(\pi)\) de \(1\) à \(n+1\)
+en attribuant l’étiquette \(i\) à l’arête bleue allant de \(\pi_i\) vers \(\pi_{i-1}\). Un cycle alterné est alors noté \((i_1,\dots,i_k)\), où l’on parcourt (dans cet ordre)
+les arêtes bleues \(i_1,\dots,i_k\). On choisit comme point de départ le sommet
+\(i_1\) le plus à droite dans \(\pi\), c’est-à-dire
+\[
+i_1 = \max_{1 \leq t \leq k} i_t.
+\]
+On dit qu’une opération élémentaire \(\rho(i,j,k)\) \emph{agit} sur un cycle alterné \(C\)
+si les trois arêtes bleues \(i\), \(j\) et \(k\) appartiennent à \(C\).
+
+\begin{remark}
+   Un
+\emph{2-mouvement} est une opération élémentaire \(\rho\) qui agit sur un cycle alterné et le transforme en
+trois cycles alternés.
+\end{remark}
+
+\begin{lemma}
+Soit \(C = (i_1,\dots,i_k)\) un cycle alterné tel que la suite
+\(i_1,\dots,i_k\) soit strictement décroissante. Alors il n’existe aucun
+2-mouvement agissant sur \(C\).
+\end{lemma}
+
+\begin{proof}
+Soit \(\rho(i,j,k)\) agissant sur \(C\), avec \(i<j<k\). Dans \(C\), l’ordre des
+arêtes impose que \(k\) précède \(j\), qui précède \(i\). On a alors nécessairement le cas suivant d'un 0-mouvement.
+
+    \begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{2}
+\def\vsep{.55}
+\def\vsepp{5.2}
+\def\bend{100}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {$i-1$,$i$,$j-1$,$j$,$k-1$,$k$} {
+    \node at (\i*\sep,0) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep) -- (1*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep) to (0*\sep,\vsep);
+
+\draw[<-, blue, thick] (2*\sep,\vsep) -- (3*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (2*\sep,\vsep) to (1*\sep,\vsep);
+
+\draw[<-, blue, thick] (4*\sep,\vsep) -- (5*\sep,\vsep);
+\draw[-, gray, thick, bend left=\bend] (3*\sep,\vsep) to (4*\sep,\vsep);
+
+\draw[-, thick] (.5*\sep, 0) -- (.5*\sep, -.5);
+\draw[-, thick] (.5*\sep, -.5) -- (2.5*\sep, -.5);
+\draw[-, thick] (2.5*\sep, -.5) -- (2.5*\sep, 0);
+\draw[-, thick] (1.5*\sep, -.5) -- (1.5*\sep, -1);
+\draw[-, thick] (4.5*\sep, -1) -- (1.5*\sep, -1);
+\draw[->, thick] (4.5*\sep, -1) -- (4.5*\sep, 0);
+
+\draw[->, thick] (2.5*\sep,-1.2) -- (2.5*\sep,-1.6);
+
+\foreach \val [count=\i from 0] in {$i-1$,$j$,$k-1$,$i$,$j-1$,$k$} {
+    \node at (\i*\sep,-\vsepp) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep-\vsepp) -- (1*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep-\vsepp) to (0*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (2*\sep,\vsep-\vsepp) -- (3*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (1*\sep,\vsep-\vsepp) to (2*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (4*\sep,\vsep-\vsepp) -- (5*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (3*\sep,\vsep-\vsepp) to (4*\sep,\vsep-\vsepp);
+
+\end{tikzpicture}
+\end{center}
+
+\end{proof}
+
+Soit
+\(
+\pi = (0,n,n-1,\dots,1,n+1),
+\)
+avec \(n\) impair. On observe que les deux cycles alternés de \(G(\pi)\) sont
+\[
+(n+1,n-1,\dots,2) \quad \text{et} \quad (n,n-2,\dots,1),
+\]
+qui sont tous deux strictement décroissants.
+D’après le lemme précédent, il n’existe donc aucun \(2\)-mouvement agissant sur
+ces cycles. Ainsi, après une première opération élémentaire \(\rho\), le nombre
+de cycles alternés reste égal à \(2\).
+On en déduit, comme dans la question précédente, que
+\[
+2\bigl(d(\pi)-1\bigr) \;\geq\; n+1 - c(\pi),
+\]
+d’où
+\[
+d(\pi) \;\geq\; \left\lfloor \frac{n}{2} \right\rfloor + 1.
+\]
+
+\medskip
+
+Il reste à traiter le cas où \(
+\pi = (0,n,n-1,\dots,1,n+1)
+\) et \(n\) est pair. Dans ce cas, on vérifie que le graphe
+\(G(\pi)\) ne comporte qu’un seul cycle alterné, à savoir
+\[
+(n+1,n-1,\dots,1,n,n-2,\dots,2).
+\]
+On peut utiliser le script Python suivant (en utilisant les
+fonctions de la question précédente), suggèrant alors le comportement suivant :
+\begin{itemize}
+    \item une opération élémentaire sur $\pi$ permet d’obtenir trois cycles alternés ;
+    \item après une deuxième opération élémentaire, le nombre de cycles alternés semble ne pas dépasser \(3\).
+\end{itemize}
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../2.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../2.py}
+Si cette observation se vérifie, on en déduit que
+\[
+2\bigl(d(\pi)-1\bigr) \;\geq\; n+1 - c(\pi) = n,
+\]
+ce qui entraîne
+\[
+d(\pi) \;\geq\; \frac{n}{2} + 1 \;=\; \left\lfloor \frac{n}{2} \right\rfloor + 1.
+\]
+Nous allons donc montrer qu’il est impossible d’effectuer deux
+\(2\)-mouvements successifs à partir de \(\pi\).
+On dit qu’une arête rouge \((i-1,i)\) est orientée \emph{vers la droite} si
+\(\pi^{-1}(i-1) < \pi^{-1}(i)\), et \emph{vers la gauche} sinon.
+Cette orientation est conforme à celle observée dans la représentation de
+\(G(\pi)\) considérée précédemment, lorsque les sommets sont alignés selon
+l’ordre \(\pi_0,\dots,\pi_{n+1}\).
+
+On dit qu’une arête rouge \((i-1,i)\) est \emph{croisée} relativement à une
+opération élémentaire \(\rho(x,y,z)\), avec $x<y<z$, si l’une des deux conditions suivantes est
+vérifiée :
+\begin{align*}
+    x \leq \pi^{-1}(i-1) \leq y-1 &~~\text{et}~~ y \leq \pi^{-1}(i) \leq z-1,\\
+    x \leq \pi^{-1}(i) \leq y-1 &~~\text{et}~~ y \leq \pi^{-1}(i-1) \leq z-1.
+\end{align*}
+
+Cette définition est motivée par le lemme suivant.
+
+\begin{lemma}
+Soit \(\rho\) une opération élémentaire transformant \(\pi\) en \(\pi'\).
+Alors une arête rouge \(g\) change d'orientation entre \(G(\pi)\) et \(G(\pi')\)
+si et seulement si \(g\) est croisée relativement à \(\rho\).
+\end{lemma}
+
+\begin{proof}
+On peut utiliser l’opération élémentaire \(\rho = \rho(x,y,z)\) pour partitionner
+l’ensemble \(\{0,\dots,n+1\}\) en trois sous-ensembles \(I_1\), \(I_2\) et \(I_3\)
+définis par :
+\begin{align*}
+I_1 &= \{i : 0 \leq \pi^{-1}(i) \le x-1\} \cup \{i : z \leq \pi^{-1}(i) \leq n+1\}, \\
+I_2 &= \{i : x \leq \pi^{-1}(i) \le y-1\},\\ 
+I_3 &= \{i : y \leq \pi^{-1}(i) \le z-1\}.
+\end{align*}
+
+Si \(i-1\) et \(i\) appartiennent au même ensemble de cette partition, il est
+clair que l'orientation de l’arête rouge \((i,i+1)\) ne change pas après
+application de \(\rho\). De même, si \(i\) ou \(i+1\) appartient à \(I_1\),
+on vérifie facilement que l'orientation de \((i,i+1)\) reste inchangée. Dans les deux cas restants, l’arête \((i,i+1)\) est croisée relativement à
+\(\rho\), et l’action de \(\rho\) en inverse l'orientation.
+\end{proof}
+
+Rappelons que \(\pi\) ne possède qu’un seul cycle alterné
+\[
+C=(n+1,n-1,\dots,1,n,n-2,\dots,2),
+\]
+et que celui-ci ne contient que deux arêtes rouges orientées vers la droite,
+à savoir \((0,1)\) et \((n,n+1)\).
+Ainsi, si une opération élémentaire \(\rho(i,j,k)\), avec \(i<j<k\), scinde \(C\)
+en trois cycles alternés dans une nouvelle permutation \(\pi'\), alors, dans \(\pi\),
+une seule arête rouge de \(C\) est croisée relativement à \(\rho(i,j,k)\). De plus,
+cette arête doit nécessairement se situer sur le chemin reliant \(k-1\) à \(i\)
+dans la représentation du cycle.
+En effet, les deux arêtes rouges orientées vers la droite dans \(\pi\) doivent
+nécessairement se trouver respectivement entre \(i-1\) et \(j\), et entre \(j-1\)
+et \(k\). Il ne reste donc pas suffisamment d’arêtes orientées vers la droite pour
+permettre l’existence de plus d’une arête rouge croisée. La situation est illustrée sur la figure suivante.
+
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\def\sep{2}
+\def\vsep{.55}
+\def\vsepp{4.1}
+\def\bend{100}
+\tikzset{>={Stealth[length=2mm,width=2mm]}}
+\foreach \val [count=\i from 0] in {$i-1$,$i$,$j-1$,$j$,$k-1$,$k$} {
+    \node at (\i*\sep,0) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep) -- (1*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (3*\sep,\vsep) to (0*\sep,\vsep);
+
+\draw[<-, blue, thick] (2*\sep,\vsep) -- (3*\sep,\vsep);
+\draw[-, gray, thick, bend right=\bend] (5*\sep,\vsep) to (2*\sep,\vsep);
+
+\draw[<-, blue, thick] (4*\sep,\vsep) -- (5*\sep,\vsep);
+\draw[-, gray, thick] (1*\sep,\vsep) to (1.5*\sep,2*\vsep);
+\draw[<-, red, thick, bend left=\bend] (1.5*\sep,2*\vsep) to (3.5*\sep,2*\vsep);
+\draw[-, gray, thick] (4*\sep,\vsep) to (3.5*\sep,2*\vsep);
+
+
+\draw[-, thick] (.5*\sep, 0) -- (.5*\sep, -.5);
+\draw[-, thick] (.5*\sep, -.5) -- (2.5*\sep, -.5);
+\draw[-, thick] (2.5*\sep, -.5) -- (2.5*\sep, 0);
+\draw[-, thick] (1.5*\sep, -.5) -- (1.5*\sep, -1);
+\draw[-, thick] (4.5*\sep, -1) -- (1.5*\sep, -1);
+\draw[->, thick] (4.5*\sep, -1) -- (4.5*\sep, 0);
+
+\draw[->, thick] (2.5*\sep,-1.2) -- (2.5*\sep,-1.6);
+
+\foreach \val [count=\i from 0] in {$i-1$,$j$,$k-1$,$i$,$j-1$,$k$} {
+    \node at (\i*\sep,-\vsepp) {\val};
+}
+\draw[<-, blue, thick] (0*\sep,\vsep-\vsepp) -- (1*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend right=\bend] (1*\sep,\vsep-\vsepp) to (0*\sep,\vsep-\vsepp);
+
+\draw[<-, blue, thick] (2*\sep,\vsep-\vsepp) -- (3*\sep,\vsep-\vsepp);
+\draw[->, red, thick, bend left=\bend] (1.5*\sep,2*\vsep-\vsepp) to (3.5*\sep,2*\vsep-\vsepp);
+\draw[-, gray, thick] (3*\sep,\vsep-\vsepp) to (3.5*\sep,2*\vsep-\vsepp);
+\draw[-, gray, thick] (2*\sep,\vsep-\vsepp) to (1.5*\sep,2*\vsep-\vsepp);
+
+\draw[<-, blue, thick] (4*\sep,\vsep-\vsepp) -- (5*\sep,\vsep-\vsepp);
+\draw[-, gray, thick, bend left=\bend] (4*\sep,\vsep-\vsepp) to (5*\sep,\vsep-\vsepp);
+
+\end{tikzpicture}
+\end{center}
+D’après le lemme précédent, cette arête croisée est la seule arête rouge de \(C\)
+dont l’orientation change lors de l’application de \(\rho\). Elle se retrouve alors
+orientée vers la droite dans le cycle alterné correspondant de \(\pi'\).
+Ainsi, dans \(\pi'\), il y a exactement trois arêtes rouges orientées vers la droite,
+une dans chacun des cycles alternés. Par conséquent, chacun de ces cycles alternés est de la forme
+\(C = (i_1,\dots,i_k)\) où la suite \(i_1,\dots,i_k\) est strictement décroissante.
+Il s’ensuit qu’aucun \(2\)-mouvement ne peut agir sur ces cycles alternés.
+
+\medskip
+
+Il reste enfin à montrer que la borne inférieure
+\[
+d(\pi) \;\geq\; \left\lfloor \frac{n}{2} \right\rfloor + 1
+\]
+est atteinte.
+
+Si \(n\) est pair, on commence par appliquer l’opération élémentaire
+\(\rho(1,2,n+1)\), qui permet de placer l’élément \(n\) à sa position correcte.
+On se ramène alors à une permutation de taille \(n-1\), correspondant au cas
+impair. On peut dès lors appliquer le résultat obtenu dans ce cas, ce qui fournit une
+borne supérieure de
+\(
+\left\lfloor \frac{n-1}{2} \right\rfloor + 1.
+\)
+En tenant compte de l’opération initiale, on obtient finalement
+\[
+\left\lfloor \frac{n-1}{2} \right\rfloor + 2
+\;=\;
+\left\lfloor \frac{n}{2} \right\rfloor + 1,
+\]
+ce qui montre que la borne est atteinte.
+
+
+Si \(n\) est impair, on effectue successivement les \(\frac{n-1}{2}\)
+opérations élémentaires suivantes :
+    \[
+    \begin{aligned}
+    &(n,\; \frac{n+(n-2)}{2},\; \dots,\; \frac{n+5}{2},\; \frac{n+3}{2},\; \frac{n+1}{2},\; \frac{n-1}{2},\; \frac{n-3}{2},\; \frac{n-5}{2},\; \dots,\; \frac{n-(n-2)}{2}) \\
+    \rightarrow\;&(\frac{n+1}{2},\; \frac{n-1}{2},\;n,\; \frac{n+(n-2)}{2},\; \dots,\; \frac{n+5}{2},\; \frac{n+3}{2},\;  \frac{n-3}{2},\; \frac{n-5}{2},\; \dots,\; \frac{n-(n-2)}{2}) \\
+    \rightarrow\;&(\frac{n+1}{2},\; \frac{n+3}{2},\;  \frac{n-3}{2},\; \frac{n-1}{2},\;n,\; \frac{n+(n-2)}{2},\; \dots,\; \frac{n+5}{2},\; \frac{n-5}{2},\; \dots,\; \frac{n-(n-2)}{2}) \\
+    \rightarrow\;&\dots \\
+    \rightarrow\;&(\frac{n+1}{2},\; \frac{n+3}{2},\;\frac{n+5}{2},\;\dots,\;\frac{n+(n-2)}{2},\;\frac{n-(n-2)}{2},\;\dots,\; \frac{n-5}{2},\;  \frac{n-3}{2},\; \frac{n-1}{2},\;n). 
+    \end{aligned}
+    \]
+En appliquant une ultime opération élémentaire, on obtient
+\[(\frac{n-(n-2)}{2},\;\dots,\; \frac{n-5}{2},\;  \frac{n-3}{2},\; \frac{n-1}{2},\;\frac{n+1}{2},\; \frac{n+3}{2},\;\frac{n+5}{2},\;\dots,\;\frac{n+(n-2)}{2},\;n), \]
+qui coïncide bien avec l’identité. Comme $\frac{n+1}{2} = \left\lfloor \frac{n}{2} \right\rfloor + 1,$ la borne est atteinte.
+\end{enumerate}
+\subsection*{Notes et références}
+
+Le problème de tri par opérations élémentaires (transpositions) étudié dans cette énigme
+est fortement lié aux problèmes de réarrangements de génomes en bioinformatique. Dans ce
+cadre, une permutation représente un génome ordonné, et les opérations élémentaires
+modélisent des mutations de type réarrangement chromosomique.
+
+L’analyse basée sur les graphes de cycles alternés et les bornes en fonction du nombre de
+cycles provient des travaux fondateurs de Bafna et Pevzner, qui ont introduit une approche
+combinatoire efficace pour estimer la distance de transposition \cite{bafna1998sorting}.
+
+Une synthèse plus générale des modèles de réarrangement de génomes, incluant les différentes
+distances de réarrangement et leurs complexités algorithmiques, peut être trouvée dans \cite{christie1998genome}.
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+

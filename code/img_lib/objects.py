@@ -764,11 +764,68 @@ class Switch:
     
 class Card:
     def __init__(self, value='A', suit='spades', stroke_width=6):
-        self.card = VGroup(
-            RoundedRectangle(width=2, corner_radius=0.25, height=2, color=BLACK, fill_color="#FFFFFF", fill_opacity=1, stroke_width=stroke_width),
-            Rectangle(width=.2, height=9, color=BLACK, fill_color="#3D3D3D", fill_opacity=1, stroke_width=stroke_width).shift(UP*.7),
-            Polygon([-2,0,0],[1.5,0,0], [2,-1,0], [1.5,-2,0], [-2,-2,0], color=BLACK, fill_color="#B09090", fill_opacity=1, stroke_width=stroke_width).scale(.5).shift(5*UP).rotate(-PI/3.8, axis=UP)
-        )
+        hearts = ParametricFunction(
+            lambda t: np.array([
+                np.sin(t)**3,
+                0.8125*np.cos(t)
+                - 0.3125*np.cos(2*t)
+                - 0.125*np.cos(3*t)
+                - 0.0625*np.cos(4*t),
+                0
+            ]),
+            t_range=[0, 2 * PI, 0.1],
+            color=RED
+        ).set_fill(RED, opacity=1).set_stroke(width=0).scale(0.119)
+
+        spades = VGroup(ParametricFunction(
+            lambda t: np.array([
+                16 * np.sin(t)**3,
+                -(13 * np.cos(t)
+                - 5 * np.cos(2*t)
+                - 2 * np.cos(3*t)
+                - np.cos(4*t)),
+                0
+            ]),
+            t_range=[0, 2 * PI, 0.1],
+            color=BLACK
+        ).scale(0.0075).move_to(ORIGIN-UP*.04), 
+            Polygon(
+            [-0.005, -0.083, 0],
+            [0.005, -0.083, 0],
+            [0.03, -0.18, 0],
+            [-0.03, -0.18, 0],
+            )
+            ).set_fill(BLACK, opacity=1).set_stroke(width=0)
+
+        clubs = VGroup(
+            Circle(radius=0.04).shift(- UP*.06),
+            Circle(radius=0.06).shift(UP * 1.4*0.06 - UP*.07),
+            Circle(radius=0.06).shift(LEFT * 1.4*0.05 * 0.9 - UP*.08),
+            Circle(radius=0.06).shift(RIGHT * 1.4*0.05 * 0.9 - UP*.08),
+            Polygon(
+            [-0.005, -0.083, 0],
+            [0.005, -0.083, 0],
+            [0.03, -0.18, 0],
+            [-0.03, -0.18, 0],
+            )
+            ).set_fill(BLACK, opacity=1).set_stroke(width=0)
+        
+        diamonds = Square(side_length=.17).rotate(PI/4).scale([.85, 1.05, 1]).set_fill(RED, opacity=1).set_stroke(width=0)
+
+        self.suit = eval(suit)
+
+        self.card = RoundedRectangle(width=2, corner_radius=0.2, height=3.5, color=BLACK, fill_color="#FFFFFF", fill_opacity=1, stroke_width=stroke_width)
+        self.text = Tex(value, color=BLACK if suit in ['spades', 'clubs'] else RED)
+        self.value1 = self.text.copy().next_to(self.card, UP-RIGHT, buff=0).shift(-UP*.5+RIGHT*(self.text.width+.1))
+        self.suit1 = self.suit.copy().move_to(self.value1).shift(DOWN*self.text.height)
+        self.value2 = self.text.copy().rotate(PI).next_to(self.card, -UP+RIGHT, buff=0).shift(UP*.5-RIGHT*(self.text.width+.1))
+        self.suit2 = self.suit.copy().rotate(PI).move_to(self.value2).shift(-DOWN*self.text.height)
+
+        # self.card = VGroup(
+        #     RoundedRectangle(width=2, corner_radius=0.25, height=2, color=BLACK, fill_color="#FFFFFF", fill_opacity=1, stroke_width=stroke_width),
+        #     Rectangle(width=.2, height=9, color=BLACK, fill_color="#3D3D3D", fill_opacity=1, stroke_width=stroke_width).shift(UP*.7),
+        #     Polygon([-2,0,0],[1.5,0,0], [2,-1,0], [1.5,-2,0], [-2,-2,0], color=BLACK, fill_color="#B09090", fill_opacity=1, stroke_width=stroke_width).scale(.5).shift(5*UP).rotate(-PI/3.8, axis=UP)
+        # )
 
     def make(self):
-        return VGroup(self.card)
+        return VGroup(self.card, self.value1, self.value2, self.suit1, self.suit2, self.suit.copy().scale(5).move_to(ORIGIN))
