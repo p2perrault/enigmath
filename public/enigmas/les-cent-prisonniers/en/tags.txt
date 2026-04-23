@@ -3,5 +3,5 @@
 The hundred prisoners
 Enigmath
 19 January 2026
-probabilités
-combinatoire
+probability
+combinatorics

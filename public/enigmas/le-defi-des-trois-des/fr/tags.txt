@@ -3,5 +3,5 @@
 Le défi des trois dés
 Enigmath
 7 janvier 2026
-probabilité
+probabilités
 théorie des jeux
