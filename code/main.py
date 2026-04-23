@@ -57,7 +57,7 @@ def main(language, target_enigma=None):
     if target_enigma is None:
         enigmas = Path("enigmas").iterdir()
     elif len(target_enigma) == 1:
-        enigmas = [Path("enigmas") / target_enigma]
+        enigmas = [Path("enigmas") / target_enigma[0]]
     else:
         enigmas = [Path("enigmas") / enigma for enigma in target_enigma]
     for enigma in enigmas:
@@ -76,8 +76,9 @@ def main(language, target_enigma=None):
             os.system("lualatex solution")
             os.system(f"scp solution.pdf enigmas/{enigma.name}/{language}/solution.pdf")
     os.system(f"rm solution*")
-    os.system(f'"{sys.executable}" make_tags.py -l {language} -e {target_enigma} -b enigmas')
-    os.system(f'"{sys.executable}" make_md.py -l {language} -e {target_enigma} -b enigmas')
+    for enigma in enigmas:
+        os.system(f'"{sys.executable}" make_tags.py -l {language} -e {enigma.name} -b enigmas')
+        os.system(f'"{sys.executable}" make_md.py -l {language} -e {enigma.name} -b enigmas')
 
 def template(language):
     template_zip = Path("template.zip")

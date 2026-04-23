@@ -31,7 +31,7 @@ en insérant le bloc $(4\; 6\; 5)$ entre les cartes $1$ et $2.$ On appellera une
     en la séquence ordonnée
     $$
     \begin{align*}
-    (1\; 2\; 3\; 4\; 5\; 6\; 7\; 8\; 9\; 10\; V\; D\; R)\,&nbsp;?
+    (1\; 2\; 3\; 4\; 5\; 6\; 7\; 8\; 9\; 10\; V\; D\; R)&nbsp;?
     \end{align*}
     $$
 
