@@ -26,13 +26,13 @@ We call such a move an *elementary operation*.
 1. 🌶️${}^{\color{red}2.6}$💻${}^{\color{blue}0.4}$ What is the minimal number of elementary operations required to transform the sequence
     $$
     \begin{align*}
-    (R\; D\; V\; 10\; 9\; 8\; 7\; 6\; 5\; 4\; 3\; 2\; 1)
+    (K\; Q\; J\; 10\; 9\; 8\; 7\; 6\; 5\; 4\; 3\; 2\; 1)
     \end{align*}
     $$
     into the ordered sequence
     $$
     \begin{align*}
-    (1\; 2\; 3\; 4\; 5\; 6\; 7\; 8\; 9\; 10\; V\; D\; R)?
+    (1\; 2\; 3\; 4\; 5\; 6\; 7\; 8\; 9\; 10\; J\; Q\; K)?
     \end{align*}
     $$
 
