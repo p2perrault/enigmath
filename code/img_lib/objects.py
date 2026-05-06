@@ -10,6 +10,27 @@ class Wheel:
                     )
     def make(self):
         return self.wheel
+    
+class Glass:
+    def __init__(self, color="#777777", stroke_width=6):
+        self.g = VGroup(
+                    Circle(radius=1, stroke_width=stroke_width, color=color), 
+                    Circle(radius=1.4, stroke_width=stroke_width, color=color).shift([0,0,4]),
+                    Line([-1.4,0,4], [-1,0,0], stroke_width=stroke_width, color=color),
+                    Line([1.4,0,4], [1,0,0], stroke_width=stroke_width, color=color),
+                    Polygon([-1.4,0,4], [1.4,0,4],  [1,0,0],[-1,0,0], stroke_width=0).set_fill("#24A4A8", 0.1),
+                    Arc(radius=1, angle=-PI, stroke_width=0).set_fill("#24A4A8", 0.1),
+                    Arc(radius=1.4, angle=PI, stroke_width=0).shift([0,0,4]).set_fill("#24A4A8", 0.1),
+                    )
+    def make(self):
+        return self.g
+    
+class Seed:
+    def __init__(self, color="#695633", stroke_width=6):
+        self.s = Circle(radius=1.4, stroke_width=stroke_width, fill_color=color, fill_opacity=1, color=BLACK).scale([.2,0.08,0])
+
+    def make(self):
+        return self.s
         
 class Scooter:
     def __init__(self, color="#E24A4A", stroke_width=6):
