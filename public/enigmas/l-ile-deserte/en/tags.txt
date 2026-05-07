@@ -2,6 +2,6 @@
 0
 The desert island
 Enigmath
-16 January 2026
+January 22, 2026
 optimization
 geometry

@@ -49,7 +49,7 @@ def copytree_no_overwrite(src, dst):
 
 def main(language, target_enigma=None):
     if target_enigma is None:
-        enigmas = Path("enigmas").iterdir()
+        enigmas = [enigma for enigma in Path("enigmas").iterdir()]
     elif len(target_enigma) == 1:
         enigmas = [Path("enigmas") / target_enigma[0]]
     else:
@@ -64,16 +64,15 @@ def main(language, target_enigma=None):
                 ),
                 encoding="utf-8"
             )
-            # os.system("lualatex solution")
-            # os.system("bibtex solution")
-            # os.system("lualatex solution")
-            # os.system("lualatex solution")
-            # os.system(f"scp solution.pdf enigmas/{enigma.name}/{language}/solution.pdf")
+            os.system("lualatex solution")
+            os.system("bibtex solution")
+            os.system("lualatex solution")
+            os.system("lualatex solution")
+            os.system(f"scp solution.pdf enigmas/{enigma.name}/{language}/solution.pdf")
     os.system(f"rm solution*")
-    breakpoint()
+
     for enigma in enigmas:
         print(f"===> {enigma}")
-        breakpoint()
         os.system(f'"{sys.executable}" make_tags.py -l {language} -e {enigma.name} -b enigmas')
         os.system(f'"{sys.executable}" make_md.py -l {language} -e {enigma.name} -b enigmas')
 

@@ -2,7 +2,7 @@
 0
 Le gros lot
 Enigmath
-7 janvier 2026
+27 janvier 2026
 probabilités
 recherche opérationnelle
 optimisation

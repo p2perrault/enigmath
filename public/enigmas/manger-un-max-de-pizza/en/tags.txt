@@ -2,7 +2,7 @@
 2.2
 Eating as much pizza as possible
 Enigmath
-7 January 2026
+January 12, 2026
 optimization
 graph
 game theory

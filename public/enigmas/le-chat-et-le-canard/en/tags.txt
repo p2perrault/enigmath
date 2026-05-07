@@ -2,7 +2,7 @@
 0
 The cat and the duck
 Enigmath
-14 January 2026
+January 21, 2026
 geometry
 optimization
 game theory

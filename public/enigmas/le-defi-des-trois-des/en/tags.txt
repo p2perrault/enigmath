@@ -2,6 +2,6 @@
 3.3
 The three dice challenge
 Enigmath
-January 7, 2026
+January 26, 2026
 probability
 game theory
