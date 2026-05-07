@@ -48,6 +48,8 @@ Ajoutez des tags en haut du fichier pour catégoriser l’énigme, par exemple :
 \mysection{TITRE DE L'ÉNIGME}{NOM DE L'AUTEUR}{DATE}
 ```
 
+La date doit être écrite au format « jour mois année » (par exemple : 17 février 2026).
+
 ## 4. Références
 
 Incluez des références relatives à l’énigme dans la sous-section :

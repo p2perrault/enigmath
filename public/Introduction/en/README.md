@@ -48,6 +48,8 @@ Add tags at the top of the file to categorize the puzzle, for example:
 \mysection{PUZZLE TITLE}{AUTHOR NAME}{DATE}
 ```
 
+The date must be written as “Month day, year” (e.g. March 17, 2026).
+
 ## 4. References
 
 Include references related to the puzzle in the subsection:
