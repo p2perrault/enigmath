@@ -81,7 +81,7 @@ def template(language):
     Path("solution.tex").write_text(
         eval(
             "Path('main.tex').read_text(encoding='utf-8')"
-            ".replace(r'\\input{all.tex}', rf'\\input{{enigmas/freudenthal/{language}/text.tex}}')"
+            ".replace(r'\\input{all.tex}', rf'\\input{{enigmas/2026-01-02-freudenthal/{language}/text.tex}}')"
             + "".join(f".replace({old!r}, {new!r})" for old, new in TRANSLATOR[language].items())
         ),
         encoding="utf-8"
@@ -90,20 +90,20 @@ def template(language):
     os.system(f'mkdir code')
     os.system(f'scp -r img_lib code/img_lib')
 
-    os.system(f'rm enigmas/freudenthal/{language}/solution.pdf')
-    os.system(f'rm enigmas/freudenthal/{language}/text.md')
-    os.system(f'rm enigmas/freudenthal/{language}/tags.txt')
-    Path("enigmas/freudenthal/image.py").write_text(Path("enigmas/freudenthal/image.py").read_text(encoding="utf-8").replace(r'sys.path.append(str(Path("../../../code")))', r'sys.path.append(str(Path("../code")))'), encoding="utf-8")
+    os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/solution.pdf')
+    os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/text.md')
+    os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/tags.txt')
+    Path("enigmas/2026-01-02-freudenthal/image.py").write_text(Path("enigmas/2026-01-02-freudenthal/image.py").read_text(encoding="utf-8").replace(r'sys.path.append(str(Path("../../../code")))', r'sys.path.append(str(Path("../code")))'), encoding="utf-8")
 
     to_include = [
         Path("solution.tex"),
-        Path(f"enigmas/freudenthal/{language}"),
-        Path("enigmas/freudenthal/1.py"),
-        Path("enigmas/freudenthal/2a.py"),
-        Path("enigmas/freudenthal/2b.py"),
-        Path("enigmas/freudenthal/image.py"),
-        Path("enigmas/freudenthal/image.png"),
-        Path("enigmas/freudenthal/sources.bib"),
+        Path(f"enigmas/2026-01-02-freudenthal/{language}"),
+        Path("enigmas/2026-01-02-freudenthal/1.py"),
+        Path("enigmas/2026-01-02-freudenthal/2a.py"),
+        Path("enigmas/2026-01-02-freudenthal/2b.py"),
+        Path("enigmas/2026-01-02-freudenthal/image.py"),
+        Path("enigmas/2026-01-02-freudenthal/image.png"),
+        Path("enigmas/2026-01-02-freudenthal/sources.bib"),
         Path("code/img_lib"),
         Path("README.md"),
     ]
@@ -118,7 +118,7 @@ def template(language):
                 elif path.name=="README.md":
                     zipf.write(path, "README.md")
                 else:
-                    zipf.write(path, f'freudenthal/{path.name}')
+                    zipf.write(path, f'2026-01-02-freudenthal/{path.name}')
 
     os.system(f"rm solution.tex")
     os.system(f"rm -r code")

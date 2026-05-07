@@ -2,10 +2,10 @@ Here are the steps to follow to submit your puzzle:
 
 ## 1. Editing the puzzle
 
-Start by editing the file `/enigmas/freudenthal/text.tex`.
+Start by editing the file `/enigmas/2026-01-02-freudenthal/text.tex`.
 
 You can also:
-- modify the image associated with the puzzle `/enigmas/freudenthal/image.png` using Manim via `image.py`.
+- modify the image associated with the puzzle `/enigmas/2026-01-02-freudenthal/image.png` using Manim via `image.py`.
 - include Python code:
   - `1.py` for question 1,
   - `2.py` for question 2, etc.
@@ -29,12 +29,14 @@ These indices are displayed with the following symbols:
 
 ## 2. Renaming the folder
 
-Once the puzzle has been edited, you may rename the folder `freudenthal`.
+Once the puzzle has been edited, you may rename the folder `2026-01-02-freudenthal`.
 
 For best practices, use only the following characters:
 - letters (`a–z`, `A–Z`)
 - numbers (`0–9`)
 - hyphens (`-`)
+
+Start each folder name with the ISO date in the format `YYYY-MM-DD`.
 
 ## 3. Title and tags
 
@@ -48,7 +50,7 @@ Add tags at the top of the file to categorize the puzzle, for example:
 \mysection{PUZZLE TITLE}{AUTHOR NAME}{DATE}
 ```
 
-The date must be written as “Month day, year” (e.g. March 17, 2026).
+The date must be written as “Month day, year” (e.g. January 2, 2026).
 
 ## 4. References
 
@@ -69,7 +71,7 @@ Cite your sources by adding the following line in the `.tex` file:
 Go back to the parent root folder and edit `main.tex`, updating the line:
 
 ```latex
-\input{enigmas/freudenthal/text.tex}
+\input{enigmas/2026-01-02-freudenthal/text.tex}
 ```
 
 so that it includes the correct version of your puzzle.
