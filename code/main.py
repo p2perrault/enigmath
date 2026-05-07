@@ -5,12 +5,6 @@ import shutil
 import sys
 import argparse
 
-
-
-
-
-
-
 TRANSLATOR = {
     "fr" : {
         r"{Télécharger le code~}" : r"{Télécharger le code~}",
@@ -77,6 +71,7 @@ def main(language, target_enigma=None):
             os.system(f"scp solution.pdf enigmas/{enigma.name}/{language}/solution.pdf")
     os.system(f"rm solution*")
     for enigma in enigmas:
+        print(f"===> {enigma}")
         os.system(f'"{sys.executable}" make_tags.py -l {language} -e {enigma.name} -b enigmas')
         os.system(f'"{sys.executable}" make_md.py -l {language} -e {enigma.name} -b enigmas')
 
