@@ -23,41 +23,6 @@ interface EnigmaData {
   computer: number | null;
 }
 
-const parseDate = (dateStr?: string | null): number => {
-  if (!dateStr) return 0;
-
-  const months: Record<string, number> = {
-    // English
-    january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
-    july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
-
-    // French
-    janvier: 0, fevrier: 1, février: 1, mars: 2, avril: 3, mai: 4, juin: 5,
-    juillet: 6, aout: 7, août: 7, septembre: 8, octobre: 9, novembre: 10, decembre: 11, décembre: 11,
-  };
-
-  const normalized = dateStr
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, ""); // remove accents
-
-  // Try: "April 21, 2026"
-  let match = normalized.match(/([a-z]+)\s+(\d{1,2}),?\s+(\d{4})/);
-  if (match) {
-    const [, monthStr, day, year] = match;
-    return new Date(Number(year), months[monthStr], Number(day)).getTime();
-  }
-
-  // Try: "21 avril 2026"
-  match = normalized.match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
-  if (match) {
-    const [, day, monthStr, year] = match;
-    return new Date(Number(year), months[monthStr], Number(day)).getTime();
-  }
-
-  return 0;
-};
-
 const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const [lastViewedPhoto, setLastViewedPhoto] = useLastViewedPhoto();
   const lastViewedPhotoRef = useRef<HTMLDivElement>(null);
@@ -453,10 +418,9 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         </div>
 
         {/* ---------------- Gallery ---------------- */}
-        {/*.sort((a, b) => (a.folderName ?? "").localeCompare(b.folderName ?? "")) */}
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
           {filteredImages
-            .sort((a, b) => parseDate(b.date) - parseDate(a.date))
+            .sort((a, b) => (a.folderName ?? "").localeCompare(b.folderName ?? ""))
             .map((img) => (
               <div
                 key={img.id}
