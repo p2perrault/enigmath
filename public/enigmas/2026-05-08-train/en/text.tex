@@ -1,0 +1,428 @@
+%geometry
+%probability
+%optimization
+\mysection{Covering 10 seeds}{Enigmath}{April 24, 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+10 small seeds (modelled by dots) are placed on a table.  
+Your goal is to cover all the seeds with identical upside-down glasses. You may use as many as you want, and a single glass can cover several seeds.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.3}{0} Can you always succeed, regardless of the arrangement of the 10 seeds?
+\item\indicators{3.5}{0} What about with 11 seeds?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item To show that it is always possible to succeed, we model the glasses as unit disks.  
+We can arrange these disks according to a hexagonal tiling of the plane.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+
+% rayon
+\def\r{1}
+
+% décalage vertical pour empilement hexagonal
+\def\h{0.866} % = sqrt(3)/2
+\draw (0,0) node[circle,fill,inner sep=2pt,label=above:{$(0,0)$}] {};
+% dessiner quelques disques
+\foreach \i in {-2,-1,0,1,2} {
+    \foreach \j in {-1,0,1} {
+    
+
+        \pgfmathsetmacro\x{2*\i + mod(\j,2)}
+        \pgfmathsetmacro\y{2*\h*\j}
+
+        \draw (\x,\y) circle (\r);
+    }
+}
+\draw[-, red, thick] (1.00002933,0.57736721) -- (0,1.15473441) -- (-1.00002933,0.57736721) -- (-1.00002933,-0.57736721) -- (0,-1.15473441) -- (1.00002933,-0.57736721) -- (1.00002933,0.57736721);
+
+\end{tikzpicture}
+\end{center}
+
+In this arrangement, centered at $(0,0)$ and denoted $s((0,0))$, the covering density of the disks is
+$$\frac{\pi}{\sqrt{12}} \approx 0.9069.$$
+
+To see this, we consider a fundamental cell of the hexagonal tiling (the regular hexagon $h$ with vertices
+$(\pm 1, \pm \sqrt{3}/3)$ and $(0, \pm 2\sqrt{3}/3)$, shown in red in the figure).
+
+\begin{itemize}
+    \item In each cell, there is exactly 1 disk of area $\pi$.
+    \item The area of $h$, i.e., of a regular hexagon with side length $2/\sqrt{3}$, is $6/\sqrt{3} = \sqrt{12}$.
+\end{itemize}
+
+The disk arrangement is randomly translated by choosing its center $C$ uniformly in $h$. Thus, for a given seed $g_i$, the probability that it is covered by the random arrangement $S = s(C)$ obtained in this way is
+\[
+\mathbb{P}(g_i \in S) = \frac{\pi}{\sqrt{12}} > 0.9.
+\]
+
+The expected number of seeds covered by $S$ is therefore
+\[
+\mathbb{E}\left(\sum_{i=1}^{10} \mathbf{1}_{\{g_i \in S\}}\right)
+= \sum_{i=1}^{10} \mathbb{P}(g_i \in S) > 9.
+\]
+
+Hence, there exists a realization of $S$ that covers all 10 seeds, because otherwise the number of seeds covered by $S$ would always be $\le 9$, and thus the expectation would be $\le 9$.
+
+\item We present a method exploiting the vertical period $2\sqrt{3}$ and horizontal period $2$ of the tiling in order to consider another probability distribution for $C$. More precisely, we choose $C = (x, Y)$, with $Y \sim \mathcal{U}([-\sqrt{3}, \sqrt{3}])$, where $x \in [-1,1]$ is fixed. We denote by $p_a(t) = t \bmod a$ the representative of $t$ modulo $a$ belonging to the interval $[-a/2,\, a/2)$.
+
+For a seed $g_i$ located at $(x_i, y_i)$, we have
+$$
+\mathbb{P}(g_i \in s(C)) = \mathbb{P}\bigl((p_2(x_i - x),\, p_{2\sqrt{3}}(y_i - Y)) \in s((0,0))\bigr).
+$$
+
+We therefore seek the probability that
+\[
+\bigl(p_2(x_i - x),\, p_{2\sqrt{3}}(y_i - Y)\bigr)
+\]
+belongs to the blue region in the figure below (note that 
+$p_{2\sqrt{3}}(y_i - Y)$ follows a uniform distribution on $[-\sqrt{3}, \sqrt{3}]$).
+\begin{center}
+\begin{tikzpicture}
+\draw (-1,-1.73205080757) -- (1,-1.73205080757) -- (1,1.73205080757) -- (-1,1.73205080757) -- (-1,-1.73205080757);
+\filldraw[blue!30, draw=black]
+(1,1.73205080757)
+-- (1,0.73205080757)
+arc[start angle=-90, end angle=-180, radius=1]
+-- cycle;
+\filldraw[blue!30, draw=black]
+(-1,1.73205080757)
+-- (-1,0.73205080757)
+arc[start angle=-90, end angle=0, radius=1]
+-- cycle;
+\filldraw[blue!30, draw=black]
+(1,-1.73205080757)
+-- (1,-0.73205080757)
+arc[start angle=90, end angle=180, radius=1]
+-- cycle;
+\filldraw[blue!30, draw=black]
+(-1,-1.73205080757)
+-- (-1,-0.73205080757)
+arc[start angle=90, end angle=0, radius=1]
+-- cycle;
+\filldraw[blue!30, draw=black]
+(1,0)
+arc[start angle=0, end angle=360, radius=1]
+-- cycle;
+\draw (0,0) node[circle,fill,inner sep=2pt,label=above:{$(0,0)$}] {};
+\end{tikzpicture}
+\end{center}
+We therefore see that this probability is given by
+\[
+\mathbb{P}(g_i \in S(C)) = f\bigl(x_i - x\bigr),
+\]
+where $f$ is the $1$-periodic function defined by
+\[
+f(t) \triangleq h(t) + h(t - 1), \quad \text{for } t \in [0,1],
+\]
+and where the function $h$ is defined on $[-1,1]$ by
+\[
+h(t) \triangleq \frac{\sqrt{1 - t^2}}{\sqrt{3}}.
+\]
+
+It therefore suffices to show that
+\[
+\min_{x_1,\dots,x_{11}} \max_{x} \sum_{i=1}^{11} f\bigl(x_i - x\bigr) > 10.
+\]
+
+We will in fact show that
+\[
+\min_{x_1,\dots,x_{n}} \max_{x} \sum_{i=1}^{n} f\bigl(x_i - x\bigr)
+\]
+is achieved for $x_i = i/n,$
+yielding\footnote{Using the first-order condition and the symmetry \( f(x) = f(1 - x) \).}
+\[
+\max_{x} \sum_{i=1}^{11} f\bigl(i/11 - x\bigr) = 
+\sum_{i=1}^{11} f\bigl(i/11 - 0.5/11\bigr)\approx 10.0057 > 10.
+\]
+\begin{theorem}
+Let $f$ be a $1$-periodic, even, and concave function on $[0,1].$ Then
+$$
+\min_{x_1,\dots,x_{n}} \max_{x} \sum_{i=1}^{n} f\bigl(x_i - x\bigr)
+$$
+is attained for $x_i = i/n.$
+\end{theorem}
+
+\begin{proof}
+For \(z_1, z_2\) on the circle \(\mathbb{S}^1\), we denote by \(\widehat{z_1 z_2}\) the closed sub-arc of \(\mathbb{S}^1\) going from \(z_1\) to \(z_2\) in the counterclockwise direction. We also denote by 
+\[
+|\widehat{z_1 z_2}| \triangleq \min(d(z_1,z_2), 2\pi - d(z_1,z_2))
+\]
+the length of this arc, where $d(z_1,z_2)$ is the shortest arc distance between \(z_1\) and \(z_2\). Note that the points \(z_1\) and \(z_2\) partition \(\mathbb{S}^1\) into two sub-arcs: \(\widehat{z_1 z_2}\) and \(\widehat{z_2 z_1}\).
+
+For \(\phi \in \mathbb{R}\) and \(z \in \mathbb{S}^1\), we denote by \(\rho_\phi(z) \triangleq e^{i\phi} z\) the rotation of \(z\) by angle \(\phi\) in the counterclockwise direction.
+
+We therefore consider the following equivalent problem:
+$$
+\min_{z_1,\dots,z_{n}} \max_{z} \sum_{i=1}^{n} f\bigl(d(z_i,z)\bigr)
+= \min_{z_1,\dots,z_{n}} \max_{z} \sum_{i=1}^{n} f\bigl(|\widehat{zz_i}|\bigr),
+$$
+with $f$ a $2\pi$-periodic, even, and concave function on $[0,2\pi].$
+
+\begin{lemma}[local maxima]
+Let $z_1, z_2$ be points on the circle and suppose $|\widehat{z_2 z_1}|/2 > \varepsilon > 0.$ Then:
+\begin{itemize}
+    \item For $z \in \widehat{z_1 z_2},$
+    \[
+    f(|\widehat{zz_1}|) + f(|\widehat{zz_2}|)
+    \le
+    f(|\widehat{z\rho_{-\varepsilon}(z_1)}|) + f(|\widehat{z\rho_{\varepsilon}(z_2)}|).
+    \]
+
+    \item For $z \in \widehat{\rho_{\varepsilon}(z_2)\rho_{-\varepsilon}(z_1)},$
+    \[
+    f(|\widehat{zz_1}|) + f(|\widehat{zz_2}|)
+    \ge
+    f(|\widehat{z\rho_{-\varepsilon}(z_1)}|) + f(|\widehat{z\rho_{\varepsilon}(z_2)}|).
+    \]
+\end{itemize}
+\end{lemma}
+\begin{proof}
+For the first point, we have
+$$
+|\widehat{zz_1}|\geq|\widehat{z\rho_{-\varepsilon}(z_1)}| = |\widehat{zz_1}| - \varepsilon
+\geq |\widehat{zz_2}| + \varepsilon = |\widehat{z\rho_{\varepsilon}(z_2)}|
+\ge |\widehat{zz_2}|.
+$$
+By concavity, we have the following two inequalities, and we obtain the result by adding them:
+\begin{align*}
+f(|\widehat{zz_1}| - \varepsilon) 
+&\geq f(|\widehat{zz_1}|)\frac{|\widehat{zz_1}|-|\widehat{zz_2}|-\varepsilon}{|\widehat{zz_1}|-|\widehat{zz_2}|} 
++ f(|\widehat{zz_2}|)\frac{\varepsilon}{|\widehat{zz_1}|-|\widehat{zz_2}|},\\
+f(|\widehat{zz_2}| + \varepsilon) 
+&\geq f(|\widehat{zz_1}|)\frac{\varepsilon}{|\widehat{zz_1}|-|\widehat{zz_2}|} 
++ f(|\widehat{zz_2}|)\frac{|\widehat{zz_1}|-|\widehat{zz_2}|-\varepsilon}{|\widehat{zz_1}|-|\widehat{zz_2}|}.
+\end{align*}
+
+For the second point, similarly we have
+$$
+|\widehat{z\rho_{\varepsilon}(z_2)}|=|\widehat{zz_2}| + \varepsilon
+\geq |\widehat{zz_2}|
+\geq |\widehat{zz_1}|
+\geq |\widehat{zz_1}| - \varepsilon = |\widehat{z\rho_{-\varepsilon}(z_1)}|,
+$$
+and
+\begin{align*}
+f(|\widehat{zz_1}|) 
+&\geq f(|\widehat{zz_1}|-\varepsilon)
+\frac{|\widehat{zz_2}|-|\widehat{zz_1}|+ \varepsilon}{|\widehat{zz_2}|-|\widehat{zz_1}| + 2\varepsilon}
++ f(|\widehat{zz_2}|+\varepsilon)
+\frac{\varepsilon}{|\widehat{zz_2}|-|\widehat{zz_1}|+2\varepsilon},
+\\
+f(|\widehat{zz_2}|) 
+&\geq f(|\widehat{zz_1}|-\varepsilon)
+\frac{\varepsilon}{|\widehat{zz_2}|-|\widehat{zz_1}|+2\varepsilon}
++ f(|\widehat{zz_2}|+\varepsilon)
+\frac{|\widehat{zz_2}|-|\widehat{zz_1}|+ \varepsilon}{|\widehat{zz_2}|-|\widehat{zz_1}| + 2\varepsilon}.
+\end{align*}
+{}
+\end{proof}
+Let \(\omega = (z_1,\ldots,z_n)\), ordered in the counterclockwise direction. We assume that the indexing is extended periodically so that \(z_{k+n} = z_k\) for all \(k \in \mathbb{Z}\).
+
+For \(1 \le k \le n\) and \(\Delta \in \mathbb{R}\), we define \(\tau_{k,\Delta} : (\mathbb{S}^1)^n \to (\mathbb{S}^1)^n\) by
+\[
+\tau_{k,\Delta}(z_1,\ldots,z_k,z_{k+1},\ldots,z_n)
+\triangleq
+(z_1,\ldots,\rho_{-\Delta}(z_k),\,\rho_{\Delta}(z_{k+1}),\ldots,z_n).
+\]
+
+If \(z_{k-1} \neq z_k\) and \(z_{k+1} \neq z_{k+2}\), then \(\tau_{k,\Delta}(\omega)\) preserves the ordering of \(\omega\) for sufficiently small \(\Delta > 0\).
+
+Given \(\boldsymbol{\Delta} = (\Delta_1,\ldots,\Delta_n) \in \mathbb{R}^n\), we set
+\[
+\tau_{\boldsymbol{\Delta}}
+\triangleq
+\tau_{n,\Delta_n}\circ \cdots \circ \tau_{2,\Delta_2}\circ \tau_{1,\Delta_1},
+\qquad
+\omega' \triangleq \tau_{\boldsymbol{\Delta}}(\omega).
+\]
+
+Denoting \(\alpha_k \triangleq |\widehat{z_k z_{k+1}}|\) and 
+\[
+\alpha_k' \triangleq |\widehat{z_k' z_{k+1}'}|
+= |\widehat{\rho_{-\Delta_k+\Delta_{k-1}}(z_k)\,\rho_{-\Delta_{k+1}+\Delta_k}(z_{k+1})}|
+\]
+for \(k = 1,\ldots,n\), we obtain the linear system of \(n\) equations:
+\begin{align}
+\label{system}
+\alpha_k' = \alpha_k - \Delta_{k-1} + 2\Delta_k - \Delta_{k+1}, \qquad (1 \le k \le n),
+\end{align}
+which holds as soon as \(\sum_{k=1}^n \alpha_k' = 2\pi\), or equivalently, if \(\omega'\) is ordered counterclockwise.
+
+We define
+\[
+\text{sep}(\omega) \triangleq \min_{1 \le \ell \le n} \alpha_\ell.
+\]
+
+Then \eqref{system} holds as soon as
+\begin{align}\label{DeltaSuffCond}
+\max_{1 \le k \le n} |\Delta_k| \le \tfrac{1}{4}\,\text{sep}(\omega),
+\end{align}
+in which case the configurations
+\begin{align}\label{omeganell}
+\omega_{\boldsymbol{\Delta}}^{(\ell)}
+\triangleq
+\tau_{n,\Delta_n}\circ \cdots \circ \tau_{2,\Delta_2}\circ \tau_{1,\Delta_1}(\omega),
+\qquad (\ell = 1,\ldots,n)
+\end{align}
+are all ordered in the counterclockwise direction. If the components of \(\boldsymbol{\Delta}\) are positive, one can replace ``\(1/4\)'' in \eqref{DeltaSuffCond} by ``\(1/2\)''.
+\begin{lemma}[$\boldsymbol{\Delta}^*$]\label{Delta*}
+Let \(\omega = (z_1,\ldots,z_n)\) and \(\omega' = (z_1',\ldots,z_n')\) be two configurations of \(n\) points on \(\mathbb{S}^1\), ordered in the counterclockwise direction. Then there exists a unique \(\boldsymbol{\Delta}^* = (\Delta_1^*,\ldots,\Delta_n^*) \in \mathbb{R}^n\) such that:
+\begin{itemize}
+\item[(a)] \(\Delta_k^* \ge 0\), for \(k = 1,\ldots,n\),
+\item[(b)] \(\Delta_j^* = 0\) for some \(j \in \{1,\ldots,n\}\),
+\item[(c)] \(\tau_{\boldsymbol{\Delta}^*}(\omega)\) is a rotation of \(\omega'\).
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The system \eqref{system} can be written in the form
+\begin{align}
+\label{ADB}
+A\boldsymbol{\Delta} = \boldsymbol{\beta},
+\end{align}
+where
+\[
+A \triangleq
+\begin{pmatrix}
+2 & -1 & 0 & 0 & \cdots & -1\\
+-1 & 2 & -1 & 0 & \cdots & 0\\
+\vdots &   &   &   &   & \vdots\\
+0 & 0 & \cdots & -1 & 2 & -1\\
+-1 & 0 & \cdots & 0 & -1 & 2
+\end{pmatrix},
+\quad
+\boldsymbol{\Delta} \triangleq
+\begin{pmatrix}
+\Delta_1\\
+\Delta_2\\
+\vdots\\
+\\
+\Delta_n
+\end{pmatrix},
+\quad
+\boldsymbol{\beta} \triangleq
+\begin{pmatrix}
+\alpha_1' - \alpha_1\\
+\alpha_2' - \alpha_2\\
+\vdots\\
+\\
+\alpha_n' - \alpha_n
+\end{pmatrix}.
+\]
+
+It is straightforward to verify that \(\ker A = (\operatorname{Im} A)^\perp = \operatorname{span}(\boldsymbol{1})\), where \(\boldsymbol{1} = (1,\ldots,1)^T\).
+
+Since \(\boldsymbol{\beta}^T \boldsymbol{1} = \sum_{k=1}^n (\alpha_k' - \alpha_k) = 0\), we have \(\boldsymbol{\beta} \in (\ker A)^\perp = \operatorname{Im} A\), and the linear system \eqref{ADB} always admits a solution \(\boldsymbol{\Delta}\).
+
+Let \(j \in \{1,\ldots,n\}\) be such that \(\Delta_j = \min_{1 \le k \le n} \Delta_k\). By subtracting \(\Delta_j \boldsymbol{1}\) from \(\boldsymbol{\Delta}\), we obtain the desired vector \(\boldsymbol{\Delta}^*\).
+
+Since \(\ker A = \operatorname{span}(\boldsymbol{1})\), there is at most one solution of \eqref{ADB} satisfying (a) and (b), which proves the uniqueness of \(\boldsymbol{\Delta}^*\). Property (c) follows directly from the fact that \(\omega\) and \(\omega'\) are both ordered counterclockwise.
+\end{proof}
+\begin{lemma}[on the index $j$]\label{lemmaell}
+Let \(\omega = (z_1,\ldots,z_n)\) be a configuration of \(n\) distinct points on \(\mathbb{S}^1\), ordered in the counterclockwise direction.  
+We assume that \(\boldsymbol{\Delta} = (\Delta_1,\ldots,\Delta_n) \in \mathbb{R}^n\) satisfies:
+\begin{itemize}
+\item[(a)] \(0 \le \Delta_k \le \tfrac{1}{2}\,\mathrm{sep}(\omega)\) for \(k=1,\ldots,n\),
+\item[(b)] there exists \(j \in \{1,\ldots,n\}\) such that \(\Delta_j = 0\).
+\end{itemize}
+We define \(\omega' \triangleq \tau_{\boldsymbol{\Delta}}(\omega) = (z_1',\ldots,z_n')\). Then
+\[
+\widehat{z_j' z_{j+1}'} \subset \widehat{z_j z_{j+1}}
+\]
+and
+\begin{equation*}
+\sum_{i=1}^{n} f\bigl(|\widehat{zz_i}|\bigr) \ge \sum_{i=1}^{n} f\bigl(|\widehat{zz'_i}|\bigr)
+\qquad \bigl(z \in \widehat{z_j' z_{j+1}'}\bigr).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Recalling \eqref{omeganell}, condition (a) implies that the configurations
+\[
+\omega_{\boldsymbol{\Delta}}^{(\ell)} \triangleq (z_1^{(\ell)},\ldots,z_n^{(\ell)})
+\]
+are ordered in the counterclockwise direction. Since \(\Delta_j = 0\) and \(\Delta_k \ge 0\) for all \(k = 1,\ldots,n\), the points \(z_j^{(\ell)}\) and \(z_{j+1}^{(\ell)}\) are moved at most once when \(\ell\) varies from \(1\) to \(n\), and they move closer to each other while remaining in the complement of all other sub-arcs \(\widehat{z_k^{(\ell)} z_{k+1}^{(\ell)}}\), i.e.,
+\[
+\widehat{z_j' z_{j+1}'} = \widehat{z_j^{(n)} z_{j+1}^{(n)}} 
+\subseteq \widehat{z_j^{(\ell)} z_{j+1}^{(\ell)}} 
+\subseteq \widehat{z_{k+1}^{(\ell)} z_k^{(\ell)}},
+\]
+for \(k \in \{1,\ldots,n\} \setminus \{j\}\) and \(\ell \in \{1,\ldots,n\}\).
+
+The Local maxima lemma (second point for \(k \in \{1,\ldots,n\} \setminus \{j\}\) and first point for \(k = j\)) implies that, for \(\ell = 1,\ldots,n\), we have
+\[
+\sum_{k=1}^{n} f\bigl(|\widehat{zz_{k}^{(\ell-1)}}|\bigr)
+\ge 
+\sum_{k=1}^{n} f\bigl(|\widehat{zz_{k}^{(\ell)}}|\bigr)
+\quad \text{for } z \in \widehat{z_j^{(\ell)} z_{j+1}^{(\ell)}}.
+\]
+\end{proof}
+
+We now proceed to the proof of the Theorem. Let \(\omega = (z_1,\ldots,z_n)\) be a non-equidistributed configuration of \(n\) points (not necessarily distinct) on \(\mathbb{S}^1\), ordered in the counterclockwise direction. By the \(\boldsymbol{\Delta}^*\) Lemma, there exists an equidistributed configuration \(\omega'\) (i.e. \(\alpha_k' = 2\pi/n\) for \(k=1,\ldots,n\)) and a vector \(\boldsymbol{\Delta}^* = (\Delta_1^*,\ldots,\Delta_n^*)\) such that (a) \(\omega' = \tau_{\boldsymbol{\Delta}^*}(\omega)\), (b) \(\Delta_k^* \ge 0\) for \(k=1,\ldots,n\), and (c) \(\Delta_j^* = 0\) for some \(j \in \{1,\ldots,n\}\). Then \eqref{system} is satisfied with \(\alpha_k \triangleq |\widehat{z_k z_{k+1}}|\) and \(\alpha_k' \triangleq 2\pi/n\). Since \(\omega\) is not equidistributed, we have \(\Delta_k^* > 0\) for at least one index \(k\).
+
+\medskip
+
+For \(0 \le t \le 1\), we define \(\omega^t \triangleq \tau_{t\boldsymbol{\Delta}^*}(\omega) = (z_1^t,\ldots,z_n^t)\), and for \(k = 1,\ldots,n\), we set \(\alpha_k^t \triangleq |\widehat{z_k^t z_{k+1}^t}|\). Recalling \eqref{system}, we observe that
+\begin{align*}
+\alpha_k^t 
+&= \alpha_k - t(\Delta_{k-1}^* - 2\Delta_k^* + \Delta_{k+1}^*) \\
+&= \alpha_k + t\bigl(2\pi/n - \alpha_k\bigr) \\
+&= (1-t)\alpha_k + t(2\pi/n),
+\end{align*}
+for \(0 \le t \le 1\) and \(k = 1,\ldots,n\). In particular,
+\[
+\mathrm{sep}(\omega^t) \ge t(2\pi/n).
+\]
+
+Now let \(0 < t < s < \min\bigl(1,\,t(1+\pi/(nD))\bigr)\), where \(D \triangleq \max\{\Delta_k^* : 1 \le k \le n\}\). Then the Lemma on the index $j$ (applied with \(\omega^t\), \((s-t)\boldsymbol{\Delta}^*\), and \(\tau_{\boldsymbol{\Delta}}(\omega) = \omega^s\)) implies that there exists an index \(j\) such that
+\[
+\widehat{z_j^s z_{j+1}^s} \subseteq \widehat{z_j^t z_{j+1}^t}
+\]
+and
+\begin{equation*}
+\sum_{i=1}^{n} f\bigl(|\widehat{zz_i^t}|\bigr) \ge \sum_{i=1}^{n} f\bigl(|\widehat{zz_i^s}|\bigr) 
+\qquad \bigl(z \in \widehat{z_j^s z_{j+1}^s}\bigr).
+\end{equation*}
+
+We now consider the function
+\[
+h(t) \triangleq \max\left\{\sum_{i=1}^{n} f\bigl(|\widehat{zz_i^t}|\bigr) : z \in \widehat{z_j^t z_{j+1}^t}\right\},
+\qquad (0 \le t \le 1),
+\]
+which is continuous on \([0,1]\) since \(\omega^t\) depends continuously on \(t\).
+
+We observe that
+\[
+h(t) \ge \max\left\{\sum_{i=1}^{n} f\bigl(|\widehat{zz_i^t}|\bigr) : z \in \widehat{z_j^s z_{j+1}^s}\right\}
+\ge \max\left\{\sum_{i=1}^{n} f\bigl(|\widehat{zz_i^s}|\bigr) : z \in \widehat{z_j^s z_{j+1}^s}\right\}
+= h(s),
+\]
+for \(0 < t < s < \min(1, t(1+\pi/(nD)))\). Thus \(h\) is decreasing on \((0,1)\), and therefore decreasing on the whole interval \([0,1]\). We obtain the desired inequality
+\[
+\max_z \sum_{i=1}^{n} f\bigl(|\widehat{zz_i}|\bigr) \ge h(0) \ge h(1) = \max_z \sum_{i=1}^{n} f\bigl(|\widehat{zz'_i}|\bigr),
+\]
+where the last equality follows from the fact that \(\omega'\) is equidistributed, and that the maximum over \(\mathbb{S}^1\) coincides with the maximum over \(\widehat{z_j' z_{j+1}'}\).
+
+\end{proof}
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+In 2008, the Japanese puzzle designer Naoki Inaba \cite{inabaSuuri4} proposed a now-classical geometric problem: given a configuration of 10 points in the plane, is it always possible to cover them with fixed-radius pieces, assumed to be disjoint? He proved that the answer is yes using a probabilistic method. This result naturally led to the study of the maximal parameter \(k\) such that any configuration of \(k\) points can be covered by disjoint disks. Inaba shows that \(k \ge 10\), while it is immediate that \(k\) is finite by considering configurations on sufficiently dense grids.
+
+This problem was later popularized in the puzzle community, notably by Peter Winkler, who improved the lower bound to \(k \ge 12\), and exhibited configurations of 60 points that cannot be covered by disjoint disks. Subsequently,
+\cite{aloupis2012covering} exhibited a set of \(45\) points that cannot be covered by disjoint disks.
+
+The second question relies on results from \cite{hardin2013polarization} on regularly spaced configurations.
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
