@@ -28,6 +28,34 @@ TRANSLATOR = {
         },
 }
 
+def get_latest_enigma_folder():
+    folders = [
+        f for f in Path("../public/enigmas").iterdir()
+        if f.is_dir()
+    ]
+    folders.sort(key=lambda x: x.name, reverse=True)
+
+    return folders[0] if folders else None
+
+def update_gitignore(latest_folder: Path):
+    GITIGNORE_PATH = Path("../.gitignore")
+
+    pdf_path = f"public/enigmas/{latest_folder.name}/*/solution.pdf"
+    content = GITIGNORE_PATH.read_text().splitlines()
+
+    # remove previous dynamic entry if it exists
+    content = [
+        line for line in content
+        if not line.startswith("public/enigmas/")
+    ]
+
+    # add new rule
+    content.append(pdf_path)
+
+    GITIGNORE_PATH.write_text("\n".join(content) + "\n")
+
+    print(f"Added to .gitignore: {pdf_path}")
+
 def copytree_no_overwrite(src, dst):
     for root, dirs, files in os.walk(src):
         rel_path = os.path.relpath(root, src)
@@ -128,6 +156,8 @@ def template(language):
     os.system(f"rm template.zip")
 
 if __name__ == "__main__":
+    last_enigma = get_latest_enigma_folder()
+    update_gitignore(last_enigma)
     parser = argparse.ArgumentParser()
     parser.add_argument("-e", "--enigma", nargs="+", help="Run only one enigma (folder name)")
     parser.add_argument("-p", "--push_only", action="store_true")
