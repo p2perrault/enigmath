@@ -112,6 +112,16 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       : `/enigmas/${encodeURIComponent(folder)}/${lang}/solution.pdf`;
 
     const response = await fetch(url);
+    if (!response.ok) {
+      setDownloading(false);
+      setProgress(0);
+
+      alert(lang === "en"
+        ? "Available soon"
+        : "Prochainement disponible"
+      );
+      return;
+    }
     const total = Number(response.headers.get("Content-Length"))  || 0;
 
     if (!response.body) {
