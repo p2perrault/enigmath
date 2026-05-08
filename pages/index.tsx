@@ -33,6 +33,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const [progress, setProgress] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [toast, setToast] = useState<string | null>(null);
+  const [toastVisible, setToastVisible] = useState(false);
   const t = {
     fr: {
       search: "Rechercher...",
@@ -123,7 +124,17 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
           : "Prochainement disponible"
       );
 
-      setTimeout(() => setToast(null), 2500);
+      setToastVisible(true);
+
+      // visible 2s puis fade-out
+      setTimeout(() => {
+        setToastVisible(false);
+
+        // laisse le temps à l'animation de finir
+        setTimeout(() => {
+          setToast(null);
+        }, 300);
+      }, 2000);
 
       return;
     }
@@ -619,9 +630,12 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             </div>
           </div>
         </div>
-      )}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-black text-white px-4 py-2 rounded-full shadow-lg z-50 text-sm">
+        <div
+          className={`fixed bottom-6 left-1/2 -translate-x-1/2 bg-black text-white px-4 py-2 rounded-full shadow-lg z-50 text-sm transition-all duration-300
+            ${toastVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}
+          `}
+        >
           {toast}
         </div>
       )}
