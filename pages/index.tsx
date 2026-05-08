@@ -32,6 +32,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const [downloading, setDownloading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
+  const [toast, setToast] = useState<string | null>(null);
   const t = {
     fr: {
       search: "Rechercher...",
@@ -116,10 +117,14 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       setDownloading(false);
       setProgress(0);
 
-      alert(lang === "en"
-        ? "Available soon"
-        : "Prochainement disponible"
+      setToast(
+        lang === "en"
+          ? "Available soon"
+          : "Prochainement disponible"
       );
+
+      setTimeout(() => setToast(null), 2500);
+
       return;
     }
     const total = Number(response.headers.get("Content-Length"))  || 0;
@@ -613,6 +618,11 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
               </ReactMarkdown>
             </div>
           </div>
+        </div>
+      )}
+      {toast && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-black text-white px-4 py-2 rounded-full shadow-lg z-50 text-sm">
+          {toast}
         </div>
       )}
     </>
