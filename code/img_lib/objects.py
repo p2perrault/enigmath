@@ -1,5 +1,16 @@
 from manim import *
 
+class Railcar:
+    def __init__(self, stroke_width, color="#94AEBB"):
+        self.car = Rectangle(width=4, height=4, color=BLACK, fill_color="#C6BAA2", stroke_width=stroke_width, fill_opacity=1)
+        c = Rectangle(width=.4, height=4/3, color=BLACK, fill_color="#83584F", stroke_width=stroke_width, fill_opacity=1)
+        self.c = VGroup(*[c.copy().shift(i*.4*LEFT) for i in range(10)]).move_to(ORIGIN).shift(4/3*DOWN)
+        self.roof = Rectangle(width=4.4, height=.3, color=BLACK, fill_color="#636363", stroke_width=stroke_width, fill_opacity=1).shift(-2*DOWN)
+        self.window = Rectangle(width=4/3, height=.25*4, color=BLACK, fill_color=color, stroke_width=stroke_width, fill_opacity=1).shift(-.2*DOWN)
+        self.wheel = Wheel().make().scale(.7).shift(2*DOWN)
+    def make(self):
+        return VGroup(self.car, self.c, self.roof, self.window.copy().shift(LEFT),  self.window.copy().shift(-LEFT), self.wheel.copy().shift(LEFT), self.wheel.copy().shift(-LEFT))
+    
 class Wheel:
     def __init__(self, color="#777777"):
         epsilon = .17

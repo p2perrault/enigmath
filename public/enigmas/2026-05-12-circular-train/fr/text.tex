@@ -1,0 +1,108 @@
+%logique
+%informatique
+\mysection{Le train circulaire}{Enigmath}{12 mai 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Vous vous trouvez dans un train formant une boucle circulaire, dont vous ignorez le nombre exact $N$ de wagons. Depuis n’importe quel wagon, vous pouvez passer au wagon suivant ou précédent ; en parcourant suffisamment de wagons dans une même direction, vous finirez inévitablement par revenir à votre point de départ.
+
+Chaque wagon contient une unique ampoule commandée par un interrupteur situé dans ce même wagon. Au départ, l’état des ampoules (allumées ou éteintes) est arbitraire et inconnu.
+
+Vous ne pouvez ni marquer les wagons, ni laisser d’indice matériel permettant de les distinguer. De plus, l’ampoule d’un wagon n’est visible que depuis l’intérieur de celui-ci.
+
+Les seules actions autorisées sont :
+\begin{itemize}
+    \item allumer ou éteindre l’ampoule du wagon dans lequel vous vous trouvez ;
+    \item passer d’un wagon à un wagon adjacent.
+\end{itemize}
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{1.0}{0} Comment déterminer avec certitude $N$ ?
+\item \indicators{1.4}{0} Peut-on déterminer $N$ en parcourant une distance linéaire en \(N\) ?
+\end{enumerate}
+\subsection*{Solution}
+\begin{enumerate}
+    \item Choisissons arbitrairement un wagon de départ et notons l’état initial de son ampoule (allumée ou éteinte). On parcourt ensuite le train toujours dans le même sens. À chaque fois que l’on rencontre un wagon dont l’ampoule est dans le même état que celle du wagon de départ, on inverse l’état de cette ampoule, puis on revient immédiatement au wagon de départ en comptant soigneusement le nombre de wagons traversés.
+
+\begin{itemize}
+    \item Si, en revenant au wagon de départ, on constate que son ampoule a changé d’état, alors cela signifie que le wagon que l’on vient de modifier était en réalité le wagon de départ lui-même. Le nombre de wagons comptés correspond donc exactement au nombre total de wagons du train.
+    
+    \item En revanche, si l’ampoule du wagon de départ n’a pas changé d’état, alors le wagon modifié était distinct du wagon de départ. On recommence alors le même procédé.
+\end{itemize}
+
+Comme à chaque étape on réduit le nombre de wagons ayant le même état que le wagon de départ, le processus finit nécessairement par revenir au wagon initial, ce qui permet de déterminer avec certitude le nombre exact de wagons du train.
+
+Dans le pire des cas, la distance parcourue est donnée par $    \sum_{i=1}^{N} 2i
+    =
+    N(N+1).$ 
+
+\item Pour chaque entier
+\[
+k = 1,2,3,\dots,
+\]
+on applique la procédure suivante :
+
+\begin{enumerate}
+    \item parcourir successivement \(2^k\) wagons dans une direction fixée ;
+    
+    \item au cours de ce trajet, éteindre systématiquement toutes les ampoules rencontrées ;
+    
+    \item une fois le \(2^k\)-ième wagon atteint, y allumer l’ampoule ;
+    
+    \item revenir ensuite vers le point de départ en empruntant le chemin inverse.
+\end{enumerate}
+
+Deux cas peuvent alors se présenter :
+
+\begin{itemize}
+    \item si, au cours du trajet de retour, on rencontre un wagon dont l’ampoule est allumée, cela signifie nécessairement qu’un tour complet du train a été effectué ; le nombre exact de wagons peut alors être déduit du nombre de déplacements réalisés ;
+    
+    \item sinon, cela signifie que
+    \[
+    2^k < N,
+    \]
+    où \(N\) désigne le nombre total de wagons. On recommence alors la procédure avec la valeur suivante de \(k\).
+\end{itemize}
+
+Comme la suite des puissances de deux est non bornée, il existe nécessairement un entier \(k\) tel que
+\[
+2^k \ge N.
+\]
+L’algorithme termine donc toujours en un nombre fini d’étapes et permet de déterminer avec certitude la taille exacte du train.
+
+\medskip
+
+On peut encore améliorer cette stratégie en fusionnant partiellement les phases de retour et d’exploration. En effet, pendant le trajet de retour associé à une valeur donnée de \(k\), il est possible de commencer simultanément l’exploration correspondant à \(k+1\), en modifiant déjà l’état des ampoules rencontrées et en considérant le dernier wagon atteint comme nouveau point de référence. Ainsi, une partie des déplacements est mutualisée.
+
+Dans le pire cas, lorsque
+\[
+2^{\ell} < N \le 2^{\ell+1},
+\]
+la distance totale parcourue est majorée par
+\[
+\sum_{k=1}^{\ell} 2^k + N
+=
+2^{\ell+1}-1+N
+\le 3N.
+\]
+
+Ainsi, même dans le pire des cas, la distance totale parcourue demeure linéaire en fonction du nombre de wagons.
+
+\end{enumerate}
+
+
+
+
+\subsection*{Notes et références}
+Ce problème est connu en anglais sous le nom de \emph{The Circular Train}. Il a été proposé par Ben Tupper dans la rubrique \emph{Riddler Classic} du site \emph{FiveThirtyEight}~\cite{FiveThirtyEightTrain}. Une discussion détaillée de la solution officielle est donnée dans~\cite{FiveThirtyEightSolution}. Voir également~\cite{TimBlackTrain} pour une analyse complémentaire et plusieurs optimisations de la stratégie.
+
+
+
+
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

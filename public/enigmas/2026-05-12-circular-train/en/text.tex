@@ -1,0 +1,111 @@
+%logic
+%computer science
+\mysection{The circular train}{Enigmath}{May 12, 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+You are inside a train arranged in a circular loop, whose exact number \(N\) of cars is unknown. From any car, you may move to the next or previous one; by continuing long enough in the same direction, you will inevitably return to your starting point.
+
+Each car contains a single light bulb controlled by a switch located inside that same car. Initially, the states of the bulbs (on or off) are arbitrary and unknown.
+
+You may neither mark the cars nor leave any physical clue allowing them to be distinguished. Moreover, the bulb of a car is visible only from inside that car.
+
+The only allowed actions are:
+\begin{itemize}
+    \item turning on or off the bulb in the car you are currently in;
+    \item moving from one car to an adjacent car.
+\end{itemize}
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.0}{0} How can one determine \(N\) with certainty?
+\item\indicators{1.4}{0} Is it possible to determine \(N\) while traveling only a linear distance in \(N\)?
+\end{enumerate}
+
+\subsection*{Solution}
+
+\begin{enumerate}
+
+\item Choose an arbitrary starting car and record the initial state of its bulb (on or off). Then traverse the train always in the same direction. Whenever you encounter a car whose bulb is in the same state as the bulb of the starting car, flip the state of that bulb, and immediately return to the starting car while carefully counting the number of cars traversed.
+
+\begin{itemize}
+    \item If, upon returning to the starting car, you observe that its bulb has changed state, then the car you just modified was in fact the starting car itself. Therefore, the number of cars counted is exactly the total number of cars in the train.
+    
+    \item Otherwise, if the bulb of the starting car has not changed state, then the modified car was distinct from the starting car. One then repeats the same procedure.
+\end{itemize}
+
+Since at each step the number of cars sharing the same state as the starting car decreases, the process must eventually return to the initial car, allowing the exact number of cars in the train to be determined with certainty.
+
+In the worst case, the distance traveled is
+\[
+\sum_{i=1}^{N} 2i
+=
+N(N+1).
+\]
+
+\item For each integer
+\[
+k = 1,2,3,\dots,
+\]
+apply the following procedure:
+
+\begin{enumerate}
+    \item move successively through \(2^k\) cars in a fixed direction;
+    
+    \item during this traversal, systematically turn off every bulb encountered;
+    
+    \item once the \(2^k\)-th car is reached, turn on its bulb;
+    
+    \item then return to the starting point by retracing the same path.
+\end{enumerate}
+
+Two cases may then occur:
+
+\begin{itemize}
+    \item if, during the return trip, one encounters a car whose bulb is on, this necessarily means that a complete loop around the train has been made; the exact number of cars can then be deduced from the number of moves performed;
+    
+    \item otherwise, this means that
+    \[
+    2^k < N,
+    \]
+    where \(N\) denotes the total number of cars. The procedure is then repeated with the next value of \(k\).
+\end{itemize}
+
+Since the sequence of powers of two is unbounded, there necessarily exists an integer \(k\) such that
+\[
+2^k \ge N.
+\]
+Thus the algorithm always terminates after finitely many steps and determines the exact size of the train with certainty.
+
+\medskip
+
+This strategy can be improved further by partially merging the return and exploration phases. Indeed, during the return trip associated with a given value of \(k\), one may simultaneously begin the exploration corresponding to \(k+1\), already modifying the states of the encountered bulbs and treating the last reached car as a new reference point. In this way, part of the movement is shared.
+
+In the worst case, when
+\[
+2^{\ell} < N \le 2^{\ell+1},
+\]
+the total distance traveled is bounded above by
+\[
+\sum_{k=1}^{\ell} 2^k + N
+=
+2^{\ell+1}-1+N
+\le 3N.
+\]
+
+Hence, even in the worst case, the total distance traveled remains linear in the number of cars.
+
+\end{enumerate}
+
+\subsection*{Notes and References}
+
+This problem is known in English as \emph{The Circular Train}. It was proposed by Ben Tupper in the \emph{Riddler Classic} column of the website \emph{FiveThirtyEight}~\cite{FiveThirtyEightTrain}. A detailed discussion of the official solution is given in~\cite{FiveThirtyEightSolution}. See also~\cite{TimBlackTrain} for an additional analysis and several optimizations of the strategy.
+
+\bibliography{\currfiledir../sources.bib}
+
+\newpage
