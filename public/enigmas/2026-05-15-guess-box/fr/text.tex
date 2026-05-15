@@ -1,0 +1,147 @@
+%théorie des ensembles
+\mysection{Devine ce qu'il y a dans la boîte}{Enigmath}{15 mai 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+On suppose qu’il existe une suite infinie de boîtes, numérotées par $
+\mathbb{N}=\{0,1,2,\dots\}.
+$
+Chaque boîte contient un nombre réel. Aucune hypothèse n’est faite sur la manière dont ces nombres réels sont choisis.
+
+Vous formez une équipe de 100 mathématiciens, et le défi est le suivant : chaque mathématicien peut ouvrir autant de boîtes qu’il le souhaite, même une infinité d’entre elles, mais il doit ensuite deviner le contenu d’une boîte qu’il n’a pas ouverte.
+
+Après le tour d’un mathématicien, toutes les boîtes sont refermées, puis le mathématicien suivant joue à son tour.
+
+Aucune communication n’est autorisée entre les mathématiciens une fois le jeu commencé, mais ils peuvent se mettre d’accord sur une stratégie à l’avance.
+
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{1.4}{0} Trouver une stratégie telle qu’au plus un mathématicien échoue. L’axiome du choix est autorisé.
+
+\item \indicators{1.5}{0} Supposons maintenant qu’il y ait un nombre dénombrable infini de mathématiciens. En autorisant l’axiome du choix, peut-on garantir que tous, sauf un nombre fini d’entre eux, devinent correctement ?
+
+\item\indicators{1.6}{0} Peut-on garantir que tous, sauf un seul, devinent correctement ?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Si
+\(
+u=(u_n)_{n\in\mathbb N}
+\) et \(
+v=(v_n)_{n\in\mathbb N}
+\)
+sont des suites de nombres réels, on dit que
+$
+u\sim v
+$
+s’il existe un entier \(M\) tel que, pour tout \(n\geq M\),
+$
+u_n=v_n.
+$
+La relation \(\sim\) est alors une relation d’équivalence, et l’on peut utiliser l’axiome du choix afin de sélectionner un représentant dans chaque classe d’équivalence.
+
+La stratégie est la suivante : les mathématiciens sont numérotés de \(0\) à \(99\), et la suite des boîtes
+$
+(u_n)_{n\in\mathbb N}
+$
+est découpée en \(100\) sous-suites de la forme
+\[
+f(i)=(u_{100n+i})_{n\in\mathbb N},
+\qquad 0\leq i\leq 99.
+\]
+
+Le mathématicien numéro \(i\) observe toutes les suites \(f(j)\) avec \(j\neq i\). Pour chacune de ces suites, il calcule le plus petit indice \(M_j\) à partir duquel la suite coïncide avec le représentant de sa classe d’équivalence pour la relation \(\sim\).
+Il pose ensuite
+\(
+M=\max_{j\neq i}(M_j+1),
+\)
+puis observe la suite \(f(i)\) à partir de l’indice \(M\).
+Il peut alors déterminer la classe d’équivalence de \(f(i)\), et il conjecture que le terme
+\[
+u_{100(M-1)+i}
+\]
+coïncide avec celui du représentant choisi.
+Au plus un mathématicien se trompera : celui dont l’indice \(i\) est tel que \(M_i>\max_{j\neq i}(M_j)\).
+
+\item Le \(n\)-ième mathématicien observe toutes les boîtes sauf la boîte \(n\). À partir de ces informations, il peut déterminer la classe d’équivalence de la suite réelle complète. Il conjecture alors que la valeur de la boîte non ouverte est celle donnée par le représentant choisi de cette classe.
+
+Au plus un nombre fini de mathématiciens se trompera, puisque la configuration réelle ne peut différer du représentant choisi qu’en un nombre fini de coordonnées.
+
+
+\item Il n’existe aucune stratégie garantissant qu’au plus un seul mathématicien se trompe.
+Supposons par l’absurde qu’une telle stratégie existe.
+Une stratégie consiste à attribuer à chaque mathématicien :
+\begin{itemize}
+    \item une boîte qu’il laissera fermée ;
+    \item une règle déterminant sa réponse en fonction des valeurs observées dans toutes les autres boîtes.
+\end{itemize}
+Fixons une configuration quelconque des boîtes.
+Si deux mathématiciens laissent la même boîte fermée, alors il suffit de modifier la valeur de cette boîte pour les faire échouer tous les deux. Donc tous les mathématiciens doivent nécessairement laisser des boîtes différentes fermées.
+Choisissons alors deux mathématiciens, par exemple \(0\) et \(1\), laissant respectivement fermées les boîtes \(n_0\) et \(n_1\).
+Supposons que l’on modifie la valeur de la boîte \(n_1\) en \(y\). Le mathématicien \(0\) répondra alors une certaine valeur \(f(y)\).
+De même, si l’on modifie la valeur de la boîte \(n_0\) en \(x\), le mathématicien \(1\) répondra une certaine valeur \(g(x)\).
+Nous cherchons donc des réels \(x\) et \(y\) tels que
+\[
+f(y)\neq x
+\qquad \text{et} \qquad
+g(x)\neq y.
+\]
+
+Dans ce cas, après avoir remplacé les valeurs des deux boîtes par \(x\) et \(y\), les deux mathématiciens se tromperont simultanément.
+
+\bigskip
+
+\begin{lemma}
+   Si
+\[
+f,g:\mathbb R\to\mathbb R,
+\]
+alors il existe \(x,y\in\mathbb R\) tels que
+\[
+f(y)\neq x
+\qquad \text{et} \qquad
+g(x)\neq y.
+\] 
+\end{lemma}
+
+\begin{proof}
+Tous les réels \(y\), sauf un, vérifient
+\[
+y\neq g(0).
+\]
+
+Si pour tous ces \(y\) on avait \(f(y)=0\), alors l’image de \(f\) contiendrait au plus deux valeurs ($0$ et $f(g(0))$).
+On peut alors choisir un réel
+\[
+x\notin \operatorname{Im}(f),
+\]
+puis prendre n’importe quel
+\[
+y\neq g(x).
+\]
+
+On obtient alors
+\[
+f(y)\neq x
+\qquad \text{et} \qquad
+g(x)\neq y.
+\]
+\end{proof}
+
+\end{enumerate}
+
+
+\subsection*{Notes et références}
+Ce problème appartient à une famille bien connue de puzzles en théorie des ensembles et en théorie des jeux infinis, généralement regroupés sous le nom de \textit{infinite hat guessing games} (jeux de devinettes infinis). Il met en évidence que, grâce à l’axiome du choix, une équipe dénombrable infinie de joueurs peut coordonner ses réponses de sorte que tous, sauf un nombre fini d’entre eux, devinent correctement la couleur de leur chapeau, quelle que soit la configuration initiale.
+
+Ce résultat, décrit initialement par Hardin \& Taylor (2008) \cite{hardin2008introduction} ainsi que par d’autres chercheurs, est particulièrement contre-intuitif, car chaque joueur ne dispose d’aucune information directe sur son propre chapeau. Les stratégies proposées reposent sur la partition des configurations (séquences de couleurs) en classes d’équivalence modulo différences finies, puis sur le choix d’un représentant pour chaque classe, ce qui nécessite l’axiome du choix. Hardin \& Taylor (2008) \cite{hardin2008introduction} proposent une présentation détaillée de ces stratégies, en insistant notamment sur le rôle essentiel de l’axiome du choix dans leur validité.
+
+Ces travaux ont été repris dans la littérature de vulgarisation et en ligne --- par exemple Delahaye (2009) dans \textit{Pour la Science} \cite{delahaye2009logique} --- qui en proposent des explications pédagogiques et discutent différentes variantes du problème.
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

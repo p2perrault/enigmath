@@ -749,7 +749,7 @@ class Hat:
         return VGroup(self.c, self.r, VGroup(self.c.copy(), self.r.copy()).set_stroke(BLACK,.0), self.n)
 
 class LightBulb:
-    def __init__(self, stroke_width=6, color="#E7BE73", number="x", **kwargs):
+    def __init__(self, stroke_width=6, color="#E7BE73", **kwargs):
         self.r = Rope(stroke_width=stroke_width, rope_len=4, rope_width=6, color="#000000").make().scale([.3,1.2,1]).rotate(PI/2).shift(UP*1.3)
 
 
@@ -777,7 +777,7 @@ class LightBulb:
         return VGroup(self.l, self.r, self.s)
     
 class Switch:
-    def __init__(self, stroke_width=6, number="x", color=GREY, flip=False, **kwargs):
+    def __init__(self, stroke_width=6, color=GREY, flip=False, **kwargs):
 
         self.r = VGroup(
             Rectangle(height=4, width=1.5, stroke_width=stroke_width, fill_color=color, color=BLACK, fill_opacity=1),
@@ -788,8 +788,6 @@ class Switch:
             )
         if flip:
             self.r = self.r.flip(UP).shift(.25*LEFT)
-
-
 
     def make(self):
         return VGroup(self.r, Text('ON', color=BLACK).shift(UP*1.5),Text('OFF', color=BLACK).shift(-UP*1.5))
@@ -853,11 +851,23 @@ class Card:
         self.value2 = self.text.copy().rotate(PI).next_to(self.card, -UP+RIGHT, buff=0).shift(UP*.5-RIGHT*(self.text.width+.1))
         self.suit2 = self.suit.copy().rotate(PI).move_to(self.value2).shift(-DOWN*self.text.height)
 
-        # self.card = VGroup(
-        #     RoundedRectangle(width=2, corner_radius=0.25, height=2, color=BLACK, fill_color="#FFFFFF", fill_opacity=1, stroke_width=stroke_width),
-        #     Rectangle(width=.2, height=9, color=BLACK, fill_color="#3D3D3D", fill_opacity=1, stroke_width=stroke_width).shift(UP*.7),
-        #     Polygon([-2,0,0],[1.5,0,0], [2,-1,0], [1.5,-2,0], [-2,-2,0], color=BLACK, fill_color="#B09090", fill_opacity=1, stroke_width=stroke_width).scale(.5).shift(5*UP).rotate(-PI/3.8, axis=UP)
-        # )
-
     def make(self):
         return VGroup(self.card, self.value1, self.value2, self.suit1, self.suit2, self.suit.copy().scale(5).move_to(ORIGIN))
+    
+class Box:
+    def __init__(self, size=2, stroke_width=6, color="#E7BE73", number="x", **kwargs):
+        self.size= size
+        self.r = RoundedRectangle(
+            corner_radius=0.05,
+            width=size,
+            height=size,
+            stroke_width = stroke_width,
+            fill_color = color,
+            fill_opacity=1,
+            color=BLACK,
+        )
+        self.n = MathTex(str(number), color=BLACK, **kwargs)
+
+    def make(self):
+        size = self.size
+        return VGroup(self.r.copy().rotate(-PI/2, axis=UP).shift([size/2,0,size/2]), self.r.copy().rotate(-PI/2, axis=UP).shift([-size/2,0,size/2]), self.r.copy().shift([0,0,size]), self.r.copy().rotate(-PI/2, axis=LEFT).shift([0,size/2,size/2]), self.n.shift([0,0,size]))

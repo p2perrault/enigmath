@@ -1,0 +1,158 @@
+% set theory
+\mysection{Guess what's in the box}{Enigmath}{May 15, 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+Suppose there exists an infinite sequence of boxes, indexed by
+$
+\mathbb{N}=\{0,1,2,\dots\}.
+$
+Each box contains a real number. No assumptions are made about how these real numbers are chosen.
+
+You form a team of 100 mathematicians, and the challenge is the following: each mathematician may open as many boxes as they wish, even infinitely many of them, but must then guess the content of one box they have not opened.
+
+After one mathematician has played, all the boxes are closed again, and the next mathematician takes their turn.
+
+No communication is allowed between the mathematicians once the game has begun, but they may agree on a strategy beforehand.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+\item\indicators{1.4}{0} Find a strategy such that at most one mathematician fails. The axiom of choice is allowed.
+
+\item \indicators{1.5}{0} Suppose now that there are countably infinitely many mathematicians. Allowing the axiom of choice, can one guarantee that all but finitely many of them guess correctly?
+
+\item\indicators{1.6}{0} Can one guarantee that all but one of them guess correctly?
+\end{enumerate}
+
+\subsection*{Solution}
+
+\begin{enumerate}
+
+\item If
+\(
+u=(u_n)_{n\in\mathbb N}
+\) and \(
+v=(v_n)_{n\in\mathbb N}
+\)
+are sequences of real numbers, we say that
+$
+u\sim v
+$
+if there exists an integer \(M\) such that, for all \(n\geq M\),
+$
+u_n=v_n.
+$
+The relation \(\sim\) is an equivalence relation, and one may use the axiom of choice to select a representative from each equivalence class.
+
+The strategy is the following: the mathematicians are numbered from \(0\) to \(99\), and the sequence of boxes
+$
+(u_n)_{n\in\mathbb N}
+$
+is divided into \(100\) subsequences of the form
+\[
+f(i)=(u_{100n+i})_{n\in\mathbb N},
+\qquad 0\leq i\leq 99.
+\]
+
+Mathematician number \(i\) observes all sequences \(f(j)\) with \(j\neq i\). For each of these sequences, they compute the smallest index \(M_j\) from which the sequence agrees with the representative of its equivalence class for the relation \(\sim\).
+They then define
+\(
+M=\max_{j\neq i}(M_j+1),
+\)
+and observe the sequence \(f(i)\) starting from index \(M\).
+They can then determine the equivalence class of \(f(i)\), and conjecture that the term
+\[
+u_{100(M-1)+i}
+\]
+coincides with the corresponding term of the chosen representative.
+
+At most one mathematician will fail: namely, the one whose index \(i\) satisfies
+\[
+M_i>\max_{j\neq i}(M_j).
+\]
+
+\item The \(n\)-th mathematician observes all boxes except box \(n\). From this information, they can determine the equivalence class of the full real sequence. They then conjecture that the value of the unopened box is the one given by the chosen representative of that equivalence class.
+
+At most finitely many mathematicians will fail, since the actual configuration can differ from the chosen representative in only finitely many coordinates.
+
+\item There is no strategy guaranteeing that at most one mathematician fails.
+
+Suppose, for contradiction, that such a strategy exists.
+A strategy consists of assigning to each mathematician:
+\begin{itemize}
+    \item a box that they will leave unopened;
+    \item a rule determining their answer as a function of the values observed in all the other boxes.
+\end{itemize}
+
+Fix an arbitrary configuration of the boxes.
+If two mathematicians leave the same box unopened, then it suffices to modify the value of that box to make both of them fail. Hence all mathematicians must necessarily leave different boxes unopened.
+
+Choose two mathematicians, say \(0\) and \(1\), leaving boxes \(n_0\) and \(n_1\) unopened respectively.
+Suppose we modify the value of box \(n_1\) to \(y\). Then mathematician \(0\) will answer some value \(f(y)\).
+Similarly, if we modify the value of box \(n_0\) to \(x\), mathematician \(1\) will answer some value \(g(x)\).
+
+We therefore seek real numbers \(x\) and \(y\) such that
+\[
+f(y)\neq x
+\qquad \text{and} \qquad
+g(x)\neq y.
+\]
+
+In that case, after replacing the values of the two boxes by \(x\) and \(y\), both mathematicians will fail simultaneously.
+
+\bigskip
+
+\begin{lemma}
+If
+\[
+f,g:\mathbb R\to\mathbb R,
+\]
+then there exist \(x,y\in\mathbb R\) such that
+\[
+f(y)\neq x
+\qquad \text{and} \qquad
+g(x)\neq y.
+\]
+\end{lemma}
+
+\begin{proof}
+All real numbers \(y\), except possibly one, satisfy
+\[
+y\neq g(0).
+\]
+
+If for all such \(y\) we had \(f(y)=0\), then the image of \(f\) would contain at most two values (\(0\) and \(f(g(0))\)).
+We may then choose a real number
+\[
+x\notin \operatorname{Im}(f),
+\]
+and then take any
+\[
+y\neq g(x).
+\]
+
+We obtain
+\[
+f(y)\neq x
+\qquad \text{and} \qquad
+g(x)\neq y.
+\]
+\end{proof}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+This problem belongs to a well-known family of puzzles in set theory and infinite game theory, generally grouped under the name \textit{infinite hat guessing games}. It highlights the fact that, thanks to the axiom of choice, a countably infinite team of players can coordinate their answers so that all but finitely many of them guess their hat color correctly, regardless of the initial configuration.
+
+This result, originally described by Hardin \& Taylor (2008) \cite{hardin2008introduction} as well as by other researchers, is particularly counterintuitive, since each player has no direct information about their own hat. The proposed strategies rely on partitioning the configurations (sequences of colors) into equivalence classes modulo finite differences, and then choosing a representative for each class, which requires the axiom of choice. Hardin \& Taylor (2008) \cite{hardin2008introduction} provide a detailed presentation of these strategies, emphasizing in particular the essential role of the axiom of choice in their validity.
+
+These works have also appeared in popular science literature and online discussions --- for example Delahaye (2009) in \textit{Pour la Science} \cite{delahaye2009logique} --- where pedagogical explanations and various variants of the problem are discussed.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
