@@ -1,0 +1,126 @@
+% combinatorics
+\mysection{Who listens to rap?}{Enigmath}{May 18, 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+A French, an English, an Italian, and a Spanish live in four adjacent houses, each of a different color. Each person has a different favorite drink and listens to a different style of music.
+
+We know that:
+\begin{itemize}
+\item The second house is white.
+\item Classical music is played in the red house.
+\item The French has a neighbor who drinks beer.
+\item The person who listens to rock lives next to the yellow house.
+\item The Italian lives next to the white house.
+\item The person who drinks water has a neighbor who listens to jazz.
+\item Coffee is drunk in the yellow house.
+\item The Spanish has a neighbor who listens to classical music.
+\item The Italian has a neighbor who drinks coffee.
+\item One of the inhabitants drinks wine while listening to rock music.
+\end{itemize}
+
+\medskip
+\textbf{Questions} :
+
+\begin{enumerate}
+\item\indicators{1.2}{1.3} Who listens to rap music?
+\end{enumerate}
+
+\subsection*{Solution}
+
+\begin{enumerate}
+\item For each category
+$a \in \{\textbf{Nationality},\ \textbf{Color},\ \textbf{Drink},\ \textbf{Music}\}$,
+we define a vector \(X_a\) by:
+\begin{align*}
+X_{\mathrm{Nationality}}
+&=
+\bigl(
+\texttt{"French"},
+\texttt{"English"},
+\texttt{"Italian"},
+\texttt{"Spanish"}
+\bigr)
+\\
+X_{\mathrm{Color}}
+&=
+\bigl(
+\texttt{"Red"},
+\texttt{"White"},
+\texttt{"Yellow"},
+\texttt{"Blue"}
+\bigr)
+\\
+X_{\mathrm{Drink}}
+&=
+\bigl(
+\texttt{"Water"},
+\texttt{"Beer"},
+\texttt{"Coffee"},
+\texttt{"Wine"}
+\bigr)
+\\
+X_{\mathrm{Music}}
+&=
+\bigl(
+\texttt{"Classical"},
+\texttt{"Rock"},
+\texttt{"Jazz"},
+\texttt{"Rap"}
+\bigr)
+\end{align*}
+
+We model the problem as a system of constraints on four permutations
+\(\sigma_a\) of the set \(\{1,2,3,4\}\), where
+\(\sigma_a(k)=i\) means that house \(k\) has attribute \(X_{a,i}\).
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+We explore the search space of candidates (of size
+\((4!)^4 = 331\,776\)) using \emph{backtracking} with the Python code above:
+at each level, a node is expanded only if the constraints that can already
+be checked are satisfied (early pruning). The most restrictive constraints
+(for example C1) are tested first, reducing the number of checks from
+\(331\,776 \times 10 = 3\,317\,760\) to only \(875\).
+
+The puzzle admits a \emph{unique solution}:
+
+\begin{center}
+\begin{tabular}{ccccc}
+
+\textbf{House} & \textbf{Nationality} & \textbf{Color}
+               & \textbf{Drink}       & \textbf{Music} \\
+
+1 & French   & Red    & Water  & Classical \\
+2 & Spanish  & White  & Beer   & Jazz      \\
+3 & Italian  & Blue   & Wine   & Rock      \\
+4 & English  & Yellow & Coffee & Rap.       \\
+
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+This puzzle is a variant of the \emph{Zebra Puzzle}, a logic puzzle whose
+canonical version was published in the magazine
+\textit{Life International} on December 17, 1962~\cite{life1962zebra}.
+It is often attributed to Albert Einstein or Lewis Carroll, although no
+primary source establishes such authorship~\cite{stangroom2009,dongen_zebra}.
+The puzzle has also been used as a benchmark for evaluating
+constraint satisfaction algorithms~\cite{prosser1993} and, more recently,
+for assessing the logical reasoning abilities of large language
+models~\cite{lin2025zebralogic}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

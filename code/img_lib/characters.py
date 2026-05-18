@@ -314,3 +314,11 @@ class God(Character):
         self.suffix_attributes = [
             objects.Cloud(stroke_width=stroke_width).make().shift(4.3*DOWN), 
         ]
+
+class Musician(Character):
+    def __init__(self, *args, **kwargs):
+        stroke_width = kwargs["stroke_width"]
+
+        super().__init__(*args, **kwargs)
+
+        self.suffix_attributes = [objects.Headphones(stroke_width=stroke_width).make().scale(.4).shift(.8*DOWN)]

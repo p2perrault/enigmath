@@ -268,7 +268,26 @@ class Treasure:
         )
     def make(self):
         return VGroup(self.chest, self.lock)    
-    
+
+class Headphones:
+    def __init__(self, color="#575757", stroke_width=6):
+        self.headphones = VGroup(
+            AnnularSector(
+            inner_radius=2.2,
+            outer_radius=3.2,
+            angle=PI,
+            start_angle=0,
+            fill_opacity=1,
+            fill_color=color,
+            stroke_width=stroke_width,
+            color=BLACK,
+            ).shift(UP),
+            RoundedRectangle(corner_radius=0.5, width=1.7, height=3, color=BLACK, fill_color=color, fill_opacity=1, stroke_width=stroke_width).shift(2.7*LEFT),
+            RoundedRectangle(corner_radius=0.5, width=1.7, height=3, color=BLACK, fill_color=color, fill_opacity=1, stroke_width=stroke_width).shift(2.7*RIGHT),
+        )
+    def make(self):
+        return self.headphones 
+
 class Door:
     def __init__(self, width, height,radius=.2, color="#575757", stroke_width=6, lock=True):
         self.body = VGroup(

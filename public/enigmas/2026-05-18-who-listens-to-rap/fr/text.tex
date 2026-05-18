@@ -1,0 +1,124 @@
+%combinatoire
+\mysection{Qui écoute du rap ?}{Enigmath}{18 mai 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Un Français, un Anglais, un Italien et un Espagnol vivent dans quatre maisons adjacentes, chacune d'une couleur différente. Chacun a une boisson préférée différente et écoute un style de musique différent.
+On sait que :
+\begin{itemize}
+\item La deuxième maison est blanche.
+\item Dans la maison rouge, on écoute de la musique classique.
+\item Le Français a un voisin qui boit de la bière.
+\item Celui qui écoute du rock habite à côté de la maison jaune.
+\item L'Italien habite à côté de la maison blanche.
+\item Celui qui boit de l'eau a un voisin qui écoute du jazz.
+\item Dans la maison jaune, on boit du café.
+\item L'Espagnol a un voisin qui écoute de la musique classique.
+\item L'Italien a un voisin qui boit du café.
+\item L'un des habitants boit du vin en écoutant du rock.
+\end{itemize}
+
+
+
+
+
+
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+\item\indicators{1.2}{1.3} Qui écoute du rap ?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Pour chaque catégorie 
+$a \in \{\textbf{Nationalité},\ \textbf{Couleur},\ \textbf{Boisson},\ \textbf{Musique}\}$,
+on définit un vecteur \(X_a\) par :
+\begin{align*}
+X_{\mathrm{Nationalité}}
+&=
+\bigl(
+\texttt{"Français"},
+\texttt{"Anglais"},
+\texttt{"Italien"},
+\texttt{"Espagnol"}
+\bigr)
+\\X_{\mathrm{Couleur}}
+&=
+\bigl(
+\texttt{"Rouge"},
+\texttt{"Blanc"},
+\texttt{"Jaune"},
+\texttt{"Bleu"}
+\bigr)
+\\X_{\mathrm{Boisson}}
+&=
+\bigl(
+\texttt{"Eau"},
+\texttt{"Bière"},
+\texttt{"Café"},
+\texttt{"Vin"}
+\bigr)
+\\X_{\mathrm{Musique}}
+&=
+\bigl(
+\texttt{"Classique"},
+\texttt{"Rock"},
+\texttt{"Jazz"},
+\texttt{"Rap"}
+\bigr)
+\end{align*}
+    On modélise le problème comme un système de contraintes sur $4$ permutations $\sigma_a$ de l'ensemble $\{1,2,3,4\}$, où $\sigma_a(k) = i$ signifie que la maison $k$ a l'attribut $X_{a,i}$. 
+
+
+\begin{lstlisting}
+(*@\codeheader{\currfiledir../1.py}@*)
+(*@ @*)
+\end{lstlisting}
+\vspace{-.455cm}
+\lstinputlisting{\currfiledir../1.py}
+
+
+On parcourt l'espace des candidats (de taille $(4!)^4 = 331\,776$) par
+\emph{backtracking} à l'aide du code Python ci-dessus : à chaque niveau, on ne développe un n\oe{}ud que si
+les contraintes déjà vérifiables sont satisfaites (élagage précoce). Les
+contraintes les plus restrictives (par exemple C1) sont testées en
+premier, ramenant le nombre de tests de $331\,776 \times 10 = 3\,317\,760$
+à seulement $875$.
+L'énigme admet une \emph{solution unique} :
+
+\begin{center}
+\begin{tabular}{ccccc}
+
+\textbf{Maison} & \textbf{Nationalité} & \textbf{Couleur}
+                & \textbf{Boisson}     & \textbf{Musique} \\
+
+1 & Français  & Rouge   & Eau    & Classique \\
+2 & Espagnol  & Blanc   & Bière  & Jazz      \\
+3 & Italien   & Bleu    & Vin    & Rock      \\
+4 & Anglais   & Jaune   & Café   & Rap.       \\
+
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+
+
+
+
+\subsection*{Notes et références}
+Cette énigme est une variante du \emph{Zebra Puzzle}, puzzle de
+logique dont une version canonique a été publiée dans le magazine
+\textit{Life International} le 17 décembre 1962~\cite{life1962zebra}.
+Il est souvent attribué à Albert Einstein ou à Lewis Carroll, mais aucune
+source primaire n'établit cette paternité~\cite{stangroom2009,dongen_zebra}.
+Le puzzle a par ailleurs été utilisé comme benchmark pour l'évaluation
+d'algorithmes de satisfaction de contraintes~\cite{prosser1993} ainsi que,
+plus récemment, pour mesurer les capacités de raisonnement logique des
+grands modèles de langue~\cite{lin2025zebralogic}.
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
