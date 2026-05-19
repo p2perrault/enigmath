@@ -321,4 +321,4 @@ class Musician(Character):
 
         super().__init__(*args, **kwargs)
 
-        self.suffix_attributes = [objects.Headphones(stroke_width=stroke_width).make().scale(.4).shift(.8*DOWN)]
+        self.suffix_attributes = [objects.Headphones(stroke_width=stroke_width).make().scale(.4).shift(.6*DOWN), objects.MisicalNote(stroke_width=stroke_width).make().scale(.4).shift(-.5*DOWN)]

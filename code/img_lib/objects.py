@@ -273,8 +273,8 @@ class Headphones:
     def __init__(self, color="#575757", stroke_width=6):
         self.headphones = VGroup(
             AnnularSector(
-            inner_radius=2.2,
-            outer_radius=3.2,
+            inner_radius=2.4,
+            outer_radius=2.8,
             angle=PI,
             start_angle=0,
             fill_opacity=1,
@@ -284,6 +284,12 @@ class Headphones:
             ).shift(UP),
             RoundedRectangle(corner_radius=0.5, width=1.7, height=3, color=BLACK, fill_color=color, fill_opacity=1, stroke_width=stroke_width).shift(2.7*LEFT),
             RoundedRectangle(corner_radius=0.5, width=1.7, height=3, color=BLACK, fill_color=color, fill_opacity=1, stroke_width=stroke_width).shift(2.7*RIGHT),
+            Line([4,0,0], [5,0,0], stroke_width=stroke_width, color=BLACK),
+            Line([4,1,0], [5,2,0], stroke_width=stroke_width, color=BLACK),
+            Line([4,-1,0], [5,-2,0], stroke_width=stroke_width, color=BLACK),
+            Line([-4,0,0], [-5,0,0], stroke_width=stroke_width, color=BLACK),
+            Line([-4,1,0], [-5,2,0], stroke_width=stroke_width, color=BLACK),
+            Line([-4,-1,0], [-5,-2,0], stroke_width=stroke_width, color=BLACK),
         )
     def make(self):
         return self.headphones 
@@ -890,3 +896,18 @@ class Box:
     def make(self):
         size = self.size
         return VGroup(self.r.copy().rotate(-PI/2, axis=UP).shift([size/2,0,size/2]), self.r.copy().rotate(-PI/2, axis=UP).shift([-size/2,0,size/2]), self.r.copy().shift([0,0,size]), self.r.copy().rotate(-PI/2, axis=LEFT).shift([0,size/2,size/2]), self.n.shift([0,0,size]))
+    
+
+class MisicalNote:
+    def __init__(self, stroke_width=6):
+        self.n = VGroup(
+            Circle(fill_opacity=1,color=BLACK, stroke_width=0).scale([1,0.8,1]).rotate(PI/6),
+            Circle(fill_opacity=1,color=BLACK, stroke_width=0).scale([1,0.8,1]).rotate(PI/6).shift(4*RIGHT+UP/1.5),
+            Line([.725,0,0],[.725,4.995,0], stroke_width=2*stroke_width, color=BLACK),
+            Line([.725,0,0],[.725,4.995,0], stroke_width=2*stroke_width, color=BLACK).shift(4*RIGHT+UP/1.5),
+            Line([.725,3.5,0],[4.725,3.5 + 1/1.5,0], stroke_width=2*stroke_width, color=BLACK),
+            Polygon([.725-.21,4,0], [4.725+.21,4+1.105/1.5,0], [4.725+.21,5.5+1.105/1.5,0], [.725-.21,5.5,0], stroke_width=0, color=BLACK, fill_opacity=1)
+        )
+
+    def make(self):
+        return self.n
