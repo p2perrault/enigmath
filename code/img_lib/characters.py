@@ -284,6 +284,118 @@ class Cat:
     def make(self):
         return VGroup(self.tail, self.ears, self.body, self.eyes, self.nose, self.mouth, self.moustache, self.paw.copy().shift(.25*LEFT), self.paw.copy().shift(.25*RIGHT)).scale(2)
 
+class Dog:
+    def __init__(self, stroke_width=6, color="#ffffff", pattern = None):
+        self.hears = VGroup(
+            Circle(radius=.5, fill_color=color, fill_opacity=1, stroke_width=stroke_width, color=BLACK).scale([0.55,.9,1]).rotate(PI/7).shift(RIGHT*.4+.1*UP),
+            Circle(radius=.5, fill_color=color, fill_opacity=1, stroke_width=stroke_width, color=BLACK).scale([0.55,.9,1]).rotate(-PI/7).shift(-RIGHT*.4+.1*UP),
+        )
+        self.head = VGroup(
+            Circle(radius=.5, fill_color=color, fill_opacity=1, stroke_width=stroke_width, color=BLACK).scale([0.8,1,1]).shift(.1*UP),
+            Circle(radius=.4, fill_color="#f8eabc", fill_opacity=1, stroke_width=stroke_width, color=BLACK).scale([1.2,.8,1]).shift(-.12*UP),
+        )
+        self.body = Polygon([0, 1, 0], [-1,-1, 0], [1,-1,0], fill_color=color, fill_opacity=1, stroke_width=stroke_width, color=BLACK).round_corners(radius=.5).scale([.8,1.2,1])
+
+        self.eyes = VGroup(
+            Circle(radius=.05, fill_opacity=1, fill_color=BLACK, color=BLACK, stroke_width=0),
+            Circle(radius=.05, fill_opacity=1, fill_color=BLACK, color=BLACK, stroke_width=0).shift(RIGHT*.3),
+            Arc(
+            radius=.09,
+            start_angle=PI*.1,
+            angle=PI*.8,
+            stroke_width=stroke_width,
+            color=BLACK
+        ).shift(UP*.04),
+            Arc(
+            radius=.09,
+            start_angle=PI*.1,
+            angle=PI*.8,
+            stroke_width=stroke_width,
+            color=BLACK
+        ).shift(UP*.04+RIGHT*.3),
+        ).shift(.15*(LEFT + 2.3*UP))
+        self.nose = Polygon([0, 1, 0], [-1,-1, 0], [1,-1,0], fill_color=BLACK, fill_opacity=1, stroke_width=stroke_width, color=BLACK).round_corners(radius=.5).scale([.25,-.18,1]).shift(UP/2.1)
+        self.mouth = VGroup(
+            Arc(
+            radius=.06,
+            start_angle=PI,
+            angle=PI,
+            arc_center=self.nose.get_center(),
+            stroke_width=stroke_width,
+            color=BLACK
+        ).shift(LEFT*.06),
+            Arc(
+            radius=.06,
+            start_angle=PI,
+            angle=PI,
+            arc_center=self.nose.get_center(),
+            stroke_width=stroke_width,
+            color=BLACK
+        ).shift(RIGHT*.06)
+        ).scale(2).shift(DOWN*.27)
+
+        outer_arc = Arc(
+            radius=1,
+            start_angle=-PI/2,
+            angle=3*PI/4,
+            arc_center=ORIGIN
+        )
+        inner_arc = Arc(
+            radius=.7,
+            start_angle=PI/4,
+            angle=-3*PI/4,
+            arc_center=ORIGIN
+        )
+        tip = ArcBetweenPoints(outer_arc.get_end(), inner_arc.get_start(), radius=.5*np.linalg.norm(outer_arc.get_end() - inner_arc.get_start()))
+        self.tail = VMobject()
+        self.tail.set_points_as_corners([
+            *outer_arc.get_points(),
+            *tip.get_points(),
+            *inner_arc.get_points(),
+        ])
+        self.tail.set_fill(color, opacity=1)
+        self.tail.set_stroke(BLACK, stroke_width)
+
+
+
+        self.paw = VGroup(
+            ArcBetweenPoints([1,-1,0], [0,-1,0], angle=-PI*1.3),
+            Line([0,0,0],[0,-1.025,0]),
+            Line([1,0,0],[1,-1.025,0]),
+        ).set_fill(color, opacity=1).set_stroke(BLACK, stroke_width).move_to(ORIGIN).scale(.25).shift(DOWN*.95)
+        self.paw2 = VGroup(
+            Circle(radius=.25, fill_color=color, fill_opacity=1, stroke_width=stroke_width, color=BLACK).scale([1.7,.7,1]).rotate(PI/8).shift(DOWN*.85),
+        )
+
+        self.dog = VGroup().scale(2)
+        
+        self.dots = None
+        if pattern is not None:
+            self.dots = VGroup(*[
+                Intersection(pattern.copy().scale(np.random.uniform(0.8, 1.3)).move_to([
+                    x + np.random.uniform(-0.08, 0.08), y + np.random.uniform(-0.08, 0.08), 0
+                ]), Union(self.hears[0],self.hears[1], self.body)).set_stroke(pattern.stroke_color, 0).set_fill(pattern.fill_color, 1)
+                for x in np.arange(-5, 5, .25)
+                for y in np.arange(-5, 5, .25)
+            ])
+
+    def make(self):
+        return VGroup(*[x for x in (
+            self.tail.scale(.4).shift(.5*DOWN).rotate(-PI/6),
+            self.paw2.copy().shift(.25*LEFT), 
+            self.paw2.copy().scale([-1,1,1]).shift(.25*RIGHT), 
+            self.hears, 
+            self.body, 
+            self.paw.copy().shift(.25*LEFT), 
+            self.paw.copy().shift(.25*RIGHT), 
+            self.dots,
+            self.head, 
+            self.eyes, 
+            self.nose, 
+            self.mouth, 
+            ) if x])
+
+
 class God(Character):
     def __init__(self, *args, **kwargs):
         skin_color = kwargs["skin_color"]

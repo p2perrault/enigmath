@@ -1,0 +1,92 @@
+%arithmétique
+%combinatoire
+\mysection{Les 101 dalmatiens}{Enigmath}{19 mai 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Vous avez devant vous $101$ dalmatiens. Chaque dalmatien possède un certain nombre de taches. 
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+    \item \indicators{1.0}{0} Montrer qu’il est toujours possible de trouver un sous-ensemble de ces dalmatiens tel que la somme du nombre de leurs taches soit un multiple de $11$.
+    \item \indicators{0.7}{0.0} Quel est le plus petit entier $n$ tel que, pour tout ensemble de $n$ dalmatiens, il soit toujours possible de trouver un sous-ensemble dont la somme du nombre de taches est un multiple de $11$ ?
+\end{enumerate}
+
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item Notons $a_1,a_2,\dots,a_{101}$ les nombres de taches des $101$ dalmatiens. 
+Considérons les sommes partielles
+\[
+S_k=a_1+a_2+\cdots+a_k
+\qquad (1\le k\le 101).
+\]
+
+On regarde les restes modulo $11$ des sommes $S_1,S_2,\dots,S_{101}$.
+
+\begin{itemize}
+    \item Si l’un des $S_k$ est congru à $0$ modulo $11$, alors
+    \[
+    a_1+\cdots+a_k
+    \]
+    est un multiple de $11$, et le sous-ensemble correspondant convient.
+
+    \item Sinon, les $101$ sommes partielles prennent leurs valeurs parmi les $10$ restes non nuls modulo $11$ :
+    \[
+    1,2,\dots,10.
+    \]
+    Par le principe des tiroirs, deux sommes partielles distinctes, disons $S_i$ et $S_j$ avec $i<j$, ont le même reste modulo $11$ :
+    \[
+    S_i\equiv S_j \pmod{11}.
+    \]
+    En soustrayant, on obtient
+    \[
+    S_j-S_i\equiv 0 \pmod{11}.
+    \]
+    Or
+    \[
+    S_j-S_i=a_{i+1}+a_{i+2}+\cdots+a_j.
+    \]
+    Ainsi, la somme des nombres de taches des dalmatiens
+    \[
+    \{i+1,i+2,\dots,j\}
+    \]
+    est un multiple de $11$.
+\end{itemize}
+
+\item Le plus petit entier recherché est $11$. D'abord, $11$ convient par le même argument que la question précédente. Montrons maintenant que $10$ ne suffit pas toujours. Considérons $10$ dalmatiens ayant respectivement
+\[
+1,1,1,1,1,1,1,1,1,1
+\]
+tache. Toute somme obtenue en choisissant un sous-ensemble de ces dalmatiens est alors un entier compris entre $1$ et $10$. Aucune de ces sommes n’est un multiple de $11$.
+
+\end{enumerate}
+\subsection*{Notes et références}
+La première question repose sur le \emph{principe des tiroirs}
+(ou principe de Dirichlet) : si $n$ objets sont répartis dans $k < n$
+tiroirs, au moins un tiroir contient plus d'un objet~\cite{dirichlet_pigeonhole}.
+Appliqué aux restes modulo~$11$ des sommes partielles, ce principe garantit
+l'existence d'un sous-ensemble de somme nulle modulo~$11$ dès lors que l'on
+dispose de plus de $10$ éléments.
+
+La seconde question est un cas particulier du célèbre
+\emph{théorème d'Erd\H{o}s--Ginzburg--Ziv} (1961)~\cite{egz1961} :
+
+\begin{theorem}[Erd\H{o}s--Ginzburg--Ziv, 1961]
+Pour tout entier $n \ge 1$, parmi tout ensemble de $2n-1$ entiers,
+il existe $n$ d'entre eux dont la somme est divisible par $n$.
+\end{theorem}
+
+\noindent
+Avec $n = 11$, ce théorème affirme que parmi $21$ entiers quelconques,
+on peut toujours en extraire $11$ dont la somme est multiple de $11$.
+Notre résultat est plus faible --- on cherche un sous-ensemble
+\emph{de taille quelconque} --- mais s'obtient par un argument élémentaire,
+sans faire appel à la preuve du théorème général.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+

@@ -1,0 +1,108 @@
+% arithmetic
+% combinatorics
+\mysection{The 101 dalmatians}{Enigmath}{May 19, 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+You are given $101$ dalmatians. Each dalmatian has a certain number of spots.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+    \item \indicators{1.0}{0} Show that it is always possible to find a subset of these dalmatians such that the sum of their numbers of spots is a multiple of $11$.
+    
+    \item \indicators{0.7}{0.0} What is the smallest integer $n$ such that, for every collection of $n$ dalmatians, it is always possible to find a subset whose total number of spots is a multiple of $11$?
+\end{enumerate}
+
+\subsection*{Solution}
+
+\begin{enumerate}
+
+\item Let $a_1,a_2,\dots,a_{101}$ denote the numbers of spots of the $101$ dalmatians.
+Consider the partial sums
+\[
+S_k=a_1+a_2+\cdots+a_k
+\qquad (1\le k\le 101).
+\]
+
+We examine the residues modulo $11$ of the sums
+\[
+S_1,S_2,\dots,S_{101}.
+\]
+
+\begin{itemize}
+    \item If one of the $S_k$ is congruent to $0$ modulo $11$, then
+    \[
+    a_1+\cdots+a_k
+    \]
+    is a multiple of $11$, and the corresponding subset works.
+
+    \item Otherwise, the $101$ partial sums take values among the $10$ nonzero residues modulo $11$:
+    \[
+    1,2,\dots,10.
+    \]
+    By the pigeonhole principle, two distinct partial sums, say $S_i$ and $S_j$ with $i<j$, must have the same residue modulo $11$:
+    \[
+    S_i\equiv S_j \pmod{11}.
+    \]
+    Subtracting, we obtain
+    \[
+    S_j-S_i\equiv 0 \pmod{11}.
+    \]
+    But
+    \[
+    S_j-S_i=a_{i+1}+a_{i+2}+\cdots+a_j.
+    \]
+    Therefore, the sum of the numbers of spots of the dalmatians
+    \[
+    \{i+1,i+2,\dots,j\}
+    \]
+    is a multiple of $11$.
+\end{itemize}
+
+\item The smallest possible integer is $11$.
+
+First, $11$ works by exactly the same argument as in the previous question.
+
+Now let us show that $10$ is not always sufficient.
+Consider $10$ dalmatians having respectively
+\[
+1,1,1,1,1,1,1,1,1,1
+\]
+spot.
+
+Any sum obtained by choosing a subset of these dalmatians is then an integer between $1$ and $10$.
+None of these sums is divisible by $11$.
+
+\end{enumerate}
+
+\subsection*{Notes and references}
+
+The first question relies on the \emph{pigeonhole principle}
+(also known as Dirichlet’s principle): if $n$ objects are distributed among
+$k<n$ boxes, then at least one box contains more than one object~\cite{dirichlet_pigeonhole}.
+Applied to the residues modulo~$11$ of the partial sums, this principle guarantees
+the existence of a subset whose sum is congruent to $0$ modulo~$11$
+as soon as more than $10$ elements are considered.
+
+The second question is a special case of the famous
+\emph{Erd\H{o}s--Ginzburg--Ziv theorem} (1961)~\cite{egz1961}:
+
+\begin{theorem}[Erd\H{o}s--Ginzburg--Ziv, 1961]
+For every integer $n \ge 1$, among any collection of $2n-1$ integers,
+there exist $n$ of them whose sum is divisible by $n$.
+\end{theorem}
+
+\noindent
+For $n=11$, this theorem states that among any $21$ integers,
+one can always select $11$ whose sum is a multiple of $11$.
+Our result is weaker --- since we allow a subset of arbitrary size ---
+but it follows from a simple elementary argument, without using the proof
+of the general theorem.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
