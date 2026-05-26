@@ -1,0 +1,418 @@
+%combinatoire
+\mysection{Le championnat de tennis}{Enigmath}{26 mai 2026}
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+On souhaite organiser un championnat de tennis entre $n$ joueurs.
+Chaque jour, des matchs sont disputés selon les règles suivantes :
+\begin{itemize}
+  \item un joueur ne peut disputer qu'au plus un match par jour ;
+  \item à la fin du championnat, chaque rencontre possible a eu lieu exactement une fois.
+\end{itemize}
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+    \item \indicators{2.0}{0} Combien de jours dure au minimum le championnat ?
+    \item \indicators{3.6}{0.0} On s'intéresse maintenant à un championnat en double : un match est de la forme $\{a,b\}$ contre $\{c,d\}$, où $a,b,c,d$ sont
+        quatre joueurs distincts.
+        Pour $n$ divisible par $4$, combien de jours dure au minimum le championnat ?
+    \item \indicators{1.1}{0.0} Au dernier moment, un joueur décide de se désinscrire de ce championnat en
+double, brisant ainsi l’hypothèse de divisibilité précédente. Combien de
+jours le championnat dure-t-il alors au minimum ?
+\end{enumerate}
+
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item On modélise la situation par le graphe complet $K_{n}$ :
+\begin{itemize}
+  \item chaque joueur correspond à un \textbf{sommet} ;
+  \item chaque match correspond à une \textbf{arête} entre deux sommets ;
+  \item un jour correspond à un \textbf{couplage} du graphe, c'est-à-dire un
+        ensemble d'arêtes deux à deux sans sommet commun (la contrainte étant
+        qu'un joueur ne dispute qu'au plus un match par jour).
+\end{itemize}
+
+En assignant la couleur $j$ à toutes les arêtes disputées le jour $j$, on
+cherche donc une \textbf{coloration propre des arêtes} de $K_{n}$, c'est-à-dire
+une façon d'attribuer une couleur à chaque arête de sorte que deux arêtes
+partageant une extrémité reçoivent des couleurs distinctes. Le nombre minimum
+de jours est donc l'\textbf{indice chromatique} $\chi'(K_{n})$, le nombre
+minimum de couleurs nécessaires à une telle coloration.
+
+\begin{theorem}
+L'indice chromatique du graphe complet $K_n$ est~:
+\[
+  \chi'(K_n) =
+  \begin{cases}
+    n - 1 & \text{si } n \text{ est pair,} \\
+    n     & \text{si } n \text{ est impair.}
+  \end{cases}
+\]
+\end{theorem}
+ 
+\begin{proof}
+Chaque couleur forme un couplage, qui couvre au plus
+$\left\lfloor \tfrac{n}{2} \right\rfloor$ arêtes.
+Comme $K_n$ possède $\tfrac{n(n-1)}{2}$ arêtes au total, il faut au moins
+\[
+  \frac{\tfrac{n(n-1)}{2}}{\left\lfloor \tfrac{n}{2} \right\rfloor}
+  =
+  \begin{cases}
+    n - 1 & \text{si } n \text{ est pair,} \\
+    n     & \text{si } n \text{ est impair,}
+  \end{cases}
+\]
+couleurs. Par exemple, pour $n = 23$, chaque jour au plus
+$\left\lfloor \tfrac{23}{2} \right\rfloor = 11$ matchs peuvent être joués,
+un joueur étant au repos, ce qui impose au moins $\lceil 253/11 \rceil = 23$
+jours.
+Montrons qu'on peut atteindre cette borne. Pour $n$ pair, on place $n-1$ sommets $v_1, \ldots, v_{n-1}$ sur un cercle régulier et le
+$n$-ième sommet $v_n$ au centre. Pour chaque couleur
+$j \in \{1, \ldots, n-1\}$, on affecte la couleur $j$ à l'arête $\{v_n, v_j\}$ (rayon vers $v_j$) et aux arêtes perpendiculaires à ce rayon, à
+        savoir $\{v_{j+k},\, v_{j-k}\}$ pour $k = 1, \ldots, \tfrac{n}{2}-1$
+        (indices modulo $n-1$).
+Ainsi, chaque couleur $j$ forme un couplage parfait de $\tfrac{n}{2}$ arêtes, et comme chaque arête reçoit exactement une couleur par
+construction, les
+$n-1$ couleurs couvrent bien les $\tbinom{n}{2}$ arêtes de $K_n$.
+Pour $n$ impair, on ajoute un \textbf{sommet fictif} $v_{n+1}$ et on applique la construction
+précédente à $K_{n+1}$ avec $n$ couleurs. En retirant $v_{n+1}$,
+on obtient une coloration propre de $K_n$ en $n$ couleurs : chaque couleur
+perd l'arête incidente à $v_{n+1}$ et forme un couplage de $\tfrac{n-1}{2}$
+arêtes, laissant un sommet au repos.
+\end{proof}
+
+\item Un match de double met en jeu exactement quatre joueurs distincts
+$a,b,c,d$. Plutôt que de considérer les matchs individuellement, observons
+que les trois matchs associés à un même quadruplet $\{a,b,c,d\}$ ne peuvent
+jamais être disputés le même jour, puisqu’ils partagent tous des joueurs.
+On peut alors organiser le championnat en \emph{slots} de trois jours :
+dans chaque slot, on choisit une famille de quadruplets deux à deux
+disjoints, puis les trois matchs associés à chaque quadruplet
+$\{a,b,c,d\}$ sont répartis sur les trois jours du slot, indépendamment des
+autres quadruplets.
+Le problème se ramène ainsi à la question suivante : combien de slots sont
+nécessaires pour répartir tous les quadruplets en familles de quadruplets
+deux à deux disjoints ?
+
+\medskip
+ 
+On modélise la situation par le
+\textbf{$4$-hypergraphe complet} $K_n^{(4)}$.
+Le nombre minimal de jours est alors égal à trois fois le nombre minimal de
+slots, ce dernier correspondant au nombre minimal de couplages nécessaires
+pour couvrir l’ensemble des hyperarêtes de $K_n^{(4)}$.
+Pour $n$ joueurs avec $4 \mid n$, un couplage parfait de $K_n^{(4)}$ contient
+au plus $\tfrac{n}{4}$ quadruplets. Comme $K_n^{(4)}$ possède $\binom{n}{4}$
+hyperarêtes, il faut au moins
+\[
+  \frac{\binom{n}{4}}{\tfrac{n}{4}}
+  = \frac{4}{n} \cdot \frac{n(n-1)(n-2)(n-3)}{24}
+  = \frac{(n-1)(n-2)(n-3)}{6}
+  = \binom{n-1}{3} \text{ slots.}
+\]
+Montrons qu’on peut
+atteindre cette borne.
+
+\begin{theorem}[Baranyai, 1975]
+Soit $k \mid n$. Les hyperarêtes de $K_n^{(k)}$ peuvent être partitionnées
+en $\dbinom{n-1}{k-1}$ couplages parfaits, chacun contenant $\tfrac{n}{k}$
+hyperarêtes.
+\end{theorem}
+
+La démonstration repose sur un argument de flot dans un réseau de
+transport. Rappelons brièvement les notions nécessaires.
+
+Un \emph{réseau de transport}
+est un graphe orienté fini muni d'une source $\sigma$, d'un puits $\tau$,
+et d'une \emph{capacité} $c(e) \geq 0$ sur chaque arc $e$. Un \emph{flot}
+est une fonction $f$ sur les arcs vérifiant :
+\begin{itemize}
+    \item $0 \leq f(e) \leq c(e)$ pour tout arc $e$ (faisabilité) ;
+    \item pour tout sommet intérieur $x$ (distinct de $\sigma$ et $\tau$),
+    la somme des flots entrants égale la somme des flots sortants
+    (conservation).
+\end{itemize}
+La \emph{valeur} du flot, notée $|f|$, est la somme de $f(e)$ sur les
+arcs quittant $\sigma$. Pour toute coupe $(X, Y)$, c'est-à-dire toute
+partition de l'ensemble des sommets avec $\sigma \in X$ et $\tau \in Y$,
+la loi de conservation implique
+\[
+    |f| = f(X,Y) - f(Y,X),
+\]
+où $f(A,B)$ désigne la somme des $f(e)$ sur les arcs de $A$ vers $B$.
+En particulier $|f| \leq c(X,Y)$, où $c(X,Y)$ est la somme des capacités
+des arcs de $X$ vers $Y$. La valeur maximale d'un flot est donc bornée
+par la capacité minimale d'une coupe. Pour établir cette égalité, on introduit pour chaque paire $(x,e)$
+la fonction $\varphi(x,e) = +1$ si $e$ quitte $x$, $-1$ si $e$ entre
+en $x$, et $0$ sinon. La loi de conservation s'écrit
+$\sum_{e} \varphi(x,e)f(e) = 0$ pour tout sommet intérieur $x$. Alors
+\[
+    |f|
+    = \sum_{e} \varphi(\sigma, e)\, f(e)
+    = \sum_{x \in X}\sum_{e} \varphi(x,e)\,f(e)
+    = \sum_{e} f(e) \sum_{x \in X} \varphi(x,e)
+    = f(X,Y) - f(Y,X),
+\]
+car $\sum_{x \in X}\varphi(x,e)$ vaut $+1$ si $e$ va de $X$ vers $Y$,
+$-1$ si $e$ va de $Y$ vers $X$, et $0$ sinon.
+Pour construire un flot maximum, on part du flot nul et on augmente
+itérativement la valeur du flot le long de \emph{chemins augmentants}.
+Un \emph{chemin augmentant} de $\sigma$ à $\tau$ est une suite de
+sommets distincts $x_0, x_1, \ldots, x_k$ telle que pour chaque $i$,
+soit $e = (x_{i-1}, x_i)$ est un arc non saturé ($c(e) - f(e) > 0$),
+soit $e = (x_i, x_{i-1})$ est un arc à flot strictement positif
+($f(e) > 0$). On pose $\alpha = \min_i \alpha_i > 0$ où $\alpha_i$
+vaut $c(e)-f(e)$ ou $f(e)$ selon le cas, et on modifie le flot de
+$\pm\alpha$ sur chaque arc du chemin : la valeur du flot augmente de
+$\alpha$ tout en restant faisable et conservatif.
+Lorsqu'il n'existe plus de chemin augmentant depuis $\sigma$, notons
+$X_0$ l'ensemble des sommets atteignables depuis $\sigma$ par un tel
+chemin, et $Y_0$ les sommets restants. Tout arc $e = (x,y)$ avec
+$x \in X_0$ et $y \in Y_0$ est nécessairement saturé (sinon $y$ serait
+atteignable), et tout arc $e = (y,x)$ avec $y \in Y_0$ et $x \in X_0$
+vérifie $f(e) = 0$ (sinon $y$ serait atteignable en sens inverse). On
+a donc
+\[
+    |f_0| = f_0(X_0, Y_0) - f_0(Y_0, X_0) = c(X_0, Y_0),
+\]
+ce qui montre que $f_0$ est maximum et $(X_0, Y_0)$ est une coupe
+minimum. Ceci démontre le théorème suivant.
+
+\begin{theorem}[Ford--Fulkerson, 1956]
+Dans tout réseau de transport, la valeur maximale d'un flot est égale
+à la capacité minimale d'une coupe séparant $\sigma$ de $\tau$.
+De plus, si toutes les capacités sont entières, il existe un flot maximum
+à valeurs entières.
+\end{theorem}
+\begin{proof}
+L'existence d'un flot maximum et l'égalité maxflot-mincoupe ont été
+établies ci-dessus. Pour l'intégralité, on part du flot nul (entier) et
+on observe qu'à chaque étape $\alpha$ est le minimum de quantités de la
+forme $c(e)-f(e)$ ou $f(e)$, toutes entières par hypothèse de récurrence ;
+donc $\alpha$ est un entier, et le flot mis à jour reste à valeurs entières.
+Par récurrence, le flot maximum atteint est entier.
+\end{proof}
+
+\begin{proof}[Démonstration du théorème de Baranyai]
+Le cœur de la preuve repose sur une notion de partition légèrement plus
+souple que la notion habituelle, autorisant les blocs vides afin que le nombre de blocs soit fixé.
+
+\begin{definition}[$m$-partition]
+On appelle \emph{$m$-partition} d'un ensemble $X$ tout $m$-uplet
+composé de sous-ensembles deux à deux disjoints de $X$, éventuellement
+vides, dont la réunion est égale à~$X$. Contrairement à la notion habituelle de partition, on autorise ici les
+sous-ensembles vides, éventuellement répétés, de sorte que le nombre total
+de sous-ensembles soit exactement $m$.
+\end{definition}
+
+Soit $M\triangleq \dbinom{n-1}{k-1}$ et $m\triangleq n/k$. Afin de mener une démonstration par récurrence, nous allons établir le lemme suivant.
+\begin{lemma}
+Pour tout entier $\ell$ vérifiant $0 \leq \ell \leq n$, il existe une
+collection
+\(
+    A_1, A_2, \ldots, A_M
+\)
+de $M$ $m$-partitions (pas nécessairement
+distincts) de $\{1, 2, \ldots, \ell\}$ telle que chaque
+sous-ensemble $S \subseteq \{1, 2, \ldots, \ell\}$ apparaît exactement
+\begin{align}\label{eq:compte}
+    \binom{n - \ell}{k - |S|}
+\end{align}
+fois au total dans ces partitions (avec la convention que $\binom{a}{b} = 0$
+dès que $b < 0$ ou $b > a$).
+\end{lemma}
+\begin{proof}
+    Nous démontrons cette assertion par récurrence sur $\ell$. Le cas $\ell = 0$
+est trivial : chaque $A_i$ consiste en $m$ copies de l'ensemble vide.
+
+Supposons que, pour une certaine valeur $\ell < n$, des $m$-partitions
+$A_1, \ldots, A_M$ existent avec la propriété requise. 
+
+Nous construisons
+un réseau de transport de la façon suivante. 
+Les sommets sont : une source $\sigma$, un sommet $A_i$ pour chaque
+$i = 1, \ldots, M$, un sommet $S$ pour chaque sous-ensemble
+$S \subseteq \{1, \ldots, \ell\}$, et un puits $\tau$.
+Les arcs vont de $\sigma$ vers chaque $A_i$ avec capacité $1$,
+de $A_i$ vers chaque membre $S$ de $A_i$ (avec $j$ arcs parallèles
+vers $\varnothing$ si $\varnothing$ apparaît $j$ fois dans $A_i$), avec
+    capacité $1$, 
+et de chaque sommet $S$ vers $\tau$ avec capacité
+$\dbinom{n-\ell-1}{k-|S|-1}$.
+
+\usetikzlibrary{decorations.markings}
+\tikzset{
+    midarrow/.style={
+        postaction={
+            decorate,
+            decoration={
+                markings,
+                mark=at position 0.5 with {
+                    \arrow[scale=1.4]{latex}
+                }
+            }
+        }
+    }
+}
+\begin{center}
+\begin{tikzpicture}[
+    nd/.style={circle, fill, inner sep=1.5pt},
+    every path/.style={shorten >=0pt, shorten <=0pt}
+]
+
+\node[nd] (sigma) at (0, 0)   {};
+\node[nd] (A1)    at (3, 2.5) {};
+\node[nd] (A2)    at (3, 1.5) {};
+\node[nd] (Ai)    at (3,-2)   {};
+\node[nd] (S0)    at (6, 3)   {};
+\node[nd] (S1)    at (6, 2)   {};
+\node[nd] (S2)    at (6, 1)   {};
+\node[nd] (S12)   at (6, 0)   {};
+\node[nd] (Sk)    at (6,-2)   {};
+\node[nd] (T)     at (9, 0)   {};
+
+\node[left,  font=\small] at (sigma) {$\sigma$};
+\node[above, font=\small] at (A1)    {$A_1$};
+\node[above, font=\small] at (A2)    {$A_2$};
+\node[below, font=\small] at (Ai)    {$A_i$};
+\node[above, font=\small] at (S0)    {$\varnothing$};
+\node[above, font=\small] at (S1)    {$\{1\}$};
+\node[above, font=\small] at (S2)    {$\{2\}$};
+\node[below, font=\small] at (S12)   {$\{1,2\}$};
+\node[below, font=\small] at (Sk)    {$S$};
+\node[right, font=\small] at (T)     {$\tau$};
+
+\node at (3,  0) {$\vdots$};
+\node at (6, -1) {$\vdots$};
+
+\draw[midarrow] (sigma) to[bend left=10]  (A1);
+\draw[midarrow] (sigma) to[bend left=5]   (A2);
+\draw[midarrow] (sigma) to[bend right=10] (Ai);
+
+\draw[midarrow] (A1) to[bend left=20] (S0);
+\draw[midarrow] (A1) to[bend left=-15]  (S0);
+\draw[midarrow] (A2) to[bend left=5]   (S1);
+\draw[midarrow] (A1) to[bend right=15] (S12);
+
+\draw[midarrow] (A2) to[bend left=5]   (S2);
+
+\draw (Ai) to  (4, -1);
+\draw (Ai) to   (4, -1.35);
+\draw (Ai) to   (4, -1.7);
+
+\draw (Sk) to  (5, -1);
+\draw (Sk) to   (5, -1.35);
+\draw (Sk) to   (5, -1.7);
+
+\draw[midarrow] (S0)  to[bend left=15]  (T);
+\draw[midarrow] (S1)  to[bend left=8]   (T);
+\draw[midarrow] (S2)  to[bend left=3]   (T);
+\draw[midarrow] (S12) to[bend right=3]  (T);
+\draw[midarrow] (Sk)  to[bend right=15] (T);
+
+\end{tikzpicture}
+\end{center}
+
+Nous exhibons un flot dans ce réseau : on attribue la valeur $1$ aux arcs
+quittant $\sigma$, la valeur $\dfrac{k - |S|}{n - \ell}$ à l'arc de $A_i$
+vers chacun de ses membres $S$, et la valeur
+$\dbinom{n-\ell-1}{k-|S|-1}$ à l'arc de $S$ vers $\tau$.
+Il est aisé de vérifier que c'est bien un flot. La somme des valeurs sur
+les arcs quittant un sommet $A_i$ vaut
+\[
+    \sum_{S \in A_i} \frac{k - |S|}{n - \ell}
+    = \frac{1}{n-\ell} \sum_{S \in A_i} (k - |S|)
+    = \frac{1}{n-\ell}\!\left(mk - \sum_{S \in A_i}|S|\right)
+    = \frac{mk - \ell}{n - \ell} = 1.
+\]
+La somme des valeurs sur les arcs entrant en un sommet $S$ vaut
+\[
+    \sum_{i : S \in A_i} \frac{k - |S|}{n - \ell}
+    = \frac{k - |S|}{n - \ell} \cdot \binom{n-\ell}{k-|S|}
+    = \binom{n - \ell - 1}{k - |S| - 1}.
+\]
+Puisque tous les arcs quittant $\sigma$ sont saturés, ce flot est un flot
+maximum, de valeur $M$. 
+Par le théorème de Ford--Fulkerson (intégralité), ce réseau admet un
+flot maximum $f$ à valeurs entières. Puisque tous les arcs quittant
+$\sigma$ sont saturés, $f$ vaut $1$ sur exactement un arc quittant
+chaque $A_i$ et $0$ sur tous les autres. Notons $S_i$ le membre de
+$A_i$ auquel $f$ attribue la valeur $1$. Pour chaque sous-ensemble $S$,
+le nombre d'indices $i$ tels que $S_i = S$ est égal à la valeur du flot
+sur l'arc de $S$ vers $\tau$, qui est
+\[
+    \binom{n-\ell-1}{k-|S|-1}.
+\]
+
+Nous obtenons alors une collection de $m$-partitions
+$A_1', \ldots, A_M'$ de $\{1, 2, \ldots, \ell+1\}$ en remplaçant dans
+chaque $A_i$ le membre distingué $S_i$ par $S_i \cup \{\ell+1\}$. Il
+reste à vérifier que chaque sous-ensemble $T \subseteq \{1,\ldots,\ell+1\}$
+apparaît exactement
+\[
+    \binom{n-(\ell+1)}{k-|T|}
+\]
+fois parmi $A_1', \ldots, A_M'$, ce qui complète l'étape d'induction. On distingue deux cas.
+
+\textbf{Cas 1 : $\ell+1 \notin T$.} Le sous-ensemble $T$ apparaît dans
+$A_i'$ si et seulement s'il figurait dans $A_i$ avec $S_i \neq T$. Son
+nombre d'occurrences est donc
+\[
+    \binom{n-\ell}{k-|T|} - \binom{n-\ell-1}{k-|T|-1} = \binom{n-\ell-1}{k-|T|},
+\]
+par l'identité de Pascal $\binom{a}{b} - \binom{a-1}{b-1} = \binom{a-1}{b}$.
+
+\textbf{Cas 2 : $\ell+1 \in T$.} Posons $T' = T \setminus \{\ell+1\}$.
+Alors $T$ apparaît dans $A_i'$ si et seulement si $S_i = T'$, ce qui
+arrive exactement
+\[
+    \binom{n-\ell-1}{k-|T'|-1} = \binom{n-\ell-1}{k-|T|}
+\]
+fois. Dans les deux cas on obtient bien $\binom{n-\ell-1}{k-|T|}$,
+ce qui achève la récurrence.
+\end{proof}
+
+
+Le théorème de Baranyai est exactement le cas $\ell = n$ du Lemme.
+En effet, pour $\ell = n$, la formule \eqref{eq:compte} donne, pour tout
+$S \subseteq \{1,\ldots,n\}$ :
+\[
+    \binom{n - n}{k - |S|} = \binom{0}{k - |S|} =
+    \begin{cases} 1 & \text{si } |S| = k, \\ 0 & \text{sinon.} \end{cases}
+\]
+Ainsi, chaque $k$-sous-ensemble (sous-ensemble de taille $k$) apparaît dans
+\emph{exactement une} des $M$ $m$-partitions, et les
+sous-ensembles de toute autre taille n'apparaissent dans aucune.
+Autrement dit, les $M$ $m$-partitions de $\{1,\ldots,n\}$ sont chacune formée de $m = n/k$ blocs de taille $k$, et elles
+couvrent chaque $k$-sous-ensemble exactement une fois.
+C'est précisément une partition des hyperarêtes de $K_n^{(k)}$ en
+$M$ couplages parfaits, chacun contenant $n/k$ hyperarêtes.
+\end{proof}
+
+
+\item L’absence d’un joueur n’a aucune incidence sur la durée minimale du championnat. En effet, il y a donc $n-1$ joueurs, et on ajoute alors un sommet fictif afin de se ramener au cas où le
+nombre de sommets est divisible par $4$. En appliquant le théorème
+précédent, on obtient alors un championnat réalisable en
+$\binom{n-1}{3}$ slots.
+Par ailleurs, on dispose de la borne inférieure suivante :
+\[ \frac{\binom{n-1}{4}}{\left\lfloor\tfrac{n-1}{4}\right\rfloor}
+  = 
+\frac{\binom{n-1}{4}}{(n-4)/4}
+= \frac{(n-1)(n-2)(n-3)}{6}
+= \binom{n-1}{3}.
+\]
+
+
+\end{enumerate}
+\subsection*{Notes et références}
+Le problème de l'organisation des rencontres du championnat dans le cas des simples correspond à une décomposition en couplages du graphe complet $K_n$, et est classiquement résolu via l'indice chromatique. L'indice chromatique de $K_n$ s'obtient comme cas particulier du théorème de Vizing (1964) \cite{Vizing1964}, qui établit que pour tout graphe simple $G$, $\Delta(G) \leq \chi'(G) \leq \Delta(G)+1$~; le graphe complet $K_n$ est de classe~1 pour $n$ pair et de classe~2 pour $n$ impair. La construction géométrique par rotation sur le cercle régulier est standard et figure dans la plupart des manuels de combinatoire (voir par exemple~\cite{vanLintWilson2001}).
+
+Le théorème de Baranyai utilisé pour les questions~2 et~3 est démontré dans~\cite{Baranyai1975, vanLintWilson2001} via des arguments de flots dans les réseaux. Sa preuve est non constructive~: à ce jour, aucun algorithme produisant explicitement les partitions de Baranyai en temps linéaire en le nombre d'hyperarêtes n'est connu en général~\cite{Chee2021}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+

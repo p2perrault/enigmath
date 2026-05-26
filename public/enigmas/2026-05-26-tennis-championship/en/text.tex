@@ -1,0 +1,411 @@
+% combinatorics
+\mysection{The tennis championship}{Enigmath}{May 26, 2026}
+
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+We wish to organize a tennis championship between $n$ players.
+Each day, matches are played according to the following rules:
+\begin{itemize}
+  \item a player may play at most one match per day;
+  \item by the end of the championship, every possible encounter has taken place exactly once.
+\end{itemize}
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+    \item \indicators{2.0}{0} What is the minimum number of days the championship lasts?
+    \item \indicators{3.6}{0.0} We now consider a doubles championship: a match is of the form $\{a,b\}$ versus $\{c,d\}$, where $a,b,c,d$ are
+        four distinct players.
+        For $n$ divisible by $4$, what is the minimum number of days the championship lasts?
+    \item \indicators{1.1}{0.0} At the last moment, one player decides to withdraw from this doubles
+championship, breaking the previous divisibility assumption. What is then the
+minimum number of days the championship lasts?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item We model the situation using the complete graph $K_{n}$:
+\begin{itemize}
+  \item each player corresponds to a \textbf{vertex};
+  \item each match corresponds to an \textbf{edge} between two vertices;
+  \item a day corresponds to a \textbf{matching} of the graph, that is, a
+        set of pairwise non-adjacent edges (the constraint being
+        that a player plays at most one match per day).
+\end{itemize}
+By assigning color $j$ to all edges played on day $j$, we are looking for a
+\textbf{proper edge coloring} of $K_{n}$, that is, a way of assigning a color
+to each edge such that two edges sharing an endpoint receive distinct colors.
+The minimum number of days is therefore the \textbf{chromatic index}
+$\chi'(K_{n})$, the minimum number of colors required for such a coloring.
+
+\begin{theorem}
+The chromatic index of the complete graph $K_n$ is:
+\[
+  \chi'(K_n) =
+  \begin{cases}
+    n - 1 & \text{if } n \text{ is even,} \\
+    n     & \text{if } n \text{ is odd.}
+  \end{cases}
+\]
+\end{theorem}
+ 
+\begin{proof}
+Each color class forms a matching, which covers at most
+$\left\lfloor \tfrac{n}{2} \right\rfloor$ edges.
+Since $K_n$ has $\tfrac{n(n-1)}{2}$ edges in total, at least
+\[
+  \frac{\tfrac{n(n-1)}{2}}{\left\lfloor \tfrac{n}{2} \right\rfloor}
+  =
+  \begin{cases}
+    n - 1 & \text{if } n \text{ is even,} \\
+    n     & \text{if } n \text{ is odd,}
+  \end{cases}
+\]
+colors are required. For example, for $n = 23$, at most
+$\left\lfloor \tfrac{23}{2} \right\rfloor = 11$ matches can be played each day,
+with one player resting, which forces at least $\lceil 253/11 \rceil = 23$
+days.
+We now show that this bound is achievable. For $n$ even, place $n-1$ vertices $v_1, \ldots, v_{n-1}$ on a regular polygon and the
+$n$-th vertex $v_n$ at the center. For each color
+$j \in \{1, \ldots, n-1\}$, assign color $j$ to the edge $\{v_n, v_j\}$ (the radius toward $v_j$) and to the edges perpendicular to this radius,
+namely $\{v_{j+k},\, v_{j-k}\}$ for $k = 1, \ldots, \tfrac{n}{2}-1$
+(indices modulo $n-1$).
+Thus, each color $j$ forms a perfect matching of $\tfrac{n}{2}$ edges, and since each edge receives exactly one color by
+construction, the
+$n-1$ colors cover all $\tbinom{n}{2}$ edges of $K_n$.
+For $n$ odd, add a \textbf{dummy vertex} $v_{n+1}$ and apply the above construction
+to $K_{n+1}$ with $n$ colors. Removing $v_{n+1}$
+yields a proper edge coloring of $K_n$ with $n$ colors: each color
+loses the edge incident to $v_{n+1}$ and forms a matching of $\tfrac{n-1}{2}$
+edges, leaving one vertex idle.
+\end{proof}
+
+\item A doubles match involves exactly four distinct players
+$a,b,c,d$. Rather than considering matches individually, observe
+that the three matches associated with a given quadruple $\{a,b,c,d\}$ can
+never be played on the same day, since they all share players.
+We may therefore organize the championship in \emph{slots} of three days:
+in each slot, we choose a family of pairwise disjoint quadruples, and the three matches associated with each quadruple
+$\{a,b,c,d\}$ are spread across the three days of the slot, independently of
+the other quadruples.
+The problem thus reduces to the following question: how many slots are
+needed to distribute all quadruples into families of pairwise disjoint quadruples?
+
+\medskip
+ 
+We model the situation using the
+\textbf{complete $4$-uniform hypergraph} $K_n^{(4)}$.
+The minimum number of days then equals three times the minimum number of
+slots, the latter corresponding to the minimum number of matchings needed
+to cover all hyperedges of $K_n^{(4)}$.
+For $n$ players with $4 \mid n$, a perfect matching of $K_n^{(4)}$ contains
+at most $\tfrac{n}{4}$ quadruples. Since $K_n^{(4)}$ has $\binom{n}{4}$
+hyperedges, at least
+\[
+  \frac{\binom{n}{4}}{\tfrac{n}{4}}
+  = \frac{4}{n} \cdot \frac{n(n-1)(n-2)(n-3)}{24}
+  = \frac{(n-1)(n-2)(n-3)}{6}
+  = \binom{n-1}{3} \text{ slots}
+\]
+are required.
+We now show that this bound is achievable.
+
+\begin{theorem}[Baranyai, 1975]
+Let $k \mid n$. The hyperedges of $K_n^{(k)}$ can be partitioned
+into $\dbinom{n-1}{k-1}$ perfect matchings, each containing $\tfrac{n}{k}$
+hyperedges.
+\end{theorem}
+The proof relies on a flow argument in a transportation network. We
+briefly recall the necessary notions.
+
+A \emph{transportation network} is a finite directed graph with a
+distinguished source $\sigma$, a sink $\tau$, and a \emph{capacity}
+$c(e) \geq 0$ on each edge $e$. A \emph{flow} is a function $f$ on
+the edges satisfying:
+\begin{itemize}
+    \item $0 \leq f(e) \leq c(e)$ for every edge $e$ (feasibility);
+    \item for every interior vertex $x$ (other than $\sigma$ and $\tau$),
+    the sum of incoming flow values equals the sum of outgoing flow values
+    (conservation).
+\end{itemize}
+The \emph{value} of the flow, denoted $|f|$, is the sum of $f(e)$ over
+all edges leaving $\sigma$. For any cut $(X, Y)$, that is, any partition
+of the vertex set with $\sigma \in X$ and $\tau \in Y$, the conservation
+law implies
+\[
+    |f| = f(X,Y) - f(Y,X),
+\]
+where $f(A,B)$ denotes the sum of $f(e)$ over all edges directed from
+$A$ to $B$. In particular $|f| \leq c(X,Y)$, where $c(X,Y)$ is the sum
+of the capacities of edges from $X$ to $Y$. The maximum value of a flow
+is therefore bounded above by the minimum capacity of a cut.
+
+To establish this equality, introduce for each pair $(x,e)$ the function
+$\varphi(x,e) = +1$ if $e$ leaves $x$, $-1$ if $e$ enters $x$, and $0$
+otherwise. The conservation law reads $\sum_e \varphi(x,e)f(e) = 0$ for
+every interior vertex $x$. Then
+\[
+    |f|
+    = \sum_{e} \varphi(\sigma, e)\, f(e)
+    = \sum_{x \in X}\sum_{e} \varphi(x,e)\,f(e)
+    = \sum_{e} f(e) \sum_{x \in X} \varphi(x,e)
+    = f(X,Y) - f(Y,X),
+\]
+since $\sum_{x \in X}\varphi(x,e)$ equals $+1$ if $e$ goes from $X$ to
+$Y$, $-1$ if $e$ goes from $Y$ to $X$, and $0$ otherwise.
+
+To construct a maximum flow, one starts from the zero flow and
+iteratively augments the flow along \emph{augmenting paths}. An
+\emph{augmenting path} from $\sigma$ to $\tau$ is a sequence of distinct
+vertices $x_0, x_1, \ldots, x_k$ such that for each $i$, either
+$e = (x_{i-1}, x_i)$ is an unsaturated edge ($c(e) - f(e) > 0$), or
+$e = (x_i, x_{i-1})$ is an edge with strictly positive flow ($f(e) > 0$).
+One sets $\alpha = \min_i \alpha_i > 0$, where $\alpha_i$ equals
+$c(e)-f(e)$ or $f(e)$ accordingly, and updates the flow by $\pm\alpha$
+on each edge of the path: the value of the flow increases by $\alpha$
+while remaining feasible and conservative.
+
+When no augmenting path from $\sigma$ exists, let $X_0$ be the set of
+vertices reachable from $\sigma$ by such a path, and $Y_0$ the remaining
+vertices. Every edge $e = (x,y)$ with $x \in X_0$ and $y \in Y_0$ must
+be saturated (otherwise $y$ would be reachable), and every edge
+$e = (y,x)$ with $y \in Y_0$ and $x \in X_0$ satisfies $f(e) = 0$
+(otherwise $y$ would be reachable in reverse). Hence
+\[
+    |f_0| = f_0(X_0, Y_0) - f_0(Y_0, X_0) = c(X_0, Y_0),
+\]
+showing that $f_0$ is a maximum flow and $(X_0, Y_0)$ is a minimum cut.
+This proves the following theorem.
+
+\begin{theorem}[Ford--Fulkerson, 1956]
+In any transportation network, the maximum value of a flow equals the
+minimum capacity of a cut separating $\sigma$ from $\tau$. Moreover,
+if all capacities are integers, there exists a maximum flow taking
+integer values.
+\end{theorem}
+\begin{proof}
+The existence of a maximum flow and the maxflow-mincut equality were
+established above. For integrality, start from the zero flow and observe
+that at each step $\alpha$ is the minimum of quantities of the form
+$c(e)-f(e)$ or $f(e)$, all of which are integers by induction; hence
+$\alpha$ is an integer, and the updated flow remains integer-valued.
+\end{proof}
+
+\begin{proof}[Proof of Baranyai's theorem]
+The proof rests on a slightly more flexible notion of partition than
+the usual one, allowing empty blocks so that the number of blocks is
+fixed.
+
+\begin{definition}[$m$-partition]
+An \emph{$m$-partition} of a set $X$ is an $m$-tuple of pairwise
+disjoint subsets of $X$, possibly empty, whose union is $X$. Unlike
+the usual notion of partition, empty subsets are allowed, possibly
+repeated, so that the total number of subsets is exactly $m$.
+\end{definition}
+
+Let $M \triangleq \dbinom{n-1}{k-1}$ and $m \triangleq n/k$. To carry
+out the induction, we establish the following lemma.
+
+\begin{lemma}
+For every integer $\ell$ with $0 \leq \ell \leq n$, there exists a
+collection $A_1, A_2, \ldots, A_M$ of $M$ $m$-partitions (not
+necessarily distinct) of $\{1, 2, \ldots, \ell\}$ such that each
+subset $S \subseteq \{1, 2, \ldots, \ell\}$ appears exactly
+\begin{align}\label{eq:compte}
+    \binom{n - \ell}{k - |S|}
+\end{align}
+times in total across these partitions (with the convention that
+$\binom{a}{b} = 0$ whenever $b < 0$ or $b > a$).
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $\ell$. The base case $\ell = 0$ is trivial:
+each $A_i$ consists of $m$ copies of the empty set. Assume that for
+some $\ell < n$, $m$-partitions $A_1, \ldots, A_M$ exist with the
+required property. We construct a transportation network as follows.
+
+The vertices are: a source $\sigma$, a vertex $A_i$ for each
+$i = 1, \ldots, M$, a vertex $S$ for each subset
+$S \subseteq \{1, \ldots, \ell\}$, and a sink $\tau$.
+The edges go from $\sigma$ to each $A_i$ with capacity $1$, from $A_i$
+to each member $S$ of $A_i$ (with $j$ parallel edges to $\varnothing$
+if $\varnothing$ appears $j$ times in $A_i$) with capacity $1$, and
+from each vertex $S$ to $\tau$ with capacity
+$\dbinom{n-\ell-1}{k-|S|-1}$.
+
+\usetikzlibrary{decorations.markings}
+\tikzset{
+    midarrow/.style={
+        postaction={
+            decorate,
+            decoration={
+                markings,
+                mark=at position 0.5 with {
+                    \arrow[scale=1.4]{latex}
+                }
+            }
+        }
+    }
+}
+\begin{center}
+\begin{tikzpicture}[
+    nd/.style={circle, fill, inner sep=1.5pt},
+    every path/.style={shorten >=0pt, shorten <=0pt}
+]
+
+\node[nd] (sigma) at (0, 0)   {};
+\node[nd] (A1)    at (3, 2.5) {};
+\node[nd] (A2)    at (3, 1.5) {};
+\node[nd] (Ai)    at (3,-2)   {};
+\node[nd] (S0)    at (6, 3)   {};
+\node[nd] (S1)    at (6, 2)   {};
+\node[nd] (S2)    at (6, 1)   {};
+\node[nd] (S12)   at (6, 0)   {};
+\node[nd] (Sk)    at (6,-2)   {};
+\node[nd] (T)     at (9, 0)   {};
+
+\node[left,  font=\small] at (sigma) {$\sigma$};
+\node[above, font=\small] at (A1)    {$A_1$};
+\node[above, font=\small] at (A2)    {$A_2$};
+\node[below, font=\small] at (Ai)    {$A_i$};
+\node[above, font=\small] at (S0)    {$\varnothing$};
+\node[above, font=\small] at (S1)    {$\{1\}$};
+\node[above, font=\small] at (S2)    {$\{2\}$};
+\node[below, font=\small] at (S12)   {$\{1,2\}$};
+\node[below, font=\small] at (Sk)    {$S$};
+\node[right, font=\small] at (T)     {$\tau$};
+
+\node at (3,  0) {$\vdots$};
+\node at (6, -1) {$\vdots$};
+
+\draw[midarrow] (sigma) to[bend left=10]  (A1);
+\draw[midarrow] (sigma) to[bend left=5]   (A2);
+\draw[midarrow] (sigma) to[bend right=10] (Ai);
+
+\draw[midarrow] (A1) to[bend left=20] (S0);
+\draw[midarrow] (A1) to[bend left=-15]  (S0);
+\draw[midarrow] (A2) to[bend left=5]   (S1);
+\draw[midarrow] (A1) to[bend right=15] (S12);
+
+\draw[midarrow] (A2) to[bend left=5]   (S2);
+
+\draw (Ai) to  (4, -1);
+\draw (Ai) to   (4, -1.35);
+\draw (Ai) to   (4, -1.7);
+
+\draw (Sk) to  (5, -1);
+\draw (Sk) to   (5, -1.35);
+\draw (Sk) to   (5, -1.7);
+
+\draw[midarrow] (S0)  to[bend left=15]  (T);
+\draw[midarrow] (S1)  to[bend left=8]   (T);
+\draw[midarrow] (S2)  to[bend left=3]   (T);
+\draw[midarrow] (S12) to[bend right=3]  (T);
+\draw[midarrow] (Sk)  to[bend right=15] (T);
+
+\end{tikzpicture}
+\end{center}
+
+We exhibit a flow in this network: assign value $1$ to the edges leaving
+$\sigma$, value $\dfrac{k - |S|}{n - \ell}$ to the edge from $A_i$ to
+each of its members $S$, and value $\dbinom{n-\ell-1}{k-|S|-1}$ to the
+edge from $S$ to $\tau$.
+
+It is straightforward to verify that this is indeed a flow. The sum of
+values on edges leaving a vertex $A_i$ is
+\[
+    \sum_{S \in A_i} \frac{k - |S|}{n - \ell}
+    = \frac{1}{n-\ell} \sum_{S \in A_i} (k - |S|)
+    = \frac{1}{n-\ell}\!\left(mk - \sum_{S \in A_i}|S|\right)
+    = \frac{mk - \ell}{n - \ell} = 1.
+\]
+The sum of values on edges entering a vertex $S$ is
+\[
+    \sum_{i : S \in A_i} \frac{k - |S|}{n - \ell}
+    = \frac{k - |S|}{n - \ell} \cdot \binom{n-\ell}{k-|S|}
+    = \binom{n - \ell - 1}{k - |S| - 1}.
+\]
+Since all edges leaving $\sigma$ are saturated, this flow is a maximum
+flow of value $M$.
+
+By the integrality theorem of Ford--Fulkerson, this network admits an
+integer-valued maximum flow $f$. Since all edges leaving $\sigma$ are
+saturated, $f$ assigns value $1$ to exactly one edge leaving each $A_i$
+and $0$ to all others. Denote by $S_i$ the member of $A_i$ to which $f$
+assigns value $1$. For each subset $S$, the number of indices $i$ such
+that $S_i = S$ equals the flow value on the edge from $S$ to $\tau$,
+which is
+\[
+    \binom{n-\ell-1}{k-|S|-1}.
+\]
+
+We then obtain a collection of $m$-partitions $A_1', \ldots, A_M'$ of
+$\{1, 2, \ldots, \ell+1\}$ by replacing in each $A_i$ the distinguished
+member $S_i$ by $S_i \cup \{\ell+1\}$. It remains to verify that each
+subset $T \subseteq \{1,\ldots,\ell+1\}$ appears exactly
+\[
+    \binom{n-(\ell+1)}{k-|T|}
+\]
+times among $A_1', \ldots, A_M'$, which completes the induction step.
+We distinguish two cases.
+
+\textbf{Case 1: $\ell+1 \notin T$.} The subset $T$ appears in $A_i'$
+if and only if it appeared in $A_i$ with $S_i \neq T$. Its number of
+occurrences is therefore
+\[
+    \binom{n-\ell}{k-|T|} - \binom{n-\ell-1}{k-|T|-1} = \binom{n-\ell-1}{k-|T|},
+\]
+by Pascal's identity $\binom{a}{b} - \binom{a-1}{b-1} = \binom{a-1}{b}$.
+
+\textbf{Case 2: $\ell+1 \in T$.} Set $T' = T \setminus \{\ell+1\}$.
+Then $T$ appears in $A_i'$ if and only if $S_i = T'$, which occurs
+exactly
+\[
+    \binom{n-\ell-1}{k-|T'|-1} = \binom{n-\ell-1}{k-|T|}
+\]
+times. In both cases we obtain $\binom{n-\ell-1}{k-|T|}$, completing
+the induction.
+\end{proof}
+
+Baranyai's theorem is exactly the case $\ell = n$ of the Lemma. Indeed,
+for $\ell = n$, formula \eqref{eq:compte} gives, for every
+$S \subseteq \{1,\ldots,n\}$:
+\[
+    \binom{n - n}{k - |S|} = \binom{0}{k - |S|} =
+    \begin{cases} 1 & \text{if } |S| = k, \\ 0 & \text{otherwise.} \end{cases}
+\]
+Thus each $k$-element subset appears in \emph{exactly one} of the $M$
+$m$-partitions, and subsets of any other size appear in none. In other
+words, the $M$ $m$-partitions of $\{1,\ldots,n\}$ each consist of
+$m = n/k$ blocks of size $k$, and together they cover every $k$-element
+subset exactly once. This is precisely a partition of the hyperedges of
+$K_n^{(k)}$ into $M$ perfect matchings, each containing $n/k$ hyperedges.
+\end{proof}
+
+
+
+\item The withdrawal of one player has no impact on the minimum length of the championship. Indeed, there are then $n-1$ players, and we add a dummy vertex in order to reduce to the case where the
+number of vertices is divisible by $4$. Applying the theorem
+above, we obtain a championship achievable in
+$\binom{n-1}{3}$ slots.
+Furthermore, the following lower bound holds:
+\[ \frac{\binom{n-1}{4}}{\left\lfloor\tfrac{n-1}{4}\right\rfloor}
+  = 
+\frac{\binom{n-1}{4}}{(n-4)/4}
+= \frac{(n-1)(n-2)(n-3)}{6}
+= \binom{n-1}{3}.
+\]
+
+
+\end{enumerate}
+\subsection*{Notes and References}
+The problem of scheduling matches in the singles championship corresponds to a decomposition into matchings of the complete graph $K_n$, and is classically solved via the chromatic index. The chromatic index of $K_n$ follows as a special case of Vizing's theorem (1964) \cite{Vizing1964}, which states that for any simple graph $G$, $\Delta(G) \leq \chi'(G) \leq \Delta(G)+1$; the complete graph $K_n$ is class~1 for $n$ even and class~2 for $n$ odd. The geometric construction by rotation on a regular polygon is standard and appears in most combinatorics textbooks (see e.g.~\cite{vanLintWilson2001}).
+
+Baranyai's theorem used in questions~2 and~3 is proved in~\cite{Baranyai1975, vanLintWilson2001} via network flow arguments. The proof is non-constructive: to date, no algorithm producing Baranyai partitions explicitly in time linear in the number of hyperedges is known in general~\cite{Chee2021}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
