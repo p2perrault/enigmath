@@ -1,15 +1,9 @@
 C:\Users\pierrePER\AppData\Roaming\MobaXterm\home\p2perrault\enigmath/
-├── code/
-│   ├── img_lib/
-│   │   ├── characters.py
-│   │   ├── img.py
-│   │   └── objects.py
-│   ├── main.py
-│   ├── main.tex
-│   ├── make_md.py
-│   ├── make_tags.py
-│   ├── token.txt
-│   └── video_logo.py
+├── enigmanim/
+│   ├── __init__.py
+│   ├── characters.py
+│   ├── img.py
+│   └── objects.py
 ├── pages/
 │   ├── _app.tsx
 │   ├── _document.tsx
@@ -491,6 +485,17 @@ C:\Users\pierrePER\AppData\Roaming\MobaXterm\home\p2perrault\enigmath/
 │   └── site.webmanifest
 ├── styles/
 │   └── index.css
+├── tools/
+│   ├── __img_lib/
+│   │   ├── characters.py
+│   │   ├── img.py
+│   │   └── objects.py
+│   ├── main.py
+│   ├── main.tex
+│   ├── make_md.py
+│   ├── make_tags.py
+│   ├── render.py
+│   └── token.txt
 ├── utils/
 │   ├── cachedImages.ts
 │   ├── generateBlurPlaceholder.ts
@@ -499,9 +504,11 @@ C:\Users\pierrePER\AppData\Roaming\MobaXterm\home\p2perrault\enigmath/
 ├── next.config.js
 ├── package.json
 ├── postcss.config.js
+├── pyproject.toml
 ├── README.md
+├── structure.txt
 ├── tailwind.config.js
 ├── todo.txt
 ├── tree.py
 └── tsconfig.json
-104 directories, 401 files
+105 directories, 407 files

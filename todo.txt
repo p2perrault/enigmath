@@ -1,2 +1,0 @@
-proof read the english versions
-make code english only (when printing)
