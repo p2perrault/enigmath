@@ -115,13 +115,10 @@ def template(language):
         encoding="utf-8"
     )
     os.system(f'scp -r ../public/Introduction/{language}/README.md README.md')
-    # os.system(f'mkdir code')
-    # os.system(f'scp -r img_lib code/img_lib')
 
     os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/solution.pdf')
     os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/text.md')
     os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/tags.txt')
-    # Path("enigmas/2026-01-02-freudenthal/image.py").write_text(Path("enigmas/2026-01-02-freudenthal/image.py").read_text(encoding="utf-8").replace(r'sys.path.append(str(Path("../../../code")))', r'sys.path.append(str(Path("../code")))'), encoding="utf-8")
 
     to_include = [
         Path("solution.tex"),
@@ -129,10 +126,8 @@ def template(language):
         Path("enigmas/2026-01-02-freudenthal/1.py"),
         Path("enigmas/2026-01-02-freudenthal/2a.py"),
         Path("enigmas/2026-01-02-freudenthal/2b.py"),
-        # Path("enigmas/2026-01-02-freudenthal/image.py"),
         Path("enigmas/2026-01-02-freudenthal/image.png"),
         Path("enigmas/2026-01-02-freudenthal/sources.bib"),
-        # Path("code/img_lib"),
         Path("README.md"),
     ]
     with zipfile.ZipFile(template_zip, "w", zipfile.ZIP_DEFLATED) as zipf:
@@ -149,7 +144,6 @@ def template(language):
                     zipf.write(path)
 
     os.system(f"rm solution.tex")
-    # os.system(f"rm -r code")
     os.system(f"rm README.md")
 
     os.system(f"scp template.zip ../public/Introduction/{language}/template.zip")
