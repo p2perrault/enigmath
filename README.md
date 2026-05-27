@@ -1,17 +1,17 @@
 ## push only (no new enigma to add)
 
 ```
-cd code; python main.py -p
+cd tools; python main.py -p
 ```
 
 ## push a specific enigma
 
 ```
-cd code; python main.py -e freudenthal
+cd tools; python main.py -e 2026-01-02-freudenthal
 ```
 
 ## push all enigmas
 
 ```
-cd code; python main.py
+cd tools; python main.py
 ```
