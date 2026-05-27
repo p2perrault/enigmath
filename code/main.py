@@ -139,14 +139,14 @@ def template(language):
         for path in to_include:
             if path.is_dir():
                 for file in path.rglob("*"):
-                    zipf.write(file, file.relative_to(path.parent.parent.parent))
+                    zipf.write(file)
             elif path.is_file():
                 if path.name=='solution.tex':
                     zipf.write(path, 'main.tex')
                 elif path.name=="README.md":
                     zipf.write(path, "README.md")
                 else:
-                    zipf.write(path, f'2026-01-02-freudenthal/{path.name}')
+                    zipf.write(path)
 
     os.system(f"rm solution.tex")
     # os.system(f"rm -r code")
