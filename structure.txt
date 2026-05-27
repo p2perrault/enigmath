@@ -1,0 +1,507 @@
+C:\Users\pierrePER\AppData\Roaming\MobaXterm\home\p2perrault\enigmath/
+├── code/
+│   ├── img_lib/
+│   │   ├── characters.py
+│   │   ├── img.py
+│   │   └── objects.py
+│   ├── main.py
+│   ├── main.tex
+│   ├── make_md.py
+│   ├── make_tags.py
+│   ├── token.txt
+│   └── video_logo.py
+├── pages/
+│   ├── _app.tsx
+│   ├── _document.tsx
+│   └── index.tsx
+├── public/
+│   ├── enigmas/
+│   │   ├── 2026-01-02-freudenthal/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 1.py
+│   │   │   ├── 2a.py
+│   │   │   ├── 2b.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-07-hiring-an-intern/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-09-weighing-problem/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-10-quadrivillage/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-11-nothing-on-the-line/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-12-maximum-pizza/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 4.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-13-three-gods/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-14-three-children-ages/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 1.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-15-tanker-truck/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-16-circular-prison/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 1.py
+│   │   │   ├── 2.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-17-treasure-share/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-18-devil-chessboard/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-19-prisoner-corridor/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-21-cat-and-duck/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-22-desert-island/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-23-two-ropes/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 2.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-24-hundred-prisoners/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-26-three-dice/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 1.py
+│   │   │   ├── 4.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-01-27-jackpot/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 2.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-02-16-tooth/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 1.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-02-19-twenty-four-hours/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 1.py
+│   │   │   ├── 2.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-02-24-hat-problem/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-02-25-hundred-prisoners-lightbulb/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-03-17-elevator/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-04-21-cut-and-paste-sorting/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 1.py
+│   │   │   ├── 2.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-04-24-covering-ten-seeds/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-05-12-circular-train/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-05-15-guess-box/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-05-18-who-listens-to-rap/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── 1.py
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   ├── 2026-05-19-dalmatians/
+│   │   │   ├── en/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── fr/
+│   │   │   │   ├── solution.pdf
+│   │   │   │   ├── tags.txt
+│   │   │   │   ├── text.md
+│   │   │   │   └── text.tex
+│   │   │   ├── image.png
+│   │   │   ├── image.py
+│   │   │   └── sources.bib
+│   │   └── 2026-05-26-tennis-championship/
+│   │       ├── en/
+│   │       │   ├── solution.pdf
+│   │       │   ├── tags.txt
+│   │       │   ├── text.md
+│   │       │   └── text.tex
+│   │       ├── fr/
+│   │       │   ├── solution.pdf
+│   │       │   ├── tags.txt
+│   │       │   ├── text.md
+│   │       │   └── text.tex
+│   │       ├── image.png
+│   │       ├── image.py
+│   │       └── sources.bib
+│   ├── flags/
+│   │   ├── en.png
+│   │   └── fr.png
+│   ├── Introduction/
+│   │   ├── en/
+│   │   │   ├── README.md
+│   │   │   ├── template.zip
+│   │   │   └── text.md
+│   │   ├── fr/
+│   │   │   ├── README.md
+│   │   │   ├── template.zip
+│   │   │   └── text.md
+│   │   └── logo.svg
+│   ├── android-chrome-192x192.png
+│   ├── android-chrome-512x512.png
+│   ├── apple-touch-icon.png
+│   ├── enigmath_img.jfif
+│   ├── favicon-16x16.png
+│   ├── favicon-32x32.png
+│   ├── favicon.ico
+│   ├── icon.png
+│   └── site.webmanifest
+├── styles/
+│   └── index.css
+├── utils/
+│   ├── cachedImages.ts
+│   ├── generateBlurPlaceholder.ts
+│   ├── types.ts
+│   └── useLastViewedPhoto.ts
+├── next.config.js
+├── package.json
+├── postcss.config.js
+├── README.md
+├── tailwind.config.js
+├── todo.txt
+├── tree.py
+└── tsconfig.json
+104 directories, 401 files

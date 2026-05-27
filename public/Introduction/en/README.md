@@ -5,7 +5,6 @@ Here are the steps to follow to submit your puzzle:
 Start by editing the file `/enigmas/2026-01-02-freudenthal/text.tex`.
 
 You can also:
-- modify the image associated with the puzzle `/enigmas/2026-01-02-freudenthal/image.png` using Manim via `image.py`.
 - include Python code:
   - `1.py` for question 1,
   - `2.py` for question 2, etc.

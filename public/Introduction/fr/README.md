@@ -4,8 +4,7 @@ Voici les étapes à suivre pour soumettre votre énigme :
 
 Commencez par éditer le fichier `/enigmas/2026-01-02-freudenthal/text.tex`.
 
-Vous pouvez aussi :
-- modifier l’image associée à l’énigme `/enigmas/2026-01-02-freudenthal/image.png` en utilisant Manim via `image.py`. 
+Vous pouvez aussi : 
 - inclure du code Python :
     - `1.py` pour la question 1,
     - `2.py` pour la question 2, etc.
