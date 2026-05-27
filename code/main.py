@@ -149,7 +149,7 @@ def template(language):
                     zipf.write(path, f'2026-01-02-freudenthal/{path.name}')
 
     os.system(f"rm solution.tex")
-    os.system(f"rm -r code")
+    # os.system(f"rm -r code")
     os.system(f"rm README.md")
 
     os.system(f"scp template.zip ../public/Introduction/{language}/template.zip")
