@@ -5,6 +5,7 @@ Here are the steps to follow to submit your puzzle:
 Start by editing the file `/enigmas/2026-01-02-freudenthal/text.tex`.
 
 You can also:
+- include an optional 1024×1024 image associated with the puzzle `/enigmas/2026-01-02-freudenthal/image.png`. This image will be fully reworked during publication to ensure consistency with the visual style of the platform.
 - include Python code:
   - `1.py` for question 1,
   - `2.py` for question 2, etc.

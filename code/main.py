@@ -130,7 +130,7 @@ def template(language):
         Path("enigmas/2026-01-02-freudenthal/2a.py"),
         Path("enigmas/2026-01-02-freudenthal/2b.py"),
         # Path("enigmas/2026-01-02-freudenthal/image.py"),
-        # Path("enigmas/2026-01-02-freudenthal/image.png"),
+        Path("enigmas/2026-01-02-freudenthal/image.png"),
         Path("enigmas/2026-01-02-freudenthal/sources.bib"),
         # Path("code/img_lib"),
         Path("README.md"),

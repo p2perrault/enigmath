@@ -4,7 +4,8 @@ Voici les étapes à suivre pour soumettre votre énigme :
 
 Commencez par éditer le fichier `/enigmas/2026-01-02-freudenthal/text.tex`.
 
-Vous pouvez aussi : 
+Vous pouvez aussi :
+- inclure une image optionnelle au format 1024×1024 associée à l’énigme à l’emplacement `/enigmas/2026-01-02-freudenthal/image.png`. Cette image sera entièrement retravaillée lors de la publication afin d’assurer la cohérence avec le style visuel de la plateforme. 
 - inclure du code Python :
     - `1.py` pour la question 1,
     - `2.py` pour la question 2, etc.
