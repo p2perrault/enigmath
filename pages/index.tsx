@@ -468,7 +468,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                       </span>
                     )}
                   </div>
-                  <div className="pr-20 text-lg font-semibold leading-tight line-clamp-2">
+                  <div className="pr-20 text-lg font-semibold leading-tight line-clamp-1">
                     {img[lang].title}
                   </div>
                 </div>
@@ -482,13 +482,14 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                 height={360}
                 className="transform brightness-90 transition group-hover:brightness-110 object-cover"
               />
-              <div className="p-1 flex flex-wrap gap-1 bg-gray-600 text-white text-xs z-10">
-                {img[lang].tags?.map((tag) => (
-                  <span key={tag} className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+            <div className="p-1 flex gap-1 overflow-hidden bg-gray-600 text-white text-xs z-10" style={{height: '1.75rem'}}>
+              {img[lang].tags?.map((tag) => (
+                <span key={tag} className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm whitespace-nowrap">
+                  {tag}
+                </span>
+              ))}
+              <span className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm whitespace-nowrap">...</span>
+            </div>
             </div>
           ))}
       </div>
@@ -609,6 +610,17 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                 />
               )}
             </div>
+
+            {/* Tags */}
+            {activeEnigma.folderName !== "Introduction" && (
+              <div className="flex flex-wrap gap-1 justify-center">
+                {images.find(img => img.folderName === activeEnigma.folderName)?.[lang].tags?.map((tag) => (
+                  <span key={tag} className="px-2 py-0.5 bg-gray-200 text-gray-700 text-xs rounded-full">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* Markdown */}
             <div className="markdown-body w-full break-words whitespace-normal overflow-x-auto">
