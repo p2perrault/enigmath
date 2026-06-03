@@ -488,7 +488,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       {tag}
     </span>
   ))}
-  <div className="absolute right-0 top-0 h-full w-8 bg-gradient-to-l from-gray-600 to-transparent pointer-events-none" />
+  <div className="absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-gray-600 to-transparent pointer-events-none" />
 </div>
             </div>
           ))}

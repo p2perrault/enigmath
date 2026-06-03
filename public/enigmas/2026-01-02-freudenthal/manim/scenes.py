@@ -88,10 +88,17 @@ class Video(EnigmaScene):
             cursor = 0
             cursor += .5
             cursor += look(dt, t, mob, cursor, source=ORIGIN, target=LEFT, run_time=.3, amplitude=0.07, rate_func=linear)
-            # cursor += focus(dt, t, mob, cursor, run_time=.5)
+            cursor += walk(dt, t, mob, cursor, run_time=1.5, amplitude=-2)
+            # cursor += max(cursor, arm_rot(dt, t, mob, cursor, side='right'), arm_rot(dt, t, mob, cursor, side='left'))
+        @updater()
+        def t_thought_timeline3(mob, dt, t):
+            cursor = 0
+            cursor += .8
+            cursor += walk(dt, t, mob, cursor, run_time=1.5, amplitude=-2)
             # cursor += max(cursor, arm_rot(dt, t, mob, cursor, side='right'), arm_rot(dt, t, mob, cursor, side='left'))
 
         teacher.add_updater(teacher_timeline3)
+        t_thought.add_updater(t_thought_timeline3)
         # play
         self.wait(7.5)
 
