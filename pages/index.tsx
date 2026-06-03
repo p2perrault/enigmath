@@ -444,7 +444,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         </div>
 
         {/* ---------------- Gallery ---------------- */}
-      <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+      <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(320px,1fr))]">
         {filteredImages
           .sort((a, b) => (b.folderName ?? "").localeCompare(a.folderName ?? ""))
           .map((img) => (
@@ -482,14 +482,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                 height={360}
                 className="transform brightness-90 transition group-hover:brightness-110 object-cover"
               />
-            <div className="p-1 flex gap-1 overflow-hidden bg-gray-600 text-white text-xs z-10" style={{height: '1.75rem'}}>
-              {img[lang].tags?.map((tag) => (
-                <span key={tag} className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm whitespace-nowrap">
-                  {tag}
-                </span>
-              ))}
-              <span className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm whitespace-nowrap">...</span>
-            </div>
+<div className="p-1 flex flex-nowrap gap-1 overflow-hidden bg-gray-600 text-white text-xs z-10" style={{height: '1.75rem'}}>
+  {img[lang].tags?.map((tag) => (
+    <span key={tag} className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm whitespace-nowrap">
+      {tag}
+    </span>
+  ))}
+</div>
             </div>
           ))}
       </div>
