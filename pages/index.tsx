@@ -494,6 +494,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       </div>
       </main>
 
+
       {/* ---------------- Overlay ---------------- */}
       {activeEnigma && (
         <div
