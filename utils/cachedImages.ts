@@ -100,8 +100,8 @@ export default async function getResults(): Promise<ImageProps[]> {
       id: idx + 1,
       folderName: folder,
       src,
-      width: 720,
-      height: 480,
+      width: 640,
+      height: 360,
 
       difficulty,
       computer,

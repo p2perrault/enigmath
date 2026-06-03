@@ -490,8 +490,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                   src={img.src}
                   placeholder="blur"
                   blurDataURL={img.blurDataUrl}
-                  width={720}
-                  height={720}
+                  width={640}
+                  height={360}
                   className="transform rounded-lg brightness-90 transition group-hover:brightness-110 object-cover"
                 />
               </div>

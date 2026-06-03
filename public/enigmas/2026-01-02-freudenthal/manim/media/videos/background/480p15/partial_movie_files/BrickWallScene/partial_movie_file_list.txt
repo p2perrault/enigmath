@@ -1,0 +1,3 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/background/480p15/partial_movie_files/BrickWallScene/1584795214_3611998701_2661377340.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/background/480p15/partial_movie_files/BrickWallScene/4072820271_1521855597_2679643535.mp4'

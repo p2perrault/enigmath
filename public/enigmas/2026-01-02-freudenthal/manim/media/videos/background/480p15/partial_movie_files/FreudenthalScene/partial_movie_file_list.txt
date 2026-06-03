@@ -1,0 +1,7 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/background/480p15/partial_movie_files/FreudenthalScene/1584795214_3374370785_3119716917.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/background/480p15/partial_movie_files/FreudenthalScene/4072820271_3736678387_3009516708.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/background/480p15/partial_movie_files/FreudenthalScene/4072820271_450049592_2933452915.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/background/480p15/partial_movie_files/FreudenthalScene/4072820271_2924579097_1347902805.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/background/480p15/partial_movie_files/FreudenthalScene/4072820271_286855480_2214420948.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/background/480p15/partial_movie_files/FreudenthalScene/4072820271_4071516364_112613478.mp4'

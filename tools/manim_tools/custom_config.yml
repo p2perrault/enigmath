@@ -1,0 +1,5 @@
+window:
+  size: "(1280, 720)"
+
+camera:
+  resolution: (3840, 2160)
