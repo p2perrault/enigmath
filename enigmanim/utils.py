@@ -111,3 +111,10 @@ def focus(dt, t, mob, start, amplitude=0.4, run_time=.5, rate_func=running_start
         mob.right_eye.sclera.scale([1,(1 - amplitude * rate_func(local_t)) / (1 - amplitude * rate_func(local_t - local_dt)),1])
         mob.left_eye.sclera.scale([1,(1 - amplitude * rate_func(local_t)) / (1 - amplitude * rate_func(local_t - local_dt)),1])
     return run_time
+
+def walk(dt, t, mob, start, amplitude=1.0, run_time=1.0, rate_func=linear):
+    local_t = (t - start) / run_time
+    local_dt = dt / run_time
+    if (0 < local_t <= 1):
+        mob.shift([amplitude * (rate_func(local_t) - rate_func(local_t - local_dt)), 0, 0])
+    return run_time
