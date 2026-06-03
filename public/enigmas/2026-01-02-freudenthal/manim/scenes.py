@@ -101,14 +101,15 @@ class Video(EnigmaScene):
         t_thought.add_updater(t_thought_timeline3)
         
         # play
-        self.add(priscillia.shift(7*LEFT), sofiane.shift(7*RIGHT))
+        self.add(priscillia.shift(7.5*LEFT), sofiane.shift(7.5*RIGHT))
         if hasattr(self.camera, "frame"):
-            self.play(self.camera.frame.animate.move_to((-4.6, 1, 0.00)), run_time=1)
+            self.play(self.camera.frame.animate.move_to((-5.7, 1, 0.00)), run_time=1)
         else:
-            self.camera.frame_center = (-4.6, 1, 0.00)
+            self.move_camera(frame_center = (-5.7, 1, 0.00), run_time=1)
         self.wait(7.5)
 
 
 
 if __name__ == "__main__":
-    os.system(f'{os.path.dirname(sys.executable)}/python -m manim -r 3840,2160 scenes.py Video')
+    # os.system(f'{os.path.dirname(sys.executable)}/python -m manim -r 3840,2160 scenes.py Video')
+    os.system(f'{os.path.dirname(sys.executable)}/python -m manim -r 640,360 scenes.py Video')

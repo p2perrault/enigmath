@@ -1,0 +1,9 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/2160p60/partial_movie_files/Video/76578444_2914660111_1148093681.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/2160p60/partial_movie_files/Video/3779244972_2752179290_1106612475.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/2160p60/partial_movie_files/Video/3779244972_4268726264_1456623351.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/2160p60/partial_movie_files/Video/3779244972_3168159723_2467571238.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/2160p60/partial_movie_files/Video/3779244972_1846512252_461771264.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/2160p60/partial_movie_files/Video/3779244972_4141849542_55296683.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/2160p60/partial_movie_files/Video/4104633285_831938520_3245433680.mp4'
+file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/2160p60/partial_movie_files/Video/4234234142_2752179290_2868515252.mp4'
