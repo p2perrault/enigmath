@@ -4,7 +4,7 @@ import os, sys
 STROKE_WIDTH = 10
 
 # objects
-ground = Rectangle(fill_color = COLORS['darkcream'], fill_opacity=1, stroke_color=BLACK, stroke_width=STROKE_WIDTH, width=32).shift(2*DOWN)
+ground = Rectangle(fill_color = COLORS['darkcream'], fill_opacity=1, stroke_color=BLACK, stroke_width=STROKE_WIDTH, width=32, height=2.5).shift(2*DOWN)
 AB = AliceBob(stroke_width = STROKE_WIDTH, letter = ('P', 'S'))
 priscillia, sofiane = AB.alice, AB.bob
 teacher = Teacher(stroke_width = STROKE_WIDTH).move_to(ORIGIN)
@@ -35,7 +35,7 @@ class Video(EnigmaScene):
             self.camera.frame_center = [0.0, 1, 0.0]
             self.camera.set_zoom(40)
 
-        self.add(teacher)
+        self.add(ground, teacher)
         @updater({"times": range(40)})
         def teacher_bob(mob, dt, t):
             for i in teacher_bob.meta["times"]:
@@ -94,8 +94,6 @@ class Video(EnigmaScene):
         teacher.add_updater(teacher_timeline3)
         # play
         self.wait(7.5)
-
-        # 26 - 15.00 -> 30 - 12.00
 
 if __name__ == "__main__":
     os.system(f'{os.path.dirname(sys.executable)}/python -m manim -r 3840,2160 scenes.py Image')
