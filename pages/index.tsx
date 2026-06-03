@@ -444,7 +444,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         </div>
 
         {/* ---------------- Gallery ---------------- */}
-      <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(120px,1fr))]">
+      <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(320px,1fr))]">
         {filteredImages
           .sort((a, b) => (b.folderName ?? "").localeCompare(a.folderName ?? ""))
           .map((img) => (
