@@ -444,59 +444,54 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         </div>
 
         {/* ---------------- Gallery ---------------- */}
-        <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
-          {filteredImages
-            .sort((a, b) => (b.folderName ?? "").localeCompare(a.folderName ?? ""))
-            .map((img) => (
-              <div
-                key={img.id}
-                ref={img.folderName && img.id === Number(lastViewedPhoto) ? lastViewedPhotoRef : null}
-                className="relative mb-5 cursor-pointer rounded-lg overflow-hidden shadow-md group"
-                onClick={() => img.folderName && loadEnigma(img.folderName)}
-              >
-<div className="absolute top-0 left-0 right-0 bg-black/60 text-white py-2 px-3 z-10">
-  <div className="relative">
-
-{/* Top-right indicators */}
-<div className="absolute top-0 right-0 flex gap-0 whitespace-nowrap text-sm font-semibold">
-  {typeof img.difficulty === "number" && (
-    <span className="text-red-500">
-      🌶️<sup>{img.difficulty.toFixed(1)}</sup>
-    </span>
-  )}
-  {typeof img.computer === "number" && (
-    <span className="text-blue-500">
-      💻<sup>{img.computer.toFixed(1)}</sup>
-    </span>
-  )}
-</div>
-
-    {/* Title with padding to avoid overlap */}
-    <div className="pr-20 text-lg font-semibold leading-tight line-clamp-2">
-      {img[lang].title}
-    </div>
-
-  </div>
-</div>
-                <div className="absolute bottom-0 left-0 right-0 p-1 flex flex-wrap gap-1 bg-black/40 text-white text-xs z-10">
-                  {img[lang].tags?.map((tag) => (
-                    <span key={tag} className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm">
-                      {tag}
-                    </span>
-                  ))}
+      <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+        {filteredImages
+          .sort((a, b) => (b.folderName ?? "").localeCompare(a.folderName ?? ""))
+          .map((img) => (
+            <div
+              key={img.id}
+              ref={img.folderName && img.id === Number(lastViewedPhoto) ? lastViewedPhotoRef : null}
+              className="relative mb-5 cursor-pointer rounded-lg overflow-hidden shadow-md group flex flex-col"
+              onClick={() => img.folderName && loadEnigma(img.folderName)}
+            >
+              <div className="bg-black/60 text-white py-2 px-3 z-10">
+                <div className="relative">
+                  <div className="absolute top-0 right-0 flex gap-0 whitespace-nowrap text-sm font-semibold">
+                    {typeof img.difficulty === "number" && (
+                      <span className="text-red-500">
+                        🌶️<sup>{img.difficulty.toFixed(1)}</sup>
+                      </span>
+                    )}
+                    {typeof img.computer === "number" && (
+                      <span className="text-blue-500">
+                        💻<sup>{img.computer.toFixed(1)}</sup>
+                      </span>
+                    )}
+                  </div>
+                  <div className="pr-20 text-lg font-semibold leading-tight line-clamp-2">
+                    {img[lang].title}
+                  </div>
                 </div>
-                <Image
-                  alt={`Photo ${img.id}`}
-                  src={img.src}
-                  placeholder="blur"
-                  blurDataURL={img.blurDataUrl}
-                  width={640}
-                  height={360}
-                  className="transform rounded-lg brightness-90 transition group-hover:brightness-110 object-cover"
-                />
               </div>
-            ))}
-        </div>
+              <Image
+                alt={`Photo ${img.id}`}
+                src={img.src}
+                placeholder="blur"
+                blurDataURL={img.blurDataUrl}
+                width={640}
+                height={360}
+                className="transform brightness-90 transition group-hover:brightness-110 object-cover"
+              />
+              <div className="p-1 flex flex-wrap gap-1 bg-black/40 text-white text-xs z-10">
+                {img[lang].tags?.map((tag) => (
+                  <span key={tag} className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+      </div>
       </main>
 
       {/* ---------------- Overlay ---------------- */}
