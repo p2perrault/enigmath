@@ -454,7 +454,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
               className="relative mb-5 cursor-pointer rounded-lg overflow-hidden shadow-md group flex flex-col"
               onClick={() => img.folderName && loadEnigma(img.folderName)}
             >
-              <div className="bg-black/60 text-white py-2 px-3 z-10">
+              <div className="bg-gray-700 text-white py-2 px-3 z-10">
                 <div className="relative">
                   <div className="absolute top-0 right-0 flex gap-0 whitespace-nowrap text-sm font-semibold">
                     {typeof img.difficulty === "number" && (
@@ -482,7 +482,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                 height={360}
                 className="transform brightness-90 transition group-hover:brightness-110 object-cover"
               />
-              <div className="p-1 flex flex-wrap gap-1 bg-black/40 text-white text-xs z-10">
+              <div className="p-1 flex flex-wrap gap-1 bg-gray-600 text-white text-xs z-10">
                 {img[lang].tags?.map((tag) => (
                   <span key={tag} className="px-2 py-0.5 bg-white/20 rounded-full backdrop-blur-sm">
                     {tag}
@@ -602,8 +602,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                 <Image
                   alt="Selected photo"
                   src={activeEnigma.src}
-                  width={320}
-                  height={320}
+                  width={640}
+                  height={360}
                   className="rounded-lg object-contain shadow-md"
                   placeholder="blur"
                 />
