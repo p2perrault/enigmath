@@ -1,6 +1,0 @@
-# This file is used internally by FFMPEG.
-file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/360p60/partial_movie_files/Video/3506876231_2914660111_1148093681.mp4'
-file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/360p60/partial_movie_files/Video/2298478918_4268726264_62933283.mp4'
-file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/360p60/partial_movie_files/Video/2298478918_1846512252_3413506525.mp4'
-file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/360p60/partial_movie_files/Video/2220297013_831938520_2810277367.mp4'
-file 'file:C:/Users/pierrePER/AppData/Roaming/MobaXterm/home/p2perrault/enigmath/public/enigmas/2026-01-02-freudenthal/manim/media/videos/scenes/360p60/partial_movie_files/Video/1519110536_2752179290_930805836.mp4'

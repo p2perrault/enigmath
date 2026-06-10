@@ -1,9 +1,33 @@
-try:
-    from manim import *
-except:
-    from manimlib import *
-    MathTex = Tex
 from .utils import *
+
+class Wall(VMobject):
+    def __init__(self, width, height, band_width = (.4,2.)):
+        super().__init__()
+        color_a = COLORS['cream']
+        color_b = interpolate_color(COLORS['darkcream'], COLORS['cream'], 0.4)
+
+        stripe_width, stripe_spacing = band_width
+
+        bands = VGroup()
+        bands.add(
+            Rectangle(width=width, height=height)
+            .set_stroke(width=0)
+            .set_fill(color_a, opacity=1)
+        )
+
+        x = -width / 2 + stripe_spacing / 2
+
+        while x < width / 2:
+            band = (
+                Rectangle(width=stripe_width, height=height)
+                .set_stroke(width=0)
+                .set_fill(color_b, opacity=1)
+                .move_to([x, 0, 0])
+            )
+            bands.add(band)
+            x += stripe_spacing
+
+        self.add(bands)
 
 class Eye(VMobject):
     def __init__(
@@ -51,15 +75,15 @@ class Arm(RoundedRectangle):
     def __init__(
         self,
         stroke_width=6,
-        color="#4A90E2",
-        corner_radius=0.25,
+        color=COLORS['blue'],
+        corner_radius=0.24999,
         **kwargs,
     ):
         self.corner_radius = corner_radius
         super().__init__(
             width=0.5,
             height=1.9,
-            corner_radius=0.25,
+            corner_radius=self.corner_radius,
             color=BLACK,
             fill_color=color,
             fill_opacity=1,
@@ -71,7 +95,7 @@ class Character(VMobject):
     def __init__(
             self, 
             stroke_width=6, 
-            color="#4A90E2", 
+            color=COLORS['blue'], 
             gaze_direction=ORIGIN,
             flip_light = {'right': False, 'left' : False},
             emotion=None,
@@ -87,9 +111,11 @@ class Character(VMobject):
         self.left_arm = Arm(color=color, stroke_width=stroke_width).next_to(self.body, LEFT, buff=0).shift(UP*.2)
         self.right_eye = Eye(side=RIGHT, flip_light=flip_light['right'], emotion=emotion, color=eye_color, stroke_width=stroke_width)
         self.left_eye = Eye(side=LEFT, flip_light=flip_light['left'], emotion=emotion, color=eye_color, stroke_width=stroke_width)
-        self.letter = Text(letter, font_size=75, fill_color=BLACK).move_to(self.body.get_center())
+        self.letter = Tex(r'\textbf{' + letter + '}', font_size=100, fill_color=BLACK).move_to(self.body.get_center())
         self.closed_right_eye = self.right_eye.copy().scale([1,0.2,1]).set_opacity(0)
         self.closed_left_eye = self.left_eye.copy().scale([1,0.2,1]).set_opacity(0)
+        self.happy_right_eye = Arc(stroke_width=1.5*stroke_width, color=BLACK, angle=PI*4/6, start_angle=PI/6, arc_center=self.right_eye.get_center()+.2*DOWN, radius=0.4).scale([0.5,1,1]).set_stroke(opacity=0)
+        self.happy_left_eye = Arc(stroke_width=1.5*stroke_width, color=BLACK, angle=PI*4/6, start_angle=PI/6, arc_center=self.left_eye.get_center()+.2*DOWN, radius=0.4).scale([0.5,1,1]).set_stroke(opacity=0)
         self.right_shoulder = Dot().move_to(self.right_arm.get_center() + (self.right_arm.get_height() - self.right_arm.corner_radius) * UP/2).set_opacity(0)
         self.left_shoulder = Dot().move_to(self.left_arm.get_center() + (self.left_arm.get_height() - self.left_arm.corner_radius) * UP/2).set_opacity(0)
         self.look_at(gaze_direction)
@@ -99,15 +125,17 @@ class Character(VMobject):
             self.right_eye,
             self.closed_left_eye,
             self.closed_right_eye,
+            self.happy_left_eye,
+            self.happy_right_eye,
         )
         self.add(
             self.head,
             self.body,
             self.letter,
-            self.right_arm,
             self.left_arm,
-            self.right_shoulder,
+            self.right_arm,
             self.left_shoulder,
+            self.right_shoulder,
             self.shadow,
         )
         
@@ -130,22 +158,27 @@ class Caption(VMobject):
         self.start = start
         self.direction = direction/np.linalg.norm(direction)
         self.bubble = RoundedRectangle(width=self.content.get_width() + margin[0], height=self.content.get_height() + margin[1], corner_radius=0.3)
-        speech_pointer = Triangle().scale(.35).rotate(np.arctan2(self.direction[1], self.direction[0]) - PI/2)
-        thought_pointer = VGroup(Circle(radius=.2), Circle(radius=0.15).shift(0.2*self.direction))
+        self.speech_pointer = Triangle().scale(.35).rotate(np.arctan2(self.direction[1], self.direction[0]) - PI/2)
+        self.thought_pointer = VGroup(Circle(radius=.2), Circle(radius=0.15).shift(0.2*self.direction))
         if (direction==UP).all() or (direction==DOWN).all() or (direction==LEFT).all() or (direction==RIGHT).all():
             buff, thought_buff = -0.15, -0.21
         else:
             buff, thought_buff = -0.45, -0.35
-        for p,b in [(speech_pointer, buff), (thought_pointer, thought_buff)]:
+        for p,b in [(self.speech_pointer, buff), (self.thought_pointer, thought_buff)]:
             p.next_to(self.bubble, direction, buff=b)
-        translation = start - speech_pointer.get_vertices()[0]
+        
         if is_thought:
-            self.pointer = [thought_pointer[0], thought_pointer[1]]
+            self.pointer = [self.thought_pointer[0], self.thought_pointer[1]]
         else:
-            self.pointer = [speech_pointer]
+            self.pointer = [self.speech_pointer]
         self.caption = Union(*self.pointer, self.bubble).set_style(stroke_color=BLACK, fill_color=WHITE, stroke_width=stroke_width, fill_opacity=1)
         self.content.move_to(self.bubble.get_center())
-        self.add(VGroup(self.caption, self.content).shift(translation))
+        self.add(self.caption, self.content)
+        self.put_at_start(start)
+
+    def put_at_start(self, start):
+        translation = start - self.speech_pointer.get_vertices()[0]
+        self.shift(translation)
 
 class HeadCaption(Caption):
     def __init__(
@@ -155,14 +188,31 @@ class HeadCaption(Caption):
             stroke_width=6,
             **kwargs
     ):
-        super().__init__(start=character.head.get_center() + start/np.linalg.norm(start) * (character.head.get_width() / 2 + stroke_width/75), stroke_width=stroke_width, **kwargs)
+        self._character = character
+        self._start_direction = start / np.linalg.norm(start)
+        self._stroke_width = stroke_width
+        # Compute initial position as before
+        initial_start = self.get_start(character, start, stroke_width)
+        super().__init__(start=initial_start, stroke_width=stroke_width, **kwargs)
+
+    def get_start(self, character, start=UP, stroke_width=6):
+        return character.head.get_center() + start / np.linalg.norm(start) * (character.head.get_width() / 2 + stroke_width / 75)
+
+    def attach_to_character(self):
+        """Call this after adding the caption to the scene to make it follow the character."""
+        def _follow(mob, dt):
+            new_start = self.get_start(self._character, self._start_direction, self._stroke_width)
+            mob.put_at_start(new_start)
+        self.add_updater(_follow)
+        return self
+
 
 class Teacher(Character):
     def __init__(self, stroke_width=6, color=COLORS['purple'], *args, **kwargs):
         super().__init__(stroke_width=stroke_width, color=color, *args, **kwargs)
         self.right_eye.sclera.become(Square(fill_opacity=1, fill_color=WHITE, stroke_color=BLACK, stroke_width=stroke_width, side_length=self.right_eye.sclera.get_width()).move_to(self.right_eye.sclera.get_center()))
         self.left_eye.sclera.become(Square(fill_opacity=1, fill_color=WHITE, stroke_color=BLACK, stroke_width=stroke_width, side_length=self.left_eye.sclera.get_width()).move_to(self.left_eye.sclera.get_center()))
-        self.head.add(Line(self.right_eye.sclera.get_left(), self.left_eye.sclera.get_right(), stroke_color=BLACK, stroke_width=stroke_width))    
+        self.left_eye.add(Line(self.right_eye.sclera.get_left(), self.left_eye.sclera.get_right(), stroke_color=BLACK, stroke_width=stroke_width))    
 
 class AliceBob(VMobject):
     def __init__(

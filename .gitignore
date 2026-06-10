@@ -175,4 +175,5 @@ cython_debug/
 .vscode/
 
 tools/token.txt
+tools/manim_tools/videos
 public/enigmas/2026-05-26-tennis-championship/*/solution.pdf
