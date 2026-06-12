@@ -92,11 +92,25 @@ def main(language, target_enigma=None):
                 ),
                 encoding="utf-8"
             )
+
+            Path(f'enigmas/{enigma.name}/{language}/text.tex').write_text(
+                Path(f'enigmas/{enigma.name}/{language}/text.tex').read_text(encoding='utf-8').replace(
+                    r"\subsection*{Solution}", r"\newpage\subsection*{Solution}"
+                ), encoding="utf-8"
+                )
+
             os.system("lualatex solution")
             os.system("bibtex solution")
             os.system("lualatex solution")
             os.system("lualatex solution")
             os.system(f"scp solution.pdf enigmas/{enigma.name}/{language}/solution.pdf")
+
+            Path(f'enigmas/{enigma.name}/{language}/text.tex').write_text(
+                Path(f'enigmas/{enigma.name}/{language}/text.tex').read_text(encoding='utf-8').replace(
+                    r"\newpage\subsection*{Solution}", r"\subsection*{Solution}"
+                ), encoding="utf-8"
+                )
+
     os.system(f"rm solution*")
 
     for enigma in enigmas:

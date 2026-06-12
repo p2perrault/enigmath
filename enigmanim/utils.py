@@ -203,6 +203,7 @@ COLORS = {
     'cream' : "#eee1db",
     'darkcream' : "#dbb8a8",
     'green' : "#389712",
+    'brown' : ["#d9c7c1", "#bd9174", "#ae8781", "#662d30", "#8f4d43", "#45331F"],
 }
 
 def updater(meta=None):

@@ -161,22 +161,24 @@ class VideoEnigmaPresentation(BobScene):
         if True:
             wall.become(Wall(width=16, height=9).shift(2 * UP))
             ground.become(Rectangle(fill_color = COLORS['darkcream'], fill_opacity=1, stroke_color=BLACK, stroke_width=STROKE_WIDTH, width=16, height=2.5).shift(2*DOWN))
-            self.add(Rectangle(16,9, stroke_color=BLACK, stroke_width=STROKE_WIDTH).shift(2 * UP))
-            self.play(self.camera.frame.animate.reorient(0, 0, 0, (0, 1.6, 0.00), 12).build().set_run_time(2.))
-
+            tv = Rectangle(16,9, stroke_color=BLACK, stroke_width=STROKE_WIDTH).shift(2 * UP)
+            tv_ = tv.copy()
+            self.add(tv.set_opacity(0))
+            tv_stand = Pave(14,2,2, fill_color=COLORS['brown'][3], stroke_color=BLACK, stroke_width=STROKE_WIDTH, fill_opacity=1).shift([0,-5,-1])
+            self.add(tv_stand.side, tv_stand.top, tv_stand.front)
+            self.play(Transform(tv, tv_), self.camera.frame.animate.reorient(0, 0, 0, (0, 1.6, 0.00), 14).build().set_run_time(2.))
+            self.wait(2)
             viewer = Character(stroke_width = STROKE_WIDTH, gaze_direction=RIGHT, color=COLORS['green']).move_to([0,0,0]).rotate(PI/2, UP, about_point=ORIGIN)
-            viewer.shift([0,0,10])
+            viewer.shift([0,-2.5,10])
             viewer_ = viewer.copy()
             self.add(viewer.set_opacity(0))
             self.add_bob(viewer)
-            self.play(Transform(viewer, viewer_), self.camera.frame.animate.reorient(90, 45, -90, (0, 1.6, 0.00), 12).build().set_run_time(2.))
-            self.play(self.camera.frame.animate.reorient(90, 90, -90, (0, 1.45, 9), 8).build().set_run_time(2.))
+            self.play(Transform(viewer, viewer_), self.camera.frame.animate.reorient(90, 45, -90, (0, .6, 0.00), 14).build().set_run_time(2.))
+            self.play(self.camera.frame.animate.reorient(90, 90, -90, (0, -1, 9), 8).build().set_run_time(2.))
             self.wait(10)
-
-
             
             # self.play(self.camera.frame.animate.reorient(90, 70, -90, (0, 1.6, 0.00), 10).build().set_run_time(1.))
             # self.add(Intersection(wall,Rectangle(16,9, fill_opacity=1, fill_color=WHITE).move_to((0, 1.95, 0))).move_to([0,0,10]))
-            self.play(self.camera.frame.animate.reorient(90, 120, -90, (3.5, 1, 4.00), 3).build().set_run_time(1.))
+            # self.play(self.camera.frame.animate.reorient(90, 120, -90, (3.5, 1, 4.00), 3).build().set_run_time(1.))
             # self.camera.frame.reorient(90.6, 122.0, -90.0, (3.48, 1.08, 3.97), 2.8)
 

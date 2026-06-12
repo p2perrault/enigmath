@@ -1,12 +1,12 @@
 window:
   size: "(640,360)"
 
-# camera:
-#   resolution: (640,360)
-#   fps: 15
-
 camera:
-  resolution: (3840, 2160)
-  fps: 60
+  resolution: (640,360)
+  fps: 15
+
+# camera:
+#   resolution: (3840, 2160)
+#   fps: 60
 
 

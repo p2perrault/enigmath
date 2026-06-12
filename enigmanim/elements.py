@@ -1,5 +1,49 @@
 from .utils import *
 
+class Pave(VGroup):
+    def __init__(
+        self,
+        width=4,
+        height=2,
+        depth=1,
+        corner_radius=0.05,
+        fill_color=WHITE,
+        stroke_color=BLACK,
+        stroke_width=6,
+        fill_opacity=1,
+        **kwargs
+    ):
+        super().__init__(**kwargs)
+
+        shared = dict(
+            corner_radius=corner_radius,
+            fill_color=fill_color,
+            stroke_color=stroke_color,
+            stroke_width=stroke_width,
+            fill_opacity=fill_opacity,
+        )
+
+        self.side = RoundedRectangle(width=depth, height=height, **shared)
+        self.side.rotate(PI / 2, UP)
+        self.side.shift(depth / 2 * OUT + width / 2 * RIGHT)
+        self.side.set_z_index(-3)
+
+        self.top = RoundedRectangle(width=width, height=depth, **shared)
+        self.top.rotate(PI / 2, RIGHT)
+        self.top.shift(depth / 2 * OUT + height / 2 * UP)
+        self.top.set_z_index(-2)
+
+        self.front = RoundedRectangle(width=width, height=height, **shared)
+        self.front.shift(depth * OUT)
+        self.front.set_z_index(-1)
+
+        self.add(self.side, self.top, self.front)
+
+    # def add_ordered(self, scene):
+    #     scene.add(self)
+    #     scene.add(VGroup(self[1].copy(), self[2].copy()))
+    #     scene.add(self[2].copy())
+
 class Wall(VMobject):
     def __init__(self, width, height, band_width = (.4,2.)):
         super().__init__()
