@@ -1,0 +1,122 @@
+%combinatorics
+\mysection{Laboratory Rats}{Enigmath}{June 25, 2026}
+\begin{center}
+    \includegraphics[width=\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+There are $1000$ vials, and one of them contains poison. You have $10$ rats to identify the poisoned vial: a rat dies if and only if one of the vials it has tasted contains the poison. You must decide \emph{in advance} which rat will test which vial(s) --- a rat may taste several vials, and the same vial may be tasted by several rats. After enough time for the poison to take effect, you observe which rats have died and which have survived.
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+    \item \indicators{1.1}{0} How should you design the testing protocol (the assignment rats $\leftrightarrow$ vials) to identify the poisoned vial with certainty?
+    \item \indicators{1.9}{0.0} You submit your protocol to the laboratory responsible for carrying out the tests. At the last minute, you learn that, as a precautionary measure, the lab will apply the following rule: any vial will be discarded if all the rats that tasted it die. Is it possible to guarantee that no healthy vial is discarded? If not, what is the minimum number of additional rats required to guarantee this property, and how can one design a protocol satisfying this requirement?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item We number the vials from $0$ to $999$ and write each number in binary on $10$ bits (since $2^{10} = 1024 \geq 1000$).
+
+We assign each bit position to a rat (rat $1$ for bit $0$, rat $2$ for bit $1$, \dots, rat $10$ for bit $9$). For each vial, rat $i$ receives a drop if and only if the $i$-th bit of its number is equal to $1$.
+
+After a sufficient delay, we observe the rats: we assign the value $1$ to a dead rat and $0$ to a living rat. The resulting binary number directly identifies the poisoned vial.
+
+\item We number the vials $0,1,\dots,999$. A testing protocol with $t$ rats is described by a matrix $T \in \{0,1\}^{t \times n}$, where $n=1000$, and $T_{i,j}=1$ means that rat $i$ tastes vial $j$. We denote by $\mathbf{c}_j \in \{0,1\}^t$ the column associated with vial $j$ (the \emph{code} of vial $j$), i.e., $\mathbf{c}_j = (T_{1,j},\dots,T_{t,j})$.
+
+Exactly one vial, say vial $j^\star$, contains the poison. Rat $i$ dies if and only if $T_{i,j^\star}=1$, i.e., if and only if the $i$-th bit of $\mathbf{c}_{j^\star}$ is $1$. The observed death vector is therefore exactly
+\[
+\mathbf{r} = \mathbf{c}_{j^\star} \in \{0,1\}^t.
+\]
+
+The laboratory applies the following local rule: it discards vial $j$ if and only if all the rats that tasted it have died, i.e., if and only if
+\[
+\mathbf{c}_j \le \mathbf{r}
+\quad \text{(meaning that each bit of } \mathbf{c}_j \text{ is less than or equal to the corresponding bit of } \mathbf{r}\text{)}.
+\]
+Since $\mathbf{r}=\mathbf{c}_{j^\star}$, this rule is equivalent to discarding $j$ if and only if
+\[
+\mathbf{c}_j \le \mathbf{c}_{j^\star},
+\]
+i.e., if and only if the set of rats testing vial $j$ is contained in the set of rats testing vial $j^\star$.
+
+\begin{definition}
+A testing matrix $T$ is called \emph{1-disjunct} if no column is contained in another, i.e.,
+\[
+\forall i \ne j,\quad \mathbf{c}_i \not\le \mathbf{c}_j.
+\]
+\end{definition}
+
+\begin{lemma}
+\label{lem:carac}
+The protocol $T$ guarantees that no healthy vial is ever discarded by the laboratory rule, regardless of which vial $j^\star$ is poisoned, if and only if $T$ is 1-disjunct.
+\end{lemma}
+
+\begin{proof}
+($\Leftarrow$) Assume that $T$ is 1-disjunct. Let $j^\star$ be the poisoned vial and let $j \ne j^\star$ be a healthy vial. By disjunctiveness, $\mathbf{c}_j \not\le \mathbf{c}_{j^\star}$, so there exists a rat $i$ such that $T_{i,j}=1$ and $T_{i,j^\star}=0$. This rat $i$ tastes vial $j$ but not the poison $j^\star$, hence it survives. Since rat $i$ tasted $j$ and survived, the laboratory rule cannot discard $j$. This holds for every $j \ne j^\star$: no healthy vial is discarded.
+
+($\Rightarrow$) Assume that $T$ is not 1-disjunct: there exist $j \ne k$ such that $\mathbf{c}_j \le \mathbf{c}_k$. Choose $j^\star = k$ as the poisoned vial. Then all rats that taste $j$ also taste $k=j^\star$ (since $\mathbf{c}_j \le \mathbf{c}_k$), hence all of them die. The laboratory rule therefore discards $j$, which is nonetheless a healthy vial (since $j \ne j^\star$). Thus the protocol does not guarantee the desired property.
+\end{proof}
+
+We seek the smallest $t$ such that there exists a 1-disjunct matrix with $t$ rows and $n=1000$ columns. By definition, this is equivalent to the existence of $1000$ subsets of $\{1,\dots,t\}$ that are pairwise incomparable under inclusion (identifying each column $\mathbf{c}_j \in \{0,1\}^t$ with the subset of $\{1,\dots,t\}$ consisting of positions where it equals $1$): such a family is called an \emph{antichain} of $\mathcal{P}(\{1,\dots,t\})$.
+
+\begin{theorem}[Sperner, 1928]
+\label{thm:sperner}
+The maximum size of an antichain of subsets of $\{1,\dots,t\}$ is
+\[
+\binom{t}{\lfloor t/2 \rfloor}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof (symmetric chain method)]
+We establish an upper bound and show that it is attained.
+
+\emph{Upper bound (LYM inequality).} Let $\mathcal{A}$ be an antichain of subsets of $\{1,\dots,t\}$. For each $k=0,\dots,t$, let $a_k = |\{A \in \mathcal{A} : |A|=k\}|$. We prove the Lubell--Yamamoto--Meshalkin inequality:
+\[
+\sum_{k=0}^{t} \frac{a_k}{\binom{t}{k}} \le 1.
+\]
+To do so, we count the \emph{maximal chains} of $\mathcal{P}(\{1,\dots,t\})$, i.e., sequences $\emptyset = S_0 \subset S_1 \subset \cdots \subset S_t = \{1,\dots,t\}$ with $|S_k|=k$. There are exactly $t!$ such chains in total (a maximal chain corresponds to an ordering in which elements are added one by one).
+
+For a fixed set $A$ of size $k$, the number of maximal chains passing through $A$ (i.e., such that $S_k = A$) is $k!\,(t-k)!$ (we choose an ordering of the elements of $A$, then an ordering of the remaining elements).
+
+Since $\mathcal{A}$ is an antichain, two distinct sets in $\mathcal{A}$ cannot belong to the same maximal chain (a maximal chain is totally ordered by inclusion, and two distinct elements of an antichain are incomparable). Therefore, the total number of maximal chains passing through some element of $\mathcal{A}$ is at most the total number of maximal chains, $t!$:
+\[
+\sum_{A \in \mathcal{A}} |A|!\,(t-|A|)! \;\le\; t!.
+\]
+Dividing by $t!$ and using $\binom{t}{k} = \dfrac{t!}{k!(t-k)!}$ yields
+\[
+\sum_{A \in \mathcal{A}} \frac{1}{\binom{t}{|A|}} \le 1,
+\qquad \text{i.e.,} \qquad
+\sum_{k=0}^t \frac{a_k}{\binom{t}{k}} \le 1.
+\]
+Now $\binom{t}{k} \le \binom{t}{\lfloor t/2\rfloor}$ for all $k$ (binomial coefficients are maximized in the middle). Hence
+\[
+1 \ge \sum_{k=0}^t \frac{a_k}{\binom{t}{k}}
+\ge \sum_{k=0}^t \frac{a_k}{\binom{t}{\lfloor t/2 \rfloor}}
+= \frac{|\mathcal{A}|}{\binom{t}{\lfloor t/2 \rfloor}},
+\]
+which implies $|\mathcal{A}| \le \binom{t}{\lfloor t/2 \rfloor}$.
+
+\emph{This bound is tight} by taking $\mathcal{A}$ to be the family of all subsets of size $\lfloor t/2 \rfloor$: no two sets of the same size can be strictly included in one another, so this family, of size $\binom{t}{\lfloor t/2\rfloor}$, is indeed an antichain.
+\end{proof}
+
+We want the smallest $t$ such that $\displaystyle\binom{t}{\lfloor t/2\rfloor} \ge 1000$.
+We take $t=13$ rats. Let $\binom{\{1,\dots,13\}}{6}$ be the set of subsets of $\{1,\dots,13\}$ of cardinality exactly $6$: there are $\binom{13}{6}=1716 \ge 1000$ of them. We choose $1000$ of these subsets (for example the first $1000$ in lexicographic order), denoted $A_0, A_1, \dots, A_{999}$, and define the protocol by:
+\[
+\text{rat } i \text{ tastes vial } j \iff i \in A_j.
+\]
+This protocol is 1-disjunct, and therefore guarantees that no healthy vial is ever discarded by the laboratory.
+    
+\end{enumerate}
+
+\subsection*{Notes and references}
+This puzzle belongs to the classical family of \emph{combinatorial group testing} problems, whose origin traces back to the work of Robert Dorfman during the Second World War, motivated by large-scale screening for syphilis among recruits in the United States Army \cite{dorfman1943}. Dorfman’s idea --- pooling blood samples to reduce the number of tests required --- is the direct ancestor of the protocol in \textit{Question 1}: each individual (here, each vial) is encoded by a subset of tests in which it participates, so that the pattern of positive/negative outcomes allows one to identify the defective item (here, the poisoned vial) with a number of tests that is logarithmic rather than linear in the number of items.
+
+The modern formalization of the problem, in particular the distinction between \emph{separable matrices} (where distinct columns are merely required to be different) and \emph{disjunct matrices} (where no column is contained in another), is due to Kautz and Singleton, who introduced explicit constructions of superimposed codes approaching optimal bounds \cite{kautz1964}. This distinction, introduced by A. Rényi under the name of \emph{separating systems} \cite{renyi1961}, lies at the heart of \textit{Question 2}: the standard binary protocol is separable but not disjunct, which explains why a \emph{local} decision rule (vial-by-vial) applied by the laboratory may incorrectly discard healthy vials, whereas a \emph{global} decision rule (reading the full binary syndrome) would not.
+
+The combinatorial bound used to quantify the cost of disjunction --- Sperner’s theorem on the maximum size of an antichain in the Boolean lattice --- is a cornerstone result in extremal combinatorics \cite{sperner1928}, whose symmetric chain (or equivalently LYM-inequality) proof was independently developed by Lubell, Yamamoto, and Meshalkin \cite{lubell1966}.
+
+Finally, the generalization to multiple simultaneous defective items, requiring $k$-disjunct matrices, is studied in detail by Dyachkov and Rykov, who establish the asymptotic bounds $t = \Theta(k^2 \log(n/k))$ for the number of required tests \cite{dyachkov1982}. A modern and accessible synthesis of these results, placed in the context of error-correcting codes and information theory, can be found in the monograph by Du and Hwang \cite{du2000}.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

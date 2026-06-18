@@ -1,0 +1,395 @@
+%combinatoire
+\mysection{Identification de fils électriques}{Enigmath}{15 juin 2026}
+\begin{center}
+    \includegraphics[width=\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Un câble contenant $n$ fils électriques relie deux endroits éloignés.
+Les fils sont visuellement identiques et il est impossible de les suivre
+individuellement. 
+À une extrémité, les fils sont identifiés par des lettres $A, B, C, \ldots$, tandis qu’à l’autre extrémité ils sont identifiés par des entiers $1, 2, 3, \ldots, n$, mais la correspondance entre les deux côtés est inconnue.
+Un électricien se trouve d'un côté du câble et doit identifier les correspondances entre les deux extrémités en effectuant \textbf{un seul aller-retour}. Pour cela, il dispose d'une batterie et d'une ampoule permettant de tester la conductivité entre les fils. Il est également autorisé à relier ou déconnecter temporairement des fils entre eux aux deux extrémités du câble.
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+    \item \indicators{1.8}{0} Proposer une procédure d'identification pour $n = 10$ fils.
+    \item \indicators{1.8}{0} Proposer une procédure d'identification pour $n = 4$ fils.
+    \item \indicators{3.4}{0.0} Pour quelles valeurs de $n$ une telle procédure est-elle possible
+          en un seul aller-retour~?
+\end{enumerate}
+
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item On répartit les 10 fils en 4 groupes de tailles respectives $1$, $2$, $3$ et $4$
+(ce qui vérifie bien $1+2+3+4=10$), puis on relie entre eux les fils appartenant à un même groupe :
+
+\begin{itemize}
+    \item Groupe $G_1$ : $\{A\}$ ;
+    \item Groupe $G_2$ : $\{B,C\}$ ;
+    \item Groupe $G_3$ : $\{D,E,F\}$ ;
+    \item Groupe $G_4$ : $\{G,H,I,J\}$.
+\end{itemize}
+
+L'électricien se rend ensuite à l'autre extrémité du câble. À l'aide d'une batterie et d'une ampoule, il teste la conductivité entre les fils. Les fils appartenant à un même groupe étant électriquement connectés, il peut reconstituer les quatre groupes. Les tailles distinctes des groupes permettent alors de les identifier sans ambiguïté : on retrouve ainsi les groupes $G_1$, $G_2$, $G_3$ et $G_4$ de tailles respectives $1$, $2$, $3$ et $4$. On réalise alors une \textbf{seconde configuration de connexions}. Les fils sont de nouveau répartis en groupes de tailles $1$, $2$, $3$ et $4$, de sorte que chaque nouveau groupe contienne au plus un fil de chacun des groupes précédents. Plus précisément :
+
+\begin{itemize}
+    \item Groupe $G'_1$ : un fil provenant de $G_4$ ;
+    \item Groupe $G'_2$ : un fil provenant de $G_4$ et un fil provenant de $G_3$ ;
+    \item Groupe $G'_3$ : un fil provenant de $G_4$, un fil provenant de $G_3$ et un fil provenant de $G_2$ ;
+    \item Groupe $G'_4$ : un fil provenant de $G_4$, un fil provenant de $G_3$, un fil provenant de $G_2$ et un fil provenant de $G_1$.
+\end{itemize}
+
+L'électricien revient alors à l'extrémité initiale et effectue une nouvelle série de tests de conductivité afin d'identifier les groupes $G'_1$, $G'_2$, $G'_3$ et $G'_4$. Ainsi, de chaque côté, chaque fil est caractérisé par le couple
+\[
+(G_i, G'_j),
+\]
+qui est unique (deux fils distincts ne peuvent appartenir simultanément au même groupe $G_i$ et au même groupe $G'_j$), ce qui permet d'établir la correspondance complète entre les deux extrémités du câble.
+
+\item On regroupe les 4 fils en 3 groupes :
+\begin{itemize}
+    \item $G_1$ : un fil isolé ;
+    \item $G_2$ : un fil isolé ;
+    \item $G_3$ : deux fils reliés ensemble.
+\end{itemize}
+
+Cependant, il n’est pas possible d’identifier parfaitement ces groupes de l’autre côté du câble : les groupes $G_1$ et $G_2$ sont indiscernables. On forme donc les groupes retour ainsi~:
+\begin{itemize}
+    \item $G'_1$ : un fil initialement isolés (issu de l’un des groupes $G_1$ ou $G_2$), et un fil issu de $G_3$ ;
+    \item $G'_2$ : le second fil de $G_3$ ;
+    \item $G'_3$ : le fil restant parmi ceux initialement isolés (provenant de $G_1$ ou $G_2$).
+\end{itemize}
+
+Ainsi, à la première extrémité, pour chaque fil, on connaît son groupe $G_i$ ainsi que la taille $|G'_j|$ du groupe auquel il appartient à la seconde configuration. De manière symétrique, à la seconde extrémité, on connaît pour chaque fil sa classe $G'_j$ ainsi que la taille $|G_i|$ de son groupe dans la première configuration.
+
+En particulier, de chaque côté, chaque fil est caractérisé par un couple de cardinalités $(|G_i|, |G'_j|)$. On observe alors que deux fils distincts ne peuvent partager la même signature $(|G_i|, |G'_j|)$, par construction.
+
+Dans le cas présent, cela se traduit par le fait qu’il existe exactement un fil de type $(1,1)$, un fil de type $(1,2)$, un fil de type $(2,1)$ et un fil de type $(2,2)$.
+
+\item La procédure d'identification repose sur le principe suivant~: on 
+partitionne $\{1, \ldots, n\}$ de deux façons,
+\[
+A_1, \ldots, A_p \quad \text{et} \quad B_1, \ldots, B_q,
+\]
+avec la condition que pour chaque couple $(j, k)$, \textbf{au plus un 
+élément} appartient à la fois à un groupe $A$ de cardinal $j$ et à un 
+groupe $B$ de cardinal $k$. On peut alors identifier chaque fil par 
+ses coordonnées $(j, k)$.
+
+\begin{theorem}[Knowlton-Graham]
+    De telles partitions 
+existent si et seulement si $n \notin \{2, 5, 9\}$.
+\end{theorem}
+
+\begin{lemma}
+    Des partitions de Knowlton-Graham 
+pour $n$ existent si et seulement s'il existe une matrice de $0$ et 
+de $1$ de sommes de lignes $(r_1, \ldots, r_m)$ et de sommes de 
+colonnes $(c_1, \ldots, c_m)$ telles que $r_j$ et $c_j$ sont des 
+multiples de $j$ pour tout $j$, et
+\[
+r_1 + \cdots + r_m = c_1 + \cdots + c_m = n.
+\]
+\end{lemma}
+\begin{proof}
+Supposons que $A_1, \ldots, A_p$ et $B_1, \ldots, B_q$ soient des 
+partitions de $\{1, \ldots, n\}$ vérifiant la propriété de 
+Knowlton-Graham. On pose $a_{jk}$ le nombre d'éléments appartenant 
+à la fois à un groupe $A$ de cardinal $j$ et à un groupe $B$ de 
+cardinal $k$. Par hypothèse, $a_{jk} \in \{0, 1\}$.
+
+\medskip
+
+Les sommes marginales valent alors~:
+\[
+r_j = \sum_k a_{jk} = j \times (\text{nombre de groupes } A \text{ de cardinal } j),
+\]
+\[
+c_k = \sum_j a_{jk} = k \times (\text{nombre de groupes } B \text{ de cardinal } k),
+\]
+ce qui montre bien que $r_j$ est un multiple de $j$ et $c_k$ est un 
+multiple de $k$.
+
+\medskip
+
+Réciproquement, étant donnée une telle matrice, on utilise ses lignes 
+pour définir les groupes $A_1, \ldots, A_p$~: chaque $1$ en ligne $j$ 
+est placé dans un groupe $A$ de cardinal $j$. De même, ses colonnes 
+définissent les groupes $B_1, \ldots, B_q$~: chaque $1$ en colonne $k$ 
+est placé dans un groupe $B$ de cardinal~$k$.
+\end{proof}
+
+On dit que des partitions de Knowlton-Graham sont \textbf{d'ordre $m$} 
+si le plus grand cardinal parmi les groupes $A_1, \ldots, A_p$ et 
+$B_1, \ldots, B_q$ est égal à $m$.
+
+\begin{lemma}
+    Des partitions de 
+Knowlton-Graham de $n$ d'ordre $m$ sont possibles seulement si
+\[
+\binom{m+1}{2} \leq n \leq J(m),
+\]
+où
+\[
+J(m) = \sum_{j=1}^{m} j\left\lfloor \frac{m}{j} \right\rfloor.
+\]
+
+
+Cela démontre le théorème de Knowlton-Graham, car pour $m = 1, 2, 3, 4$, on a respectivement~:
+\[
+1 \leq n \leq 1, \quad 3 \leq n \leq 4, \quad 6 \leq n \leq 8, \quad 10 \leq n \leq 15,
+\]
+ce qui explique pourquoi les valeurs $n = 2$, $n = 5$ et $n = 9$ sont 
+impossibles~: elles apparaissent dans les lacunes entre ces intervalles.
+Pour $m \geq 4$, on a $J(m) \geq \binom{m+2}{2}$, de sorte que les 
+intervalles se recouvrent et il n'y a plus de lacunes.
+\end{lemma}
+\begin{proof}
+D'après le lemme précédent, des partitions de Knowlton-Graham d'ordre $m$ 
+impliquent l'existence d'une matrice $m \times m$ de $0$ et de $1$ 
+de sommes de lignes $(r_1, \ldots, r_m)$ et de sommes de colonnes 
+$(c_1, \ldots, c_m)$, où $r_j$ et $c_j$ sont des multiples de $j$ 
+pour $1 \leq j \leq m$, et où $r_m + c_m > 0$.
+
+\medskip
+
+\noindent\textit{Borne supérieure.} Comme la matrice est à coefficients 
+dans $\{0,1\}$ et a $m$ colonnes, on a $r_j \leq m$. Donc $r_j$ est 
+au plus $j\lfloor m/j \rfloor$, le plus grand multiple de $j$ 
+n'excédant pas $m$. On en déduit~:
+\[
+n = \sum_{j=1}^m r_j \leq \sum_{j=1}^m j\left\lfloor \frac{m}{j} \right\rfloor = J(m).
+\]
+
+\noindent\textit{Borne inférieure.} Si $r_m > 0$, alors $r_m = m$ 
+(car $r_m$ est un multiple de $m$ et $r_m \leq m$). Cela implique 
+que la ligne $m$ contient uniquement des $1$, donc $c_j > 0$ pour 
+tout $j$, et en particulier $c_m = m$. De même, $c_m > 0$ implique 
+$r_m = c_m = m$. Ainsi, $r_j > 0$ pour tout $j$, et puisque $r_j$ 
+est un multiple non nul de $j$, on a $r_j \geq j$. On conclut~:
+\[
+n = \sum_{j=1}^m r_j \geq \sum_{j=1}^m j = \binom{m+1}{2}.
+\]
+
+On montre maintenant que toute valeur de $n$ dans l'intervalle 
+$\left[\binom{m+1}{2}, J(m)\right]$ admet des partitions de 
+Knowlton-Graham d'ordre $m$.
+
+\medskip
+
+\noindent\textbf{Cas $n = \binom{m+1}{2}$.}
+On peut écrire $n = t_1 + \cdots + t_m$ avec $t_j = j$ pour tout 
+$j$. Chaque $t_j$ est un multiple de $j$, et la construction est 
+immédiate (voir question 1).
+
+\medskip
+
+\noindent\textbf{Cas $\binom{m+1}{2} < n \leq J(m)$.}
+Il existe un entier $s \leq m/2$ tel que l'on peut écrire 
+$n = t_1 + \cdots + t_m$ où~:
+\[
+t_j = j \quad \text{pour } s < j \leq m,
+\]
+\[
+t_s = ks \quad \text{pour un certain } k \text{ avec } 1 < k \leq \lfloor m/s \rfloor,
+\]
+\[
+t_j = j\lfloor m/j \rfloor \quad \text{pour } 1 < j < s,
+\]
+\[
+m - s < t_1 \leq m \quad \text{si } s > 1.
+\]
+
+\medskip
+
+Lorsque $n = J(m)$, cette représentation est réalisée avec 
+$s = \lfloor m/2 \rfloor$, $k = \lfloor m/s \rfloor$ et $t_1 = m$. 
+Dans le cas général, on obtient une telle représentation par 
+l'algorithme suivant~: on commence par représenter $n+1$ puis on 
+soustrait $1$ de $t_1$~; si $s > 1$ et $t_1 = m - s$, on remplace 
+$t_1$ par $m$ et on soustrait $s$ de $t_s$~; enfin, si $t_s = s$, 
+on diminue $s$ de $1$.
+
+\medskip
+
+On vérifie que $t_j$ est un multiple de $j$ pour tout $1 \leq j \leq m$, 
+et que l'ensemble $\{t_1, \ldots, t_m\}$ contient les éléments 
+consécutifs $\{t_{s+1}, \ldots, t_m\} = \{s+1, \ldots, m\}$. En effet, 
+$t_s > s$, et pour tout $j < s$~:
+\[
+t_j = j\left\lfloor \frac{m}{j} \right\rfloor = m - (m \bmod j) > m - s \geq s.
+\]
+Il reste à construire la matrice. On trie $(t_1, \ldots, t_m)$ dans 
+l'ordre décroissant pour obtenir les sommes de lignes 
+$(r_1, \ldots, r_m)$, et on pose $(c_1, \ldots, c_m) = (r_1, \ldots, r_m)$ 
+(la matrice sera symétrique). Le lemme suivant garantit l'existence d'une 
+matrice symétrique de $0$ et de $1$ ayant ces sommes de lignes et de 
+colonnes. Après permutation appropriée des lignes et des colonnes pour 
+que les sommes marginales soient égales à $(t_1, \ldots, t_m)$, le 
+lemme précédent fournit les partitions de Knowlton-Graham souhaitées.
+\end{proof}
+
+\begin{lemma}
+Soient $(r_1, \ldots, r_m)$ et 
+$(c_1, \ldots, c_m)$ des entiers vérifiant~:
+\[
+r_1 + \cdots + r_m = c_1 + \cdots + c_m,
+\]
+\[
+m \geq r_1 \geq \cdots \geq r_m \geq 0, \qquad 
+m \geq c_1 \geq \cdots \geq c_m \geq 0,
+\]
+\[
+r_{j+1} \geq r_j - 1 \quad \text{et} \quad c_{j+1} \geq c_j - 1 
+\quad \text{pour } 1 \leq j < m.
+\]
+Alors il existe une matrice $m \times m$ de $0$ et de $1$ de sommes 
+de lignes $(r_1, \ldots, r_m)$ et de sommes de colonnes 
+$(c_1, \ldots, c_m)$.
+\end{lemma}
+
+\begin{proof}
+On procède par récurrence sur $m$. Le cas $m = 1$ est trivial.
+
+\medskip
+
+Supposons $m > 1$. Posons $p = r_1$ et $q = c_1$, et considérons 
+les suites de longueur $m-1$~:
+\begin{align*}
+(r'_1, \ldots, r'_{m-1}) &= (r_2 - 1, \ldots, r_q - 1, r_{q+1}, \ldots, r_m), \\
+(c'_1, \ldots, c'_{m-1}) &= (c_2 - 1, \ldots, c_p - 1, c_{p+1}, \ldots, c_m).
+\end{align*}
+
+Le lemme sera démontré si l'on construit une matrice $(m-1) \times (m-1)$ 
+de $0$ et de $1$ de sommes de lignes $(r'_1, \ldots, r'_{m-1})$ et de 
+sommes de colonnes $(c'_1, \ldots, c'_{m-1})$~: il suffira alors 
+d'ajouter une première ligne et une première colonne pour obtenir la 
+matrice souhaitée.
+
+\medskip
+
+Par permutation des lignes et des colonnes, il suffit de construire 
+une matrice de $0$ et de $1$ de sommes de lignes et de colonnes égales 
+aux suites $(r''_1, \ldots, r''_{m-1})$ et $(c''_1, \ldots, c''_{m-1})$ 
+obtenues en triant respectivement $(r'_1, \ldots, r'_{m-1})$ et 
+$(c'_1, \ldots, c'_{m-1})$ en ordre décroissant.
+
+\medskip
+
+On vérifie que~:
+\[
+r''_1 + \cdots + r''_{m-1} 
+= r_1 + \cdots + r_m - p - q + 1 
+= c_1 + \cdots + c_m - p - q + 1 
+= c''_1 + \cdots + c''_{m-1},
+\]
+de sorte que l'hypothèse de récurrence s'applique dès lors que l'on 
+établit $r''_1 \leq m-1$, $r''_{m-1} \geq 0$ et 
+$r''_{j+1} \geq r''_j - 1$ (les inégalités analogues pour 
+$(c''_1, \ldots, c''_{m-1})$ suivent par symétrie).
+
+\medskip
+
+\noindent\textit{Vérification de $r''_1 \leq m-1$.}
+Supposons par l'absurde que $r''_1 = m$. Cela implique $r_{q+1} = m$ 
+avec $q < m$, donc $r_q = \cdots = r_2 = r_1 = m$. On aurait alors~:
+\[
+(q+1)m \leq r_1 + \cdots + r_m = c_1 + \cdots + c_m \leq m c_1 = qm,
+\]
+ce qui est une contradiction.
+
+\medskip
+
+\noindent\textit{Vérification de $r''_{m-1} \geq 0$.}
+Supposons par l'absurde que $r''_{m-1} < 0$. Cela implique $r_q = 0$, 
+donc~:
+\[
+(q-1) + \cdots + 1 + 0 \geq r_1 + \cdots + r_m 
+= c_1 + \cdots + c_m \geq q + (q-1) + \cdots + 1,
+\]
+ce qui est encore une contradiction.
+
+\medskip
+
+\noindent\textit{Vérification de $r''_{j+1} \geq r''_j - 1$.}
+Supposons par l'absurde que $r''_{j+1} < r''_j - 1$. Cela ne pourrait 
+se produire que si $r''_j = r_k$ et $r''_{j+1} = r_l - 1$ pour des 
+indices $k$ et $l$ avec $r_k > r_l$. Or on ne diminue $r_l$ que si 
+l'on a aussi diminué $r_k$, ce qui contredit $r''_j = r_k$.
+
+\medskip
+
+Les trois conditions étant vérifiées, l'hypothèse de récurrence 
+s'applique et le lemme est démontré.
+\end{proof}
+
+\end{enumerate}
+
+
+
+\subsection*{Notes et références}
+Ce problème est classiquement connu sous le nom de \textit{problème 
+d'identification de fils} (\textit{wire identification problem}). 
+Il a été popularisé notamment par Donald Knuth dans ses 
+\textit{Selected Papers on Discrete Mathematics} \cite{knuth2003}, 
+dans un article intitulé \textit{The Knowlton--Graham Partition Problem}.
+
+L'idée de résoudre le problème par des partitions à coordonnées est 
+attribuée à Kenneth Knowlton. Ronald Graham a ensuite démontré que 
+cette procédure est possible en un seul aller-retour pour tout $n$, 
+à l'exception de $n = 2$, $n = 5$ et $n = 9$ \cite{graham1966}.
+
+La reformulation matricielle est due à 
+Knuth \cite{knuth2003}, qui en donne une preuve simplifiée et des 
+résultats affinés par rapport à l'article original de Graham 
+\cite{graham1966}.
+
+Des variantes et généralisations du problème ont été étudiées par 
+Goyal, Lodha et Muthukrishnan \cite{goyal2003}, où les auteurs 
+considèrent notamment la restriction aux connexions par paires 
+uniquement.
+
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

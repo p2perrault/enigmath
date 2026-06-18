@@ -1,0 +1,160 @@
+%combinatoire
+\mysection{Les rats de laboratoire}{Enigmath}{25 juin 2026}
+\begin{center}
+    \includegraphics[width=\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Il y a $1000$ flacons, et l'un d'eux contient du poison. Vous disposez de $10$ rats pour repérer le flacon empoisonné : un rat meurt si et seulement si l'une des fioles qu'il a goûtées contient le poison. Vous devez décider \emph{à l'avance} quel rat testera quel(s) flacon(s) --- un rat peut goûter plusieurs flacons, et un même flacon peut être goûté par plusieurs rats. Après un délai suffisant pour que le poison agisse, vous observez quels rats sont morts et quels rats ont survécu.
+
+\medskip
+\textbf{Questions} :
+\begin{enumerate}
+    \item \indicators{1.1}{0} Comment choisir le protocole de test (l'affectation rats $\leftrightarrow$ flacons) pour identifier à coup sûr le flacon empoisonné ?
+    \item \indicators{1.9}{0.0} Vous transmettez votre protocole au laboratoire chargé d’effectuer les tests. À la dernière minute, vous apprenez que, par mesure de précaution, le laboratoire appliquera la règle suivante : tout flacon sera écarté dès lors que l’ensemble des rats l'ayant goûté meurent. Est-il possible de garantir qu’aucun flacon sain ne soit écarté ? Sinon, quel est le nombre minimal de rats supplémentaires requis pour garantir cette propriété, et comment concevoir un protocole répondant à cette exigence ?
+\end{enumerate}
+
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item On numérote les flacons de $0$ à $999$ et on écrit chaque numéro en binaire sur $10$ bits (puisque $2^{10} = 1024 \geq 1000$).
+
+On associe à chaque position de bit un rat (rat $1$ pour le bit $0$, rat $2$ pour le bit $1$, \dots, rat $10$ pour le bit $9$). Pour chaque flacon, le rat $i$ reçoit une goutte si et seulement si le $i$-ième bit de son numéro est égal à $1$.
+
+Après un délai suffisant, on observe les rats : on associe la valeur $1$ à un rat mort et $0$ à un rat vivant. Le nombre binaire ainsi obtenu permet d’identifier directement le flacon empoisonné.
+
+\item Numérotons les flacons $0,1,\dots,999$. Un protocole de test à $t$ rats est décrit par une matrice $T \in \{0,1\}^{t \times n}$, $n=1000$, où $T_{i,j}=1$ signifie que le rat $i$ goûte le flacon $j$. Notons $\mathbf{c}_j \in \{0,1\}^t$ la colonne associée au flacon $j$ (le \emph{code} du flacon $j$), c'est-à-dire $\mathbf{c}_j = (T_{1,j},\dots,T_{t,j})$.
+
+Un seul flacon, disons le flacon $j^\star$, contient le poison. Le rat $i$ meurt si et seulement si $T_{i,j^\star}=1$, c'est-à-dire si et seulement si le $i$-ème bit de $\mathbf{c}_{j^\star}$ vaut $1$. Le vecteur de mortalité observé est donc exactement
+\[
+\mathbf{r} = \mathbf{c}_{j^\star} \in \{0,1\}^t.
+\]
+
+Le laboratoire applique la règle locale suivante : il écarte le flacon $j$ si et seulement si \emph{tous} les rats l'ayant goûté sont morts, c'est-à-dire si et seulement si
+\[
+\mathbf{c}_j \le \mathbf{r} \quad \text{(au sens où chaque bit de } \mathbf{c}_j \text{ est inférieur ou égal au bit correspondant de } \mathbf{r}\text{)}.
+\]
+Comme $\mathbf{r}=\mathbf{c}_{j^\star}$, cette règle revient à écarter $j$ si et seulement si
+\[
+\mathbf{c}_j \le \mathbf{c}_{j^\star},
+\]
+c'est-à-dire si et seulement si l'ensemble des rats testant $j$ est contenu dans l'ensemble des rats testant $j^\star$.
+
+\begin{definition}
+Une matrice de test $T$ est dite \emph{1-disjonctive} si aucune colonne n'est contenue dans une autre, c'est-à-dire :
+\[
+\forall i \ne j,\quad \mathbf{c}_i \not\le \mathbf{c}_j.
+\]
+\end{definition}
+
+\begin{lemma}
+\label{lem:carac}
+Le protocole $T$ garantit qu'aucun flacon sain n'est jamais écarté par la règle du laboratoire, quel que soit le flacon empoisonné $j^\star$, si et seulement si $T$ est 1-disjonctive.
+\end{lemma}
+
+\begin{proof}
+($\Leftarrow$) Supposons $T$ 1-disjonctive. Soit $j^\star$ le flacon empoisonné et $j \ne j^\star$ un flacon sain. Par disjonction, $\mathbf{c}_j \not\le \mathbf{c}_{j^\star}$, donc il existe un rat $i$ tel que $T_{i,j}=1$ et $T_{i,j^\star}=0$. Ce rat $i$ goûte $j$ mais pas le poison $j^\star$, donc il survit. Or $i$ a goûté $j$ et a survécu : la règle du laboratoire ne peut pas écarter $j$. Ceci vaut pour tout $j \ne j^\star$ : aucun flacon sain n'est écarté.
+
+($\Rightarrow$) Supposons $T$ non 1-disjonctive : il existe $j \ne k$ avec $\mathbf{c}_j \le \mathbf{c}_k$. Choisissons $j^\star = k$ comme flacon empoisonné. Alors tous les rats testant $j$ testent aussi $k=j^\star$ (puisque $\mathbf{c}_j \le \mathbf{c}_k$), donc tous meurent. La règle du laboratoire écarte donc $j$, qui est pourtant un flacon sain (puisque $j \ne j^\star$). Le protocole ne garantit donc pas la propriété recherchée.
+\end{proof}
+
+On cherche le plus petit $t$ tel qu'il existe une matrice 1-disjonctive à $t$ lignes et $n=1000$ colonnes. Par définition, ceci équivaut à l'existence de $1000$ sous-ensembles de $\{1,\dots,t\}$ deux à deux incomparables par inclusion (en identifiant chaque colonne $\mathbf{c}_j \in \{0,1\}^t$ au sous-ensemble de $\{1,\dots,t\}$ des positions où elle vaut $1$) : une telle famille s'appelle une \emph{antichaîne} de $\mathcal{P}(\{1,\dots,t\})$.
+
+\begin{theorem}[Sperner, 1928]
+\label{thm:sperner}
+La taille maximale d'une antichaîne de sous-ensembles de $\{1,\dots,t\}$ est
+\[
+\binom{t}{\lfloor t/2 \rfloor}.
+\]
+\end{theorem}
+
+\begin{proof}[Démonstration (méthode des chaînes symétriques)]
+On va exhiber une borne supérieure et montrer qu'elle est atteinte.
+
+\emph{Borne supérieure (inégalité LYM).} Soit $\mathcal{A}$ une antichaîne de sous-ensembles de $\{1,\dots,t\}$. Pour chaque $k=0,\dots,t$, notons $a_k = |\{A \in \mathcal{A} : |A|=k\}|$. On va montrer l'inégalité de Lubell--Yamamoto--Meshalkin :
+\[
+\sum_{k=0}^{t} \frac{a_k}{\binom{t}{k}} \le 1.
+\]
+Pour cela, comptons les \emph{chaînes maximales} de $\mathcal{P}(\{1,\dots,t\})$, c'est-à-dire les suites $\emptyset = S_0 \subset S_1 \subset \cdots \subset S_t = \{1,\dots,t\}$ avec $|S_k|=k$. Il y en a exactement $t!$ au total (une chaîne maximale correspond à un ordre d'ajout des $t$ éléments un par un).
+
+Pour un ensemble $A$ de taille $k$ fixé, le nombre de chaînes maximales passant par $A$ (c'est-à-dire telles que $S_k = A$) est $k! \, (t-k)!$ (on choisit un ordre d'ajout des éléments de $A$, puis un ordre d'ajout des éléments restants).
+
+Puisque $\mathcal{A}$ est une antichaîne, deux ensembles distincts de $\mathcal{A}$ ne peuvent jamais appartenir à une même chaîne maximale (une chaîne maximale est totalement ordonnée par inclusion, et deux éléments distincts d'une antichaîne sont incomparables). Donc le nombre total de chaînes maximales passant par \emph{un} ensemble de $\mathcal{A}$, sommé sur tous les ensembles de $\mathcal{A}$, est au plus le nombre total de chaînes maximales, $t!$ :
+\[
+\sum_{A \in \mathcal{A}} |A|!\,(t-|A|)! \;\le\; t!.
+\]
+En divisant par $t!$ et en utilisant $\binom{t}{k} = \dfrac{t!}{k!(t-k)!}$, on obtient
+\[
+\sum_{A \in \mathcal{A}} \frac{1}{\binom{t}{|A|}} \le 1, \qquad \text{soit} \qquad \sum_{k=0}^t \frac{a_k}{\binom{t}{k}} \le 1.
+\]
+Or $\binom{t}{k} \le \binom{t}{\lfloor t/2\rfloor}$ pour tout $k$ (les coefficients binomiaux sont maximaux au milieu). Donc
+\[
+1 \ge \sum_{k=0}^t \frac{a_k}{\binom{t}{k}} \ge \sum_{k=0}^t \frac{a_k}{\binom{t}{\lfloor t/2 \rfloor}} = \frac{|\mathcal{A}|}{\binom{t}{\lfloor t/2 \rfloor}},
+\]
+d'où $|\mathcal{A}| \le \binom{t}{\lfloor t/2 \rfloor}$.
+
+\emph{Cette borne est atteinte} en prenant pour $\mathcal{A}$ l'ensemble de \emph{tous} les sous-ensembles de taille $\lfloor t/2 \rfloor$ : deux ensembles de même cardinal ne peuvent jamais être l'un inclus strictement dans l'autre, donc cette famille, de taille $\binom{t}{\lfloor t/2\rfloor}$, est bien une antichaîne.
+\end{proof}
+
+On veut le plus petit $t$ tel que $\displaystyle\binom{t}{\lfloor t/2\rfloor} \ge 1000$.
+On prend donc $t=13$ rats. Soit $\binom{\{1,\dots,13\}}{6}$ l'ensemble des parties de $\{1,\dots,13\}$ de cardinal exactement $6$ : il y en a $\binom{13}{6}=1716 \ge 1000$. On choisit $1000$ de ces parties (par exemple les $1000$ premières dans l'ordre lexicographique), notées $A_0, A_1, \dots, A_{999}$, et on définit le protocole par :
+\[
+\text{le rat } i \text{ goûte le flacon } j \iff i \in A_j.
+\]
+Ce protocole est 1-disjonctif, et garantit donc qu'aucun flacon sain n'est jamais écarté par le laboratoire.
+
+\end{enumerate}
+
+
+
+\subsection*{Notes et références}
+Cette énigme appartient à la famille classique des problèmes de \emph{test combinatoire de groupe} (\emph{group testing}), dont l'origine remonte aux travaux de Robert Dorfman pendant la Seconde Guerre mondiale, motivés par le dépistage massif de la syphilis chez les recrues de l'armée américaine \cite{dorfman1943}. L'idée de Dorfman --- regrouper des échantillons sanguins pour réduire le nombre de tests nécessaires --- est l'ancêtre direct du protocole de la \textit{question 1} : on encode chaque individu (ici, chaque flacon) par un sous-ensemble de tests auxquels il participe, de sorte que le motif des résultats positifs/négatifs permette de retrouver l'élément défectueux (ici, le poison) avec un nombre de tests logarithmique plutôt que linéaire en le nombre d'éléments.
+
+La formalisation moderne du problème, en particulier la distinction entre \emph{matrices séparables} (\emph{separable}, où deux colonnes distinctes suffisent à être différentes) et \emph{matrices disjonctives} (\emph{disjunct}, où aucune colonne n'est contenue dans une autre), est due à Kautz et Singleton, qui ont introduit des constructions explicites de codes superposés (\emph{superimposed codes}) atteignant des bornes proches de l'optimal \cite{kautz1964}. C'est cette distinction, posée par A. Rényi sous le nom de \emph{separating system} \cite{renyi1961}, qui est au cœur de la \textit{question 2} : le protocole binaire usuel est séparable mais non disjonctif, ce qui explique pourquoi une règle de décision \emph{locale} (flacon par flacon) appliquée par le laboratoire peut écarter à tort des flacons sains, alors qu'une règle de décision \emph{globale} (lecture du syndrome binaire complet) ne le ferait pas.
+
+La borne combinatoire utilisée pour quantifier le coût de la disjonction --- le théorème de Sperner sur la taille maximale d'une antichaîne dans le treillis des sous-ensembles --- est un résultat fondateur de la combinatoire extrémale \cite{sperner1928}, dont la démonstration par les chaînes symétriques (ou, de façon équivalente, par l'inégalité LYM) est due indépendamment à Lubell, Yamamoto et Meshalkin \cite{lubell1966}.
+
+Enfin, la généralisation à plusieurs éléments défectueux simultanés, qui nécessite des matrices $k$-disjonctives, est étudiée en détail par Dyachkov et Rykov, qui établissent les bornes asymptotiques $t = \Theta(k^2 \log(n/k))$ pour le nombre de tests nécessaires \cite{dyachkov1982}. Une synthèse moderne et accessible de l'ensemble de ces résultats, replacés dans le contexte des codes correcteurs d'erreurs et de la théorie de l'information, se trouve dans la monographie de Du et Hwang \cite{du2000}.
+
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

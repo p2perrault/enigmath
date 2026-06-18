@@ -1,0 +1,361 @@
+% combinatorics
+\mysection{Wire Identification}{Enigmath}{June 15, 2026}
+
+\begin{center}
+    \includegraphics[width=\textwidth]{\currfiledir../image.png}
+\end{center}
+
+\subsection*{Statement}
+
+
+A cable containing \(n\) electrical wires connects two distant locations.
+
+The wires are visually identical and cannot be traced individually. At one end, the wires are labeled by letters \(A,B,C,\ldots\), while at the other end they are labeled by integers \(1,2,3,\ldots,n\), but the correspondence between the two ends is unknown.
+
+An electrician is located at one end of the cable and must determine the complete correspondence between the two ends using \textbf{only one round trip}. He has access to a battery and a light bulb to test conductivity between wires. He is also allowed to temporarily connect and disconnect wires together at either end of the cable.
+
+
+\medskip
+\textbf{Questions}:
+\begin{enumerate}
+    \item \indicators{1.8}{0} Propose an identification procedure for \(n=10\) wires.
+    \item \indicators{1.8}{0} Propose an identification procedure for \(n=4\) wires.
+    \item \indicators{3.4}{0.0} For which values of \(n\) is such a procedure possible using only one round trip?
+\end{enumerate}
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item We divide the 10 wires into 4 groups of respective sizes \(1\), \(2\), \(3\), and \(4\)
+(which indeed satisfies \(1+2+3+4=10\)), and connect together all wires belonging to the same group:
+
+\begin{itemize}
+    \item Group \(G_1\): \(\{A\}\);
+    \item Group \(G_2\): \(\{B,C\}\);
+    \item Group \(G_3\): \(\{D,E,F\}\);
+    \item Group \(G_4\): \(\{G,H,I,J\}\).
+\end{itemize}
+
+The electrician then travels to the other end of the cable. Using a battery and a light bulb, he tests conductivity between the wires. Since the wires within each group are electrically connected, he can reconstruct the four groups. The distinct group sizes allow them to be identified unambiguously: he thus recovers the groups \(G_1\), \(G_2\), \(G_3\), and \(G_4\) of respective sizes \(1\), \(2\), \(3\), and \(4\).
+
+A \textbf{second connection configuration} is then established. The wires are again partitioned into groups of sizes \(1\), \(2\), \(3\), and \(4\), in such a way that each new group contains at most one wire from each of the previous groups. More precisely:
+
+\begin{itemize}
+    \item Group \(G'_1\): one wire from \(G_4\);
+    \item Group \(G'_2\): one wire from \(G_4\) and one wire from \(G_3\);
+    \item Group \(G'_3\): one wire from \(G_4\), one wire from \(G_3\), and one wire from \(G_2\);
+    \item Group \(G'_4\): one wire from \(G_4\), one wire from \(G_3\), one wire from \(G_2\), and one wire from \(G_1\).
+\end{itemize}
+
+The electrician then returns to the original end of the cable and performs another series of conductivity tests in order to identify the groups \(G'_1\), \(G'_2\), \(G'_3\), and \(G'_4\). Consequently, each wire is characterized on both sides by the pair
+
+\[
+(G_i, G'_j),
+\]
+
+which is unique (two distinct wires cannot belong simultaneously to the same group \(G_i\) and the same group \(G'_j\)). This makes it possible to determine the complete correspondence between the two ends of the cable.
+
+\item We partition the 4 wires into 3 groups:
+\begin{itemize}
+    \item \(G_1\): one isolated wire;
+    \item \(G_2\): one isolated wire;
+    \item \(G_3\): two wires connected together.
+\end{itemize}
+
+However, it is not possible to distinguish these groups perfectly at the other end of the cable: the groups \(G_1\) and \(G_2\) are indistinguishable. We therefore define the return groups as follows:
+\begin{itemize}
+    \item \(G'_1\): one of the initially isolated wires (belonging to either \(G_1\) or \(G_2\)) together with one wire from \(G_3\);
+    \item \(G'_2\): the other wire from \(G_3\);
+    \item \(G'_3\): the remaining initially isolated wire (from either \(G_1\) or \(G_2\)).
+\end{itemize}
+
+Thus, at the first end of the cable, for each wire we know its group \(G_i\) as well as the size \(|G'_j|\) of the group to which it belongs in the second configuration. Symmetrically, at the second end, for each wire we know its class \(G'_j\) together with the size \(|G_i|\) of its group in the first configuration.
+
+In particular, on each side, every wire is characterized by a pair of cardinalities \((|G_i|, |G'_j|)\). By construction, no two distinct wires can share the same signature \((|G_i|, |G'_j|)\).
+
+In the present case, this means that there is exactly one wire of type \((1,1)\), one wire of type \((1,2)\), one wire of type \((2,1)\), and one wire of type \((2,2)\).
+
+\item The identification procedure is based on the following principle: we construct two partitions of the set
+\[
+\{1,\ldots,n\},
+\]
+namely
+\[
+A_1,\ldots,A_p
+\qquad\text{and}\qquad
+B_1,\ldots,B_q,
+\]
+with the property that for every pair \((j,k)\), \textbf{at most one element}
+belongs simultaneously to a group \(A\) of cardinality \(j\) and to a group \(B\) of cardinality \(k\). Each wire can then be identified by its coordinates \((j,k)\).
+
+\begin{theorem}[Knowlton--Graham]
+Such partitions exist if and only if
+\[
+n \notin \{2,5,9\}.
+\]
+\end{theorem}
+
+\begin{lemma}
+Knowlton--Graham partitions for \(n\) exist if and only if there exists a \(0\)-\(1\) matrix with row sums
+\((r_1,\ldots,r_m)\) and column sums
+\((c_1,\ldots,c_m)\) such that \(r_j\) and \(c_j\) are multiples of \(j\) for every \(j\), and
+\[
+r_1+\cdots+r_m
+=
+c_1+\cdots+c_m
+=
+n.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose that \(A_1,\ldots,A_p\) and \(B_1,\ldots,B_q\) are partitions of
+\(\{1,\ldots,n\}\) satisfying the Knowlton--Graham property. Let \(a_{jk}\) denote the number of elements belonging simultaneously to a group \(A\) of cardinality \(j\) and to a group \(B\) of cardinality \(k\). By hypothesis,
+\[
+a_{jk}\in\{0,1\}.
+\]
+
+\medskip
+
+The marginal sums are therefore
+\[
+r_j=\sum_k a_{jk}
+=
+j\times
+(\text{number of }A\text{-groups of cardinality }j),
+\]
+and
+\[
+c_k=\sum_j a_{jk}
+=
+k\times
+(\text{number of }B\text{-groups of cardinality }k).
+\]
+
+Hence \(r_j\) is a multiple of \(j\), and \(c_k\) is a multiple of \(k\).
+
+\medskip
+
+Conversely, given such a matrix, its rows are used to define the groups
+\(A_1,\ldots,A_p\): each \(1\) in row \(j\) is assigned to a group \(A\) of cardinality \(j\). Similarly, its columns define the groups
+\(B_1,\ldots,B_q\): each \(1\) in column \(k\) is assigned to a group \(B\) of cardinality \(k\).
+\end{proof}
+We say that Knowlton–Graham partitions are of \textbf{order $m$}
+if the largest cardinality among the sets $A_1, \ldots, A_p$ and
+$B_1, \ldots, B_q$ is equal to $m$.
+
+\begin{lemma}
+    Knowlton–Graham partitions of $n$ of order $m$ are possible only if
+\[
+\binom{m+1}{2} \leq n \leq J(m),
+\]
+where
+\[
+J(m) = \sum_{j=1}^{m} j\left\lfloor \frac{m}{j} \right\rfloor.
+\]
+
+This proves the Knowlton–Graham theorem, since for $m = 1, 2, 3, 4$ we have respectively:
+\[
+1 \leq n \leq 1, \quad 3 \leq n \leq 4, \quad 6 \leq n \leq 8, \quad 10 \leq n \leq 15,
+\]
+which explains why the values $n = 2$, $n = 5$, and $n = 9$ are impossible:
+they fall into the gaps between these intervals.
+For $m \geq 4$, we have $J(m) \geq \binom{m+2}{2}$, so the intervals overlap
+and there are no longer any gaps.
+\end{lemma}
+\begin{proof}
+    According to the previous lemma, Knowlton–Graham partitions of order $m$
+imply the existence of an $m \times m$ matrix of $0$ and $1$
+with row sums $(r_1, \ldots, r_m)$ and column sums
+$(c_1, \ldots, c_m)$, where $r_j$ and $c_j$ are multiples of $j$
+for $1 \leq j \leq m$, and where $r_m + c_m > 0$.
+
+\medskip
+
+\noindent\textit{Upper bound.} Since the matrix has entries in $\{0,1\}$
+and $m$ columns, we have $r_j \leq m$. Hence $r_j$ is at most
+$j\left\lfloor \frac{m}{j} \right\rfloor$, the largest multiple of $j$
+not exceeding $m$. We deduce:
+\[
+n = \sum_{j=1}^m r_j \leq \sum_{j=1}^m j\left\lfloor \frac{m}{j} \right\rfloor = J(m).
+\]
+
+\noindent\textit{Lower bound.} If $r_m > 0$, then $r_m = m$
+(since $r_m$ is a multiple of $m$ and $r_m \leq m$). This implies
+that row $m$ consists entirely of $1$s, hence $c_j > 0$ for all $j$,
+and in particular $c_m = m$. Similarly, $c_m > 0$ implies
+$r_m = c_m = m$. Thus $r_j > 0$ for all $j$, and since $r_j$
+is a nonzero multiple of $j$, we have $r_j \geq j$. We conclude:
+\[
+n = \sum_{j=1}^m r_j \geq \sum_{j=1}^m j = \binom{m+1}{2}.
+\]
+
+We now show that every value of $n$ in the interval
+$\left[\binom{m+1}{2}, J(m)\right]$ admits a Knowlton–Graham partition
+of order $m$.
+
+\medskip
+
+\noindent\textbf{Case $n = \binom{m+1}{2}$.}
+We can write $n = t_1 + \cdots + t_m$ with $t_j = j$ for all $j$.
+Each $t_j$ is a multiple of $j$, and the construction is immediate
+(see Question 1).
+
+\medskip
+
+\noindent\textbf{Case $\binom{m+1}{2} < n \leq J(m)$.}
+There exists an integer $s \leq m/2$ such that we can write
+$n = t_1 + \cdots + t_m$ where:
+\[
+t_j = j \quad \text{for } s < j \leq m,
+\]
+\[
+t_s = ks \quad \text{for some } k \text{ with } 1 < k \leq \left\lfloor \frac{m}{s} \right\rfloor,
+\]
+\[
+t_j = j\left\lfloor \frac{m}{j} \right\rfloor \quad \text{for } 1 < j < s,
+\]
+\[
+m - s < t_1 \leq m \quad \text{if } s > 1.
+\]
+
+\medskip
+
+When $n = J(m)$, this representation is achieved with
+$s = \left\lfloor \frac{m}{2} \right\rfloor$, $k = \left\lfloor \frac{m}{s} \right\rfloor$,
+and $t_1 = m$. In the general case, such a representation is obtained by
+the following algorithm: we first construct a representation for $n+1$,
+then subtract $1$ from $t_1$; if $s > 1$ and $t_1 = m - s$, we replace
+$t_1$ by $m$ and subtract $s$ from $t_s$; finally, if $t_s = s$,
+we decrease $s$ by $1$.
+
+We verify that $t_j$ is a multiple of $j$ for all $1 \leq j \leq m$,
+and that the set $\{t_1, \ldots, t_m\}$ contains the consecutive elements
+$\{t_{s+1}, \ldots, t_m\} = \{s+1, \ldots, m\}$. Indeed,
+$t_s > s$, and for all $j < s$:
+\[
+t_j = j\left\lfloor \frac{m}{j} \right\rfloor = m - (m \bmod j) > m - s \geq s.
+\]
+
+It remains to construct the matrix. We sort $(t_1, \ldots, t_m)$ in
+decreasing order to obtain the row sums $(r_1, \ldots, r_m)$, and set
+$(c_1, \ldots, c_m) = (r_1, \ldots, r_m)$ (so the matrix will be symmetric).
+The following lemma guarantees the existence of a symmetric $0$--$1$ matrix
+with these prescribed row and column sums. After an appropriate permutation
+of rows and columns so that the marginal sums match $(t_1, \ldots, t_m)$,
+the previous lemma yields the desired Knowlton–Graham partitions.
+\end{proof}
+
+\begin{lemma}
+Let $(r_1, \ldots, r_m)$ and $(c_1, \ldots, c_m)$ be integers satisfying:
+\[
+r_1 + \cdots + r_m = c_1 + \cdots + c_m,
+\]
+\[
+m \geq r_1 \geq \cdots \geq r_m \geq 0, \qquad 
+m \geq c_1 \geq \cdots \geq c_m \geq 0,
+\]
+\[
+r_{j+1} \geq r_j - 1 \quad \text{and} \quad c_{j+1} \geq c_j - 1 
+\quad \text{for } 1 \leq j < m.
+\]
+Then there exists an $m \times m$ matrix of $0$s and $1$s with row sums
+$(r_1, \ldots, r_m)$ and column sums $(c_1, \ldots, c_m)$.
+\end{lemma}
+\begin{proof}
+    We proceed by induction on $m$. The case $m = 1$ is trivial.
+
+\medskip
+
+Assume $m > 1$. Let $p = r_1$ and $q = c_1$, and consider the sequences
+of length $m-1$:
+\begin{align*}
+(r'_1, \ldots, r'_{m-1}) &= (r_2 - 1, \ldots, r_q - 1, r_{q+1}, \ldots, r_m), \\
+(c'_1, \ldots, c'_{m-1}) &= (c_2 - 1, \ldots, c_p - 1, c_{p+1}, \ldots, c_m).
+\end{align*}
+
+The lemma will be proved if we can construct an $(m-1) \times (m-1)$
+matrix of $0$s and $1$s with row sums $(r'_1, \ldots, r'_{m-1})$ and
+column sums $(c'_1, \ldots, c'_{m-1})$: it will then suffice to add a
+first row and a first column to obtain the desired matrix.
+
+\medskip
+
+By permuting rows and columns, it suffices to construct a matrix of $0$s
+and $1$s with row and column sums equal to the sequences
+$(r''_1, \ldots, r''_{m-1})$ and $(c''_1, \ldots, c''_{m-1})$ obtained by
+sorting respectively $(r'_1, \ldots, r'_{m-1})$ and
+$(c'_1, \ldots, c'_{m-1})$ in decreasing order.
+
+\medskip
+
+We verify that:
+\[
+r''_1 + \cdots + r''_{m-1} 
+= r_1 + \cdots + r_m - p - q + 1 
+= c_1 + \cdots + c_m - p - q + 1 
+= c''_1 + \cdots + c''_{m-1},
+\]
+so that the induction hypothesis applies once we establish
+$r''_1 \leq m-1$, $r''_{m-1} \geq 0$, and
+$r''_{j+1} \geq r''_j - 1$ (the analogous inequalities for
+$(c''_1, \ldots, c''_{m-1})$ follow by symmetry).
+
+\medskip
+
+\noindent\textit{Verification of $r''_1 \leq m-1$.}
+Assume by contradiction that $r''_1 = m$. This implies $r_{q+1} = m$
+with $q < m$, hence $r_q = \cdots = r_2 = r_1 = m$. We would then have:
+\[
+(q+1)m \leq r_1 + \cdots + r_m = c_1 + \cdots + c_m \leq m c_1 = qm,
+\]
+which is a contradiction.
+
+\medskip
+
+\noindent\textit{Verification of $r''_{m-1} \geq 0$.}
+Assume by contradiction that $r''_{m-1} < 0$. This implies $r_q = 0$, so:
+\[
+(q-1) + \cdots + 1 + 0 \geq r_1 + \cdots + r_m 
+= c_1 + \cdots + c_m \geq q + (q-1) + \cdots + 1,
+\]
+which is again a contradiction.
+
+\medskip
+
+\noindent\textit{Verification of $r''_{j+1} \geq r''_j - 1$.}
+Assume by contradiction that $r''_{j+1} < r''_j - 1$. This can only occur
+if $r''_j = r_k$ and $r''_{j+1} = r_l - 1$ for indices $k$ and $l$ with
+$r_k > r_l$. However, $r_l$ is decreased only if $r_k$ is also decreased,
+which contradicts $r''_j = r_k$.
+
+\medskip
+
+Since the three conditions are satisfied, the induction hypothesis applies
+and the lemma is proved.
+\end{proof}
+
+\end{enumerate}
+\subsection*{Notes and References}
+This problem is classically known as the \textit{wire identification problem}.
+It was notably popularized by Donald Knuth in his
+\textit{Selected Papers on Discrete Mathematics} \cite{knuth2003},
+in an article entitled \textit{The Knowlton--Graham Partition Problem}.
+
+The idea of solving the problem via coordinate partitions is attributed
+to Kenneth Knowlton. Ronald Graham later proved that this procedure can
+be performed in a single round-trip for every $n$, except for
+$n = 2$, $n = 5$, and $n = 9$ \cite{graham1966}.
+
+The matrix reformulation is due to Knuth \cite{knuth2003}, who provides
+a simplified proof and refinements compared to Graham’s original article
+\cite{graham1966}.
+
+Variants and generalizations of the problem have been studied by
+Goyal, Lodha, and Muthukrishnan \cite{goyal2003}, where the authors
+in particular consider the restriction to pairwise connections only.
+
+
+
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

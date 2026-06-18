@@ -2,6 +2,8 @@ import os
 import tempfile
 from manimlib import *
 
+# Animations
+
 class BobScene(InteractiveScene):
     _bob_mobs = []
     _bob_t = {}
@@ -183,17 +185,7 @@ class Focus(Animation):
         self.mobject.left_eye.sclera.scale([1,(1 - self.amplitude * self.rate_func(alpha)) / (1 - self.amplitude * self.rate_func(self._prev_alpha)),1])
         self._prev_alpha = alpha
 
-
-
-
-
-
-
-
-
-
-
-
+# other utils
 
 COLORS = {
     'blue' : "#4A90E2",
@@ -236,89 +228,7 @@ def svg_from_path(path_data):
 
     return output
 
-def bob(dt, t, mob, start, amplitude=0.08, run_time=1.0, rate_func=lambda t: (max(0, 1 - np.abs(2*t - 1)) + there_and_back(t)) / 2):
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        try:
-            mob.shadow.shift([0, amplitude * (rate_func(local_t) - rate_func(local_t - local_dt)), 0])
-            mob.shadow.scale((1 + amplitude * rate_func(local_t)) / (1 + amplitude * rate_func(local_t - local_dt)))
-        except:
-            pass
-        mob.shift([0, -amplitude * (rate_func(local_t) - rate_func(local_t - local_dt)), 0])
-    return run_time
 
-def inflate(dt, t, mob, start, amplitude=0.1, run_time=1.0, rate_func=there_and_back):
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        mob.scale((1 + amplitude * rate_func(local_t)) / (1 + amplitude * rate_func(local_t - local_dt)))
-    return run_time
-
-def blink(dt, t, mob, start, run_time=0.2, rate_func=there_and_back):
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        mob.closed_right_eye.set_opacity(rate_func(local_t))
-        mob.right_eye.set_opacity(1-rate_func(local_t))
-        mob.closed_left_eye.set_opacity(rate_func(local_t))
-        mob.left_eye.set_opacity(1-rate_func(local_t))
-    elif local_t - local_dt < 1 <= local_t:
-        mob.closed_right_eye.set_opacity(0)
-        mob.right_eye.set_opacity(1)
-        mob.closed_left_eye.set_opacity(0)
-        mob.left_eye.set_opacity(1)
-    return run_time
-
-def happy(dt, t, mob, start, run_time=0.1, rate_func=linear):
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        mob.happy_right_eye.set_stroke(opacity=rate_func(local_t))
-        mob.right_eye.set_opacity(1-rate_func(local_t))
-        mob.happy_left_eye.set_stroke(opacity=rate_func(local_t))
-        mob.left_eye.set_opacity(1-rate_func(local_t))
-    elif local_t - local_dt < 1 <= local_t:
-        mob.happy_right_eye.set_stroke(opacity=rate_func(1))
-        mob.right_eye.set_opacity(1-rate_func(1))
-        mob.happy_left_eye.set_stroke(opacity=rate_func(1))
-        mob.left_eye.set_opacity(1-rate_func(1))
-    return run_time
-
-def look(dt, t, mob, start, source, target, amplitude=0.05, run_time=.5, rate_func= lambda t: there_and_back_with_pause(t, pause_ratio=.5)):
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        mob.right_eye.iris.shift((rate_func(local_t) - rate_func(local_t - local_dt)) * amplitude * (target - source))
-        mob.left_eye.iris.shift((rate_func(local_t) - rate_func(local_t - local_dt)) * amplitude * (target - source))
-    return run_time
-
-def head_rot(dt, t, mob, start, angle=PI/12, run_time=0.5, rate_func=wiggle):
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        mob.head.rotate(angle * (rate_func(local_t) - rate_func(local_t - local_dt)), about_point=mob.head.get_center())
-    return run_time
-
-def arm_rot(dt, t, mob, start, side='right', angle=PI/12, run_time=.5, rate_func=there_and_back_with_pause):
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        if side == 'right':
-            mob.right_arm.rotate(angle * (rate_func(local_t) - rate_func(local_t - local_dt)), about_point=mob.right_shoulder.get_center())
-        elif side == 'left':
-            mob.left_arm.rotate(-angle * (rate_func(local_t) - rate_func(local_t - local_dt)), about_point=mob.left_shoulder.get_center())
-    return run_time
-
-def focus(dt, t, mob, start, amplitude=0.4, run_time=.5, rate_func=running_start):
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        mob.right_eye.sclera.scale([1,(1 - amplitude * rate_func(local_t)) / (1 - amplitude * rate_func(local_t - local_dt)),1])
-        mob.left_eye.sclera.scale([1,(1 - amplitude * rate_func(local_t)) / (1 - amplitude * rate_func(local_t - local_dt)),1])
-    return run_time
-
-def walk(dt, t, mob, start, amplitude=1.0, run_time=1.0, rate_func=linear):
     local_t = (t - start) / run_time
     local_dt = dt / run_time
     if (0 < local_t < 1):

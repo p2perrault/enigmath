@@ -26,8 +26,8 @@ class VideoEnigmaPresentation(BobScene):
         speech = HeadCaption(character, is_thought=False, content=content, stroke_width = STROKE_WIDTH, direction=direction, start=start)
         speech_deployed = speech.copy()
         character.add(speech.scale(0.2).set_opacity(0))
-        self.play(LaggedStart(Together(Armrot(character, side='right'), Armrot(character, side='left')), Transform(target_mobject=speech_deployed, mobject=speech.move_to(speech.start), run_time=.3, rate_func=linear), lag_ratio=.2))
         if other_character:
+            self.play(LaggedStart(Together(Armrot(character, side='right'), Armrot(character, side='left')), Transform(target_mobject=speech_deployed, mobject=speech.move_to(speech.start), run_time=.3, rate_func=linear), Look(character, source=-direction-[0,1,0], target=-direction, run_time=.2, amplitude=0.07, rate_func=linear), lag_ratio=.2))
             self.play(Blink(other_character))
             self.wait(.7)
             self.play(Blink(character))
@@ -44,7 +44,9 @@ class VideoEnigmaPresentation(BobScene):
             self.wait(.38)
             self.play(Blink(other_character))
             self.wait(.7)
-            self.play(Blink(character))
+            self.play(Blink(character), Look(character, target=-direction-[0,1,0], source=-direction, run_time=.2, amplitude=0.07, rate_func=linear))
+        else:
+            self.play(LaggedStart(Together(Armrot(character, side='right'), Armrot(character, side='left')), Transform(target_mobject=speech_deployed, mobject=speech.move_to(speech.start), run_time=.3, rate_func=linear), lag_ratio=.2))
         return speech
     
     def teacher_tell(self, teacher, character, direction=-1, txt=r'x + y', walk=True):
