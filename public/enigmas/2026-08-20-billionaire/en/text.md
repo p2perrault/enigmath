@@ -30,9 +30,8 @@ During the interrogations, the inspector records the following statements:
 
    The next morning, he bursts into Inspector Poncelet's office and exclaims:
 
-   :::center
-   *``I know who murdered Mr. Hottelard! I even know the minimum number of times they must have left the living room to prepare the bomb.''*
-   :::
+   *"I know who murdered Mr. Hottelard! I even know the minimum number of times they must have left the living room to prepare the bomb."*
+
 
    
 
