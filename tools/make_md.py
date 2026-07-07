@@ -197,7 +197,7 @@ class MD:
         t = t.replace(r'\og ', '"').replace(r' \fg{}', '"')
         t = t.replace("\medskip", "\n\n")
         t = t.replace(r'\(', '$').replace(r'\)', '$')
-        t = t.replace(r'\begin{center}', '<center>').replace(r'\end{center}', '</center>')
+        t = t.replace(r'\begin{center}', '<div align="center">').replace(r'\end{center}', '</div>')
         t = re.sub(
             r"\$([^$]+)\$\s*([.,])",
             r"$\1\2$",

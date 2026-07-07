@@ -31,9 +31,9 @@ Lors de l'interrogatoire des différents suspects, l'inspecteur Poncelet recueil
 
    Le lendemain, il se rend dans le bureau de l'inspecteur Poncelet et s'exclame&nbsp;:
 
-   <center>
+   <div align="center">
    *« J'ai trouvé qui a assassiné M. Hottelard&nbsp;! Je sais même combien de fois, au minimum, il a dû s'absenter pour préparer la bombe. »*
-   </center>
+   </div>
 
 
    
