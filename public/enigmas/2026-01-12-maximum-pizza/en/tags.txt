@@ -4,5 +4,5 @@ Eating as much pizza as possible
 Enigmath
 January 12, 2026
 optimization
-graph
+graph theory
 game theory

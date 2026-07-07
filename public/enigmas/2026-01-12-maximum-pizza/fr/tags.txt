@@ -4,5 +4,5 @@ Manger un max de pizza
 Enigmath
 12 janvier 2026
 optimisation
-graphe
+théorie des graphes
 théorie des jeux

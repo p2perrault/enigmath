@@ -4,4 +4,4 @@ La prison circulaire de taille inconnue
 Enigmath
 16 janvier 2026
 informatique
-graphe
+théorie des graphes

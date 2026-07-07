@@ -190,12 +190,15 @@ class Focus(Animation):
 COLORS = {
     'blue' : "#4A90E2",
     'red' : "#E24A4A",
+    'green' : "#389712",
     'purple' : "#80246C",
+    'yellow' : "#ffc400",
     'grey' : "#9f9f9f",
     'cream' : "#eee1db",
     'darkcream' : "#dbb8a8",
-    'green' : "#389712",
-    'brown' : ["#d9c7c1", "#bd9174", "#ae8781", "#662d30", "#8f4d43", "#45331F"],
+    'browns' : ["#d9c7c1", "#bd9174", "#ae8781", "#662d30", "#8f4d43", "#45331F"],
+    'blues' : ["#e1ebf3", "#7390a8", "#485b69"],
+    'reds' : ["#8E0303", "#AE0A0A"],
 }
 
 def updater(meta=None):

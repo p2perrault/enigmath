@@ -5,4 +5,4 @@ Enigmath
 18 janvier 2026
 informatique
 logique
-graphe
+théorie des graphes

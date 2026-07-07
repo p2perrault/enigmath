@@ -176,5 +176,4 @@ cython_debug/
 
 tools/token.txt
 tools/manim_tools/videos
-tools/manim_tools/media
-public/enigmas/2026-06-25-laboratory-rats/*/solution.pdf
+public/enigmas/2026-08-20-billionaire/*/solution.pdf
