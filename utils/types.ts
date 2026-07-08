@@ -1,7 +1,7 @@
 // utils/types.ts
 export interface LangContent {
   title?: string | null;
-  date: string | null;
+  date?: string;
   tags: string[];
 }
 
