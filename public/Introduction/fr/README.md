@@ -2,10 +2,10 @@ Voici les étapes à suivre pour soumettre votre énigme :
 
 ## 1. Édition de l’énigme
 
-Commencez par éditer le fichier `/enigmas/2026-01-02-freudenthal/text.tex`.
+Commencez par éditer le fichier `/enigmas/0001-freudenthal/text.tex`.
 
 Vous pouvez aussi :
-- inclure une image optionnelle au format 1024×1024 associée à l’énigme à l’emplacement `/enigmas/2026-01-02-freudenthal/image.png`. Cette image sera entièrement retravaillée lors de la publication afin d’assurer la cohérence avec le style visuel de la plateforme. 
+- inclure une image optionnelle au format 1024×1024 associée à l’énigme à l’emplacement `/enigmas/0001-freudenthal/image.png`. Cette image sera entièrement retravaillée lors de la publication afin d’assurer la cohérence avec le style visuel de la plateforme. 
 - inclure du code Python :
     - `1.py` pour la question 1,
     - `2.py` pour la question 2, etc.
@@ -29,28 +29,24 @@ Ces indices sont affichés avec les symboles suivants :
 
 ## 2. Renommage du dossier
 
-Une fois l’énigme éditée, vous pouvez renommer le dossier `2026-01-02-freudenthal`.
+Une fois l’énigme éditée, vous pouvez renommer le dossier `0001-freudenthal`.
 
 Pour de bonnes pratiques, limitez-vous aux caractères suivants :
 - lettres (`a–z`, `A–Z`)
 - chiffres (`0–9`)
 - tirets (`-`)
 
-Commencez chaque nom de dossier par la date au format ISO `YYYY-MM-DD`.
-
 ## 3. Titre et tags
 
-Modifiez le titre de l’énigme, votre nom, et la date dans le fichier `.tex`.
+Modifiez le titre de l’énigme et votre nom dans le fichier `.tex`.
 
 Ajoutez des tags en haut du fichier pour catégoriser l’énigme, par exemple :
 
 ```latex
 % logique épistémique
 % arithmétique
-\mysection{TITRE DE L'ÉNIGME}{NOM DE L'AUTEUR}{DATE}
+\mysection{TITRE DE L'ÉNIGME}{NOM DE L'AUTEUR}{}
 ```
-
-La date doit être écrite au format « jour mois année » (par exemple : 2 janvier 2026).
 
 ## 4. Références
 
@@ -71,7 +67,7 @@ Citez vos sources en ajoutant la ligne suivante dans le fichier `.tex` :
 Revenez dans le dossier racine parent et modifiez `main.tex`, en mettant à jour la ligne :
 
 ```latex
-\input{enigmas/2026-01-02-freudenthal/text.tex}
+\input{enigmas/0001-freudenthal/text.tex}
 ```
 
 afin d’inclure la version correcte de votre énigme.
