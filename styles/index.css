@@ -17,6 +17,7 @@ html, body {
   padding: 0;
   width: 100%;
   scrollbar-gutter: stable;
+  background-color: #ffffff;
 }
 
 /* Base Markdown layout */
