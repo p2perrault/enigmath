@@ -176,31 +176,35 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     if (!folderName) return;
 
     const lang = getLanguageFromURL();
+    const isIntro = folderName === "Introduction";
 
-    // Reuse metadata already loaded by getResults()
-    const meta = images.find((img) => img.folderName === folderName);
-    if (!meta) return;
+    // Reuse metadata already loaded by getResults() — except for Introduction,
+    // which isn't a real enigma and has no entry in `images`.
+    const meta = isIntro
+      ? null
+      : images.find((img) => img.folderName === folderName);
+
+    if (!isIntro && !meta) return;
 
     try {
-      const basePath =
-        folderName === "Introduction"
-          ? `/${encodeURIComponent(folderName)}`
-          : `/enigmas/${encodeURIComponent(folderName)}`;
+      const basePath = isIntro
+        ? `/${encodeURIComponent(folderName)}`
+        : `/enigmas/${encodeURIComponent(folderName)}`;
 
       // Only fetch the markdown
       const textResponse = await fetch(`${basePath}/${lang}/text.md`);
       const text = await textResponse.text();
 
       setActiveEnigma({
-        src: meta.src,
+        src: meta?.src ?? "",
         text,
         folderName,
 
-        title: meta[lang].title ?? "",
-        author: meta.author ?? "",
-        date: meta[lang].date ?? "",
-        difficulty: meta.difficulty,
-        computer: meta.computer,
+        title: isIntro ? "" : meta![lang].title ?? "",
+        author: isIntro ? "" : meta!.author ?? "",
+        date: isIntro ? "" : meta![lang].date ?? "",
+        difficulty: isIntro ? null : meta!.difficulty ?? null,
+        computer: isIntro ? null : meta!.computer ?? null,
       });
 
       if (pushHistory) {
@@ -217,7 +221,6 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
       console.error("Failed to load enigma:", err);
     }
   };
-
 
   // ---------------- Open from URL hash + URL language init ----------------
   useEffect(() => {
