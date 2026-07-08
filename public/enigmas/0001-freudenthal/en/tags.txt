@@ -2,6 +2,6 @@
 2.7
 Freudenthal’s puzzle
 Enigmath
-July 10, 2026
+July 20, 2026
 epistemic logic
 arithmetic
