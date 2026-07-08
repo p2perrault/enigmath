@@ -174,78 +174,33 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     pushHistory = true,
   ) => {
     if (!folderName) return;
-    
+
     const lang = getLanguageFromURL();
+
+    // Reuse metadata already loaded by getResults()
+    const meta = images.find((img) => img.folderName === folderName);
+    if (!meta) return;
+
     try {
       const basePath =
-      folderName === "Introduction"
-      ? `/${encodeURIComponent(folderName)}`
-      : `/enigmas/${encodeURIComponent(folderName)}`;
-      
+        folderName === "Introduction"
+          ? `/${encodeURIComponent(folderName)}`
+          : `/enigmas/${encodeURIComponent(folderName)}`;
+
+      // Only fetch the markdown
       const textResponse = await fetch(`${basePath}/${lang}/text.md`);
       const text = await textResponse.text();
-      
-      const srcJpg = `${basePath}/image.jpg`;
-      const srcPng = `${basePath}/image.png`;
-      
-      const src =
-      (await fetch(srcJpg, { method: "HEAD" }).then(res => res.ok).catch(() => false))
-          ? srcJpg
-          : srcPng;
-          
-          /* ---------- tags.txt ---------- */
-          let title: string | undefined;
-          let author: string | undefined;
-          let date: string | undefined;
-          let difficulty = 0;
-          let computer = 0;
-          
-      try {
-        const tagsResponse = await fetch(`${basePath}/${lang}/tags.txt`);
-        if (tagsResponse.ok) {
-          const raw = await tagsResponse.text();
-
-          const parts = raw
-            .split(/\r?\n/)
-            .map((t) => t.trim())
-            .filter((t) => t.length > 0);
-
-          if (parts.length >= 1) {
-            const n = Number(parts[0]);
-            if (!isNaN(n)) difficulty = n;
-          }
-
-          if (parts.length >= 2) {
-            const n = Number(parts[1]);
-            if (!isNaN(n)) computer = n;
-          }
-
-          if (parts.length >= 3) {
-            title = parts[2];
-          }
-
-          if (parts.length >= 4) {
-            author = parts[3];
-          }
-
-          if (parts.length >= 5) {
-            date = parts[4];
-          }
-
-        }
-      } catch (err) {
-        console.warn(`Failed to load tags.txt for ${folderName}`, err);
-      }
 
       setActiveEnigma({
-        src,
+        src: meta.src,
         text,
         folderName,
-        title: title ?? "",
-        author: author ?? "",
-        date: date ?? "",
-        difficulty,
-        computer,
+
+        title: meta[lang].title ?? "",
+        author: meta.author ?? "",
+        date: meta.date ?? "",
+        difficulty: meta.difficulty,
+        computer: meta.computer,
       });
 
       if (pushHistory) {
@@ -276,13 +231,22 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   // ---------------- Overlay / body scroll management ----------------
   useEffect(() => {
     if (activeEnigma) {
+      // Measure the scrollbar width BEFORE removing it
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
       document.body.style.overflow = "hidden";
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+
       overlayRef.current?.scrollTo({ top: 0, behavior: "auto" });
     } else {
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     }
     return () => {
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     };
   }, [activeEnigma]);
 
