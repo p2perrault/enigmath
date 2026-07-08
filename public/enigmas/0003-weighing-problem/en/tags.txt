@@ -2,5 +2,5 @@
 0
 Weighing problem
 Enigmath
-January 9, 2026
+July 10, 2026
 logic

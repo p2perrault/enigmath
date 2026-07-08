@@ -3,7 +3,10 @@ from pathlib import Path
 import os
 import shutil
 import sys
+import re
+import json
 import argparse
+from datetime import datetime
 
 TRANSLATOR = {
     "fr" : {
@@ -27,6 +30,79 @@ TRANSLATOR = {
         r"\newtheorem*{definition}{Définition}" : r"\newtheorem*{definition}{Definition}",
         },
 }
+
+MONTHS_EN = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+]
+MONTHS_FR = [
+    "janvier", "février", "mars", "avril", "mai", "juin",
+    "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+]
+
+# Matches \mysection{Title}{Author}{Date} and captures the date (3rd) argument
+MYSECTION_RE = re.compile(r'(\\mysection\{[^}]*\}\{[^}]*\}\{)([^}]*)(\})')
+
+
+def slugify_folder(name):
+    """Strip a leading run of numeric-hyphen groups (e.g. '0001-' or
+    '2026-01-02-') so folders can be matched regardless of their numbering
+    scheme: '0001-freudenthal' and '2026-01-02-freudenthal' both -> 'freudenthal'.
+    """
+    return re.sub(r'^(\d+-)+', '', name)
+
+
+def load_published_dates(json_path="published-enigmas.json"):
+    """Read published-enigmas.json and return {slug: 'YYYY-MM-DD'} for
+    entries that actually have a date."""
+    path = Path(json_path)
+    if not path.exists():
+        print(f"Warning: {json_path} not found, dates will not be updated.")
+        return {}
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    date_map = {}
+    for entry in data:
+        folder = entry.get("folder", "")
+        date = entry.get("date", "")
+        if not folder or not date:
+            continue
+        date_map[slugify_folder(folder)] = date
+    return date_map
+
+
+def format_date(iso_date, language):
+    """Convert 'YYYY-MM-DD' into the display format used in \\mysection."""
+    dt = datetime.strptime(iso_date, "%Y-%m-%d")
+    if language == "fr":
+        return f"{dt.day} {MONTHS_FR[dt.month - 1]} {dt.year}"
+    return f"{MONTHS_EN[dt.month - 1]} {dt.day}, {dt.year}"
+
+
+def update_mysection_date(text, new_date):
+    """Replace the date argument of \\mysection{...}{...}{...} with new_date."""
+    return MYSECTION_RE.sub(
+        lambda m: f"{m.group(1)}{new_date}{m.group(3)}", text, count=1
+    )
+
+
+def apply_published_date(enigma_name, language, date_map):
+    """Patch the \\mysection date in enigmas/{enigma_name}/{language}/text.tex
+    using the date found in published-enigmas.json. Returns the (possibly
+    unchanged) text.tex content."""
+    text_path = Path(f"enigmas/{enigma_name}/{language}/text.tex")
+    content = text_path.read_text(encoding="utf-8")
+
+    slug = slugify_folder(enigma_name)
+    iso_date = date_map.get(slug)
+    if iso_date:
+        new_date = format_date(iso_date, language)
+        content = update_mysection_date(content, new_date)
+    else:
+        print(f"Warning: no published date for '{enigma_name}' (slug '{slug}'), keeping existing date.")
+
+    return content
+
 
 def get_latest_enigma_folder():
     folders = [
@@ -75,7 +151,10 @@ def copytree_no_overwrite(src, dst):
         for d in dirs:
             os.makedirs(os.path.join(dst_root, d), exist_ok=True)
 
-def main(language, target_enigma=None):
+def main(language, target_enigma=None, date_map=None):
+    if date_map is None:
+        date_map = load_published_dates()
+
     if target_enigma is None:
         enigmas = [enigma for enigma in Path("enigmas").iterdir()]
     elif len(target_enigma) == 1:
@@ -93,11 +172,15 @@ def main(language, target_enigma=None):
                 encoding="utf-8"
             )
 
+            # Patch the \mysection date with the value from published-enigmas.json,
+            # then add the \newpage before the Solution section for compilation.
+            text_content = apply_published_date(enigma.name, language, date_map)
+            text_content = text_content.replace(
+                r"\subsection*{Solution}", r"\newpage\subsection*{Solution}"
+            )
             Path(f'enigmas/{enigma.name}/{language}/text.tex').write_text(
-                Path(f'enigmas/{enigma.name}/{language}/text.tex').read_text(encoding='utf-8').replace(
-                    r"\subsection*{Solution}", r"\newpage\subsection*{Solution}"
-                ), encoding="utf-8"
-                )
+                text_content, encoding="utf-8"
+            )
 
             os.system("lualatex solution")
             os.system("bibtex solution")
@@ -105,6 +188,7 @@ def main(language, target_enigma=None):
             os.system("lualatex solution")
             os.system(f"scp solution.pdf enigmas/{enigma.name}/{language}/solution.pdf")
 
+            # Revert only the \newpage tweak; keep the corrected date.
             Path(f'enigmas/{enigma.name}/{language}/text.tex').write_text(
                 Path(f'enigmas/{enigma.name}/{language}/text.tex').read_text(encoding='utf-8').replace(
                     r"\newpage\subsection*{Solution}", r"\subsection*{Solution}"
@@ -182,9 +266,10 @@ if __name__ == "__main__":
             dst_path = os.path.join("enigmas", item)
             copytree_no_overwrite(src_path, dst_path)
 
+        date_map = load_published_dates()
 
-        main('fr', args.enigma)
-        main('en', args.enigma)
+        main('fr', args.enigma, date_map)
+        main('en', args.enigma, date_map)
         shutil.copytree("enigmas", "../public/enigmas", dirs_exist_ok=True)
 
         template('fr')
@@ -194,7 +279,3 @@ if __name__ == "__main__":
 
     token = Path('token.txt').read_text()
     os.system(f'git config --global user.name "p2perrault" && git config --global user.email "p2perrault@gmail.com" && cd .. && git init . && git branch -M main && git add . && git commit -m "Initial commit: enigmas processing + tags.txt" && git push --force https://{token}@github.com/p2perrault/enigmath.git')
-
-
-
-
