@@ -226,6 +226,14 @@ def template(language):
     os.system(f'rm enigmas/0001-freudenthal/{language}/text.md')
     os.system(f'rm enigmas/0001-freudenthal/{language}/tags.txt')
 
+    # Blank out the date in \mysection for the template (keep the real date
+    # in the actual enigma, only the zipped copy should be empty).
+    template_text_path = Path(f"enigmas/0001-freudenthal/{language}/text.tex")
+    original_text_content = template_text_path.read_text(encoding="utf-8")
+    template_text_path.write_text(
+        update_mysection_date(original_text_content, ""), encoding="utf-8"
+    )
+
     to_include = [
         Path("solution.tex"),
         Path(f"enigmas/0001-freudenthal/{language}"),
@@ -248,6 +256,9 @@ def template(language):
                     zipf.write(path, "README.md")
                 else:
                     zipf.write(path)
+
+    # Restore the real date now that the zip is built.
+    template_text_path.write_text(original_text_content, encoding="utf-8")
 
     os.system(f"rm solution.tex")
     os.system(f"rm README.md")
