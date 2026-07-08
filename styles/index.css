@@ -18,6 +18,16 @@ html, body {
   width: 100%;
 }
 
+/* Hide scrollbars everywhere, keep scrolling functional */
+* {
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* old Edge/IE */
+}
+
+*::-webkit-scrollbar {
+  display: none;               /* Chrome, Safari, new Edge */
+}
+
 /* Base Markdown layout */
 .markdown-body {
   background-color: #f5f5f5;

@@ -34,7 +34,6 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [toast, setToast] = useState<string | null>(null);
   const [toastVisible, setToastVisible] = useState(false);
-  const [scrollbarWidth, setScrollbarWidth] = useState(0);
   const t = {
     fr: {
       search: "Rechercher...",
@@ -232,14 +231,10 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   // ---------------- Overlay / body scroll management ----------------
   useEffect(() => {
     if (activeEnigma) {
-      const sw = window.innerWidth - document.documentElement.clientWidth;
-      setScrollbarWidth(sw);
-
       document.body.style.overflow = "hidden";
       overlayRef.current?.scrollTo({ top: 0, behavior: "auto" });
     } else {
       document.body.style.overflow = "";
-      setScrollbarWidth(0);
     }
     return () => {
       document.body.style.overflow = "";
@@ -461,13 +456,9 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         <div
           ref={overlayRef}
           className="fixed inset-0 z-50 bg-white text-black overflow-y-auto"
-          style={{ right: scrollbarWidth }}
         >
 {/* Header */}
-<div 
-  className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-300"
-  style={{ right: scrollbarWidth }}
-  >
+<div className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-300">
   {/* Main header row */}
   <div className="flex justify-between items-center p-4 gap-4">
     <h2 className="text-lg font-semibold">{activeEnigma.title}</h2>
