@@ -25,9 +25,7 @@ export default async function getResults(): Promise<ImageProps[]> {
     const folderPath = path.join(enigmasDir, folder);
 
     // ---------------- IMAGE ----------------
-    const imageFile = fs.readdirSync(folderPath).find((f) =>
-      /\.(jpe?g|png|webp|gif|avif)$/i.test(f)
-    );
+    const imageFile = "image.png";
 
     if (!imageFile) {
       console.warn(`No image found in folder "${folder}"`);
