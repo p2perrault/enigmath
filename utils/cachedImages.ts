@@ -18,6 +18,7 @@ export default async function getResults(): Promise<ImageProps[]> {
   if (!fs.existsSync(enigmasDir)) return [];
 
   const folderNames = publishedEnigmas
+    .filter((e) => e.date.trim() !== "")
     .map((e) => e.folder)
     .filter((folder) =>
       fs.existsSync(path.join(enigmasDir, folder))
