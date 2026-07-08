@@ -231,22 +231,13 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   // ---------------- Overlay / body scroll management ----------------
   useEffect(() => {
     if (activeEnigma) {
-      // Measure the scrollbar width BEFORE removing it
-      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-
       document.body.style.overflow = "hidden";
-      if (scrollbarWidth > 0) {
-        document.body.style.paddingRight = `${scrollbarWidth}px`;
-      }
-
       overlayRef.current?.scrollTo({ top: 0, behavior: "auto" });
     } else {
       document.body.style.overflow = "";
-      document.body.style.paddingRight = "";
     }
     return () => {
       document.body.style.overflow = "";
-      document.body.style.paddingRight = "";
     };
   }, [activeEnigma]);
 

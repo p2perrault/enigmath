@@ -2,6 +2,7 @@
 import fs from "fs";
 import path from "path";
 import type { ImageProps } from "./types";
+import publishedEnigmas from "../tools/published-enigmas.json";
 
 let cachedResults: ImageProps[] | null = null;
 
@@ -16,10 +17,11 @@ export default async function getResults(): Promise<ImageProps[]> {
   const enigmasDir = path.join(process.cwd(), "public", "enigmas");
   if (!fs.existsSync(enigmasDir)) return [];
 
-  const folderNames = fs
-    .readdirSync(enigmasDir, { withFileTypes: true })
-    .filter((e) => e.isDirectory())
-    .map((e) => e.name);
+  const folderNames = publishedEnigmas
+    .map((e) => e.folderName)
+    .filter((folder) =>
+      fs.existsSync(path.join(enigmasDir, folder))
+    );
 
   cachedResults = folderNames.map((folder, idx) => {
     const folderPath = path.join(enigmasDir, folder);
