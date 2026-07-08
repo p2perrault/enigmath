@@ -2,7 +2,7 @@
 0
 The devil’s chessboard
 Enigmath
-January 18, 2026
+
 computer science
 logic
 graph theory

@@ -2,7 +2,7 @@
 0
 Le chat et le canard
 Enigmath
-21 janvier 2026
+
 géométrie
 optimisation
 théorie des jeux

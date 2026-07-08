@@ -2,6 +2,6 @@
 0
 The elevator
 Enigmath
-March 17, 2026
+
 arithmetic
 number theory

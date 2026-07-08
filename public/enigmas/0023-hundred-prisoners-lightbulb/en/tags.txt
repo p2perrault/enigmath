@@ -2,6 +2,6 @@
 0
 One hundred prisoners and a light bulb
 Enigmath
-February 25, 2026
+
 logic
 computer science

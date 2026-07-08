@@ -2,7 +2,7 @@
 2.2
 Manger un max de pizza
 Enigmath
-12 janvier 2026
+
 optimisation
 théorie des graphes
 théorie des jeux

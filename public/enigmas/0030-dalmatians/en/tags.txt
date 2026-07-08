@@ -2,6 +2,6 @@
 0
 The 101 dalmatians
 Enigmath
-May 19, 2026
+
 arithmetic
 combinatorics

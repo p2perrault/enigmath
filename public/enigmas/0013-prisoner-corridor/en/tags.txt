@@ -2,6 +2,6 @@
 0
 The prisoners' corridor
 Enigmath
-January 19, 2026
+
 computer science
 graph theory

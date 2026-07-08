@@ -198,7 +198,7 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
         title: meta[lang].title ?? "",
         author: meta.author ?? "",
-        date: meta.date ?? "",
+        date: meta[lang].date ?? "",
         difficulty: meta.difficulty,
         computer: meta.computer,
       });
@@ -623,15 +623,16 @@ export async function getStaticProps() {
       difficulty: img.difficulty ?? 0,
       computer: img.computer ?? 0,
       author: img.author ?? null,
-      date: img.date ?? null,
 
       fr: {
         title: img.fr?.title ?? null,
+        date: img.fr?.date ?? null,
         tags: img.fr?.tags ?? [],
       },
 
       en: {
         title: img.en?.title ?? null,
+        date: img.en?.date ?? null,
         tags: img.en?.tags ?? [],
       },
 

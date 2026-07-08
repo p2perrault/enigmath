@@ -1,6 +1,7 @@
 // utils/types.ts
 export interface LangContent {
   title?: string | null;
+  date: string | null;
   tags: string[];
 }
 
@@ -17,7 +18,6 @@ export interface ImageProps {
   computer?: number;
 
   author?: string | null;
-  date?: string | null;
 
   // 🇫🇷 / 🇬🇧 multilingual content
   fr: LangContent;

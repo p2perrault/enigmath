@@ -2,7 +2,7 @@
 0
 The jackpot
 Enigmath
-January 27, 2026
+
 probability
 operations research
 optimization

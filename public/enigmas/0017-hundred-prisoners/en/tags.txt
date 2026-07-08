@@ -2,6 +2,6 @@
 0
 The hundred prisoners
 Enigmath
-January 24, 2026
+
 probability
 combinatorics

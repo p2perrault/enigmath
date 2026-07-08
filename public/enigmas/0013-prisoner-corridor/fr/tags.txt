@@ -2,6 +2,6 @@
 0
 Le couloir des prisonniers
 Enigmath
-19 janvier 2026
+
 informatique
 théorie des graphes

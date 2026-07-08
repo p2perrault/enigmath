@@ -2,5 +2,5 @@
 0
 The tanker truck problem
 Enigmath
-January 15, 2026
+
 optimization

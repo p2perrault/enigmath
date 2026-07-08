@@ -45,10 +45,6 @@ MYSECTION_RE = re.compile(r'(\\mysection\{[^}]*\}\{[^}]*\}\{)([^}]*)(\})')
 
 
 def slugify_folder(name):
-    """Strip a leading run of numeric-hyphen groups (e.g. '0001-' or
-    '2026-01-02-') so folders can be matched regardless of their numbering
-    scheme: '0001-freudenthal' and '2026-01-02-freudenthal' both -> 'freudenthal'.
-    """
     return re.sub(r'^(\d+-)+', '', name)
 
 
@@ -207,25 +203,25 @@ def template(language):
     Path("solution.tex").write_text(
         eval(
             "Path('main.tex').read_text(encoding='utf-8')"
-            ".replace(r'\\input{all.tex}', rf'\\input{{enigmas/2026-01-02-freudenthal/{language}/text.tex}}')"
+            ".replace(r'\\input{all.tex}', rf'\\input{{enigmas/0001-freudenthal/{language}/text.tex}}')"
             + "".join(f".replace({old!r}, {new!r})" for old, new in TRANSLATOR[language].items())
         ),
         encoding="utf-8"
     )
     os.system(f'scp -r ../public/Introduction/{language}/README.md README.md')
 
-    os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/solution.pdf')
-    os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/text.md')
-    os.system(f'rm enigmas/2026-01-02-freudenthal/{language}/tags.txt')
+    os.system(f'rm enigmas/0001-freudenthal/{language}/solution.pdf')
+    os.system(f'rm enigmas/0001-freudenthal/{language}/text.md')
+    os.system(f'rm enigmas/0001-freudenthal/{language}/tags.txt')
 
     to_include = [
         Path("solution.tex"),
-        Path(f"enigmas/2026-01-02-freudenthal/{language}"),
-        Path("enigmas/2026-01-02-freudenthal/1.py"),
-        Path("enigmas/2026-01-02-freudenthal/2a.py"),
-        Path("enigmas/2026-01-02-freudenthal/2b.py"),
-        Path("enigmas/2026-01-02-freudenthal/image.png"),
-        Path("enigmas/2026-01-02-freudenthal/sources.bib"),
+        Path(f"enigmas/0001-freudenthal/{language}"),
+        Path("enigmas/0001-freudenthal/1.py"),
+        Path("enigmas/0001-freudenthal/2a.py"),
+        Path("enigmas/0001-freudenthal/2b.py"),
+        Path("enigmas/0001-freudenthal/image.png"),
+        Path("enigmas/0001-freudenthal/sources.bib"),
         Path("README.md"),
     ]
     with zipfile.ZipFile(template_zip, "w", zipfile.ZIP_DEFLATED) as zipf:
