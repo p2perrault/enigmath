@@ -99,34 +99,44 @@ def apply_published_date(enigma_name, language, date_map):
 
     return content
 
-
-def get_latest_enigma_folder():
-    folders = [
-        f for f in Path("../public/enigmas").iterdir()
-        if f.is_dir()
-    ]
-    folders.sort(key=lambda x: x.name, reverse=True)
-
-    return folders[0] if folders else None
-
-def update_gitignore(latest_folder: Path):
+def update_gitignore_from_json(json_path="published-enigmas.json"):
+    """Rebuild the dynamic public/enigmas/... rules in .gitignore based on
+    published-enigmas.json. An entry with "pdf": false means its solution.pdf
+    is not yet committed and should be ignored."""
     GITIGNORE_PATH = Path("../.gitignore")
 
-    pdf_path = f"public/enigmas/{latest_folder.name}/*/solution.pdf"
+    path = Path(json_path)
+    if not path.exists():
+        print(f"Warning: {json_path} not found, .gitignore will not be updated.")
+        return
+
+    data = json.loads(path.read_text(encoding="utf-8"))
     content = GITIGNORE_PATH.read_text().splitlines()
 
-    # remove previous dynamic entry if it exists
+    # remove previous dynamic entries
     content = [
         line for line in content
         if not line.startswith("public/enigmas/")
     ]
 
-    # add new rule
-    content.append(pdf_path)
+    new_entries = []
+    for entry in data:
+        folder = entry.get("folder", "")
+        has_pdf = entry.get("pdf", False)
+        if not folder or has_pdf:
+            continue
+        new_entries.append(f"public/enigmas/{folder}/*/solution.pdf")
+
+    content.extend(new_entries)
 
     GITIGNORE_PATH.write_text("\n".join(content) + "\n")
 
-    print(f"Added to .gitignore: {pdf_path}")
+    if new_entries:
+        print("Added to .gitignore:")
+        for e in new_entries:
+            print(f"  {e}")
+    else:
+        print("No .gitignore entries needed (all PDFs marked as published).")
 
 def copytree_no_overwrite(src, dst):
     for root, dirs, files in os.walk(src):
@@ -244,8 +254,7 @@ def template(language):
     os.system(f"rm template.zip")
 
 if __name__ == "__main__":
-    last_enigma = get_latest_enigma_folder()
-    update_gitignore(last_enigma)
+    update_gitignore_from_json()
     parser = argparse.ArgumentParser()
     parser.add_argument("-e", "--enigma", nargs="+", help="Run only one enigma (folder name)")
     parser.add_argument("-p", "--push_only", action="store_true")

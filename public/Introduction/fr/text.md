@@ -22,10 +22,10 @@ Les **questions** affichent :
 Si vous utilisez Enigmath dans vos travaux de recherche, merci de citer le projet à l'aide de l'entrée BibTeX suivante :
 
 ```bibtex
-@misc{Enigmath2025,
-  title        = {<NOM DE L'ENIGME>},
-  author       = {Enigmath},
-  year         = {2026},
-  url          = {https://enigmath.vercel.app}
+@misc{Enigmath,
+  title        = {<NOM DE L'ÉNIGME>},
+  author       = {<AUTEUR DE L'ÉNIGME>},
+  date         = {<DATE DE L'ÉNIGME>},
+  url          = {<URL DE L'ÉNIGME, par exemple https://enigmath.vercel.app/#0001-freudenthal>}
 }
 ```

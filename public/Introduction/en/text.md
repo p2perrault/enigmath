@@ -22,9 +22,10 @@ Each **question** displays:
 If you use Enigmath in your research work, please cite the project using the following BibTeX entry:
 
 ```bibtex
-@misc{Enigmath2025,
-  title        = {<PUT THE ENIGMA NAME HERE>},
-  author       = {Enigmath},
-  year         = {2026},
-  url          = {https://enigmath.vercel.app}
+@misc{Enigmath,
+  title        = {<ENIGMA NAME>},
+  author       = {<ENIGMA AUTHOR>},
+  date         = {<ENIGMA DATE>},
+  url          = {<ENIGMA URL, e.g., https://enigmath.vercel.app/#0001-freudenthal>}
 }
+```
