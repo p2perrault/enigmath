@@ -101,14 +101,14 @@ def apply_published_date(enigma_name, language, date_map):
 
 def update_gitignore_from_json(json_path="published-enigmas.json"):
     """Rebuild the dynamic public/enigmas/... rules in .gitignore based on
-    published-enigmas.json. An entry with "pdf": false means its solution.pdf
-    is not yet committed and should be ignored."""
+    published-enigmas.json, and return the list of paths (relative to repo
+    root) that should be untracked from git if they were previously committed."""
     GITIGNORE_PATH = Path("../.gitignore")
 
     path = Path(json_path)
     if not path.exists():
         print(f"Warning: {json_path} not found, .gitignore will not be updated.")
-        return
+        return []
 
     data = json.loads(path.read_text(encoding="utf-8"))
     content = GITIGNORE_PATH.read_text().splitlines()
@@ -137,6 +137,8 @@ def update_gitignore_from_json(json_path="published-enigmas.json"):
             print(f"  {e}")
     else:
         print("No .gitignore entries needed (all PDFs marked as published).")
+
+    return new_entries
 
 def copytree_no_overwrite(src, dst):
     for root, dirs, files in os.walk(src):
@@ -254,7 +256,7 @@ def template(language):
     os.system(f"rm template.zip")
 
 if __name__ == "__main__":
-    update_gitignore_from_json()
+    gitignored_pdfs = update_gitignore_from_json()
     parser = argparse.ArgumentParser()
     parser.add_argument("-e", "--enigma", nargs="+", help="Run only one enigma (folder name)")
     parser.add_argument("-p", "--push_only", action="store_true")
@@ -283,4 +285,16 @@ if __name__ == "__main__":
         os.system(f"rm -r enigmas")
 
     token = Path('token.txt').read_text()
-    os.system(f'git config --global user.name "p2perrault" && git config --global user.email "p2perrault@gmail.com" && cd .. && git init . && git branch -M main && git add . && git commit -m "Initial commit: enigmas processing + tags.txt" && git push --force https://{token}@github.com/p2perrault/enigmath.git')
+    untrack_cmds = " && ".join(
+        f'git rm --cached --ignore-unmatch "{pattern}"' for pattern in gitignored_pdfs
+    )
+    untrack_cmds = f"{untrack_cmds} && " if untrack_cmds else ""
+
+    os.system(
+        f'git config --global user.name "p2perrault" && '
+        f'git config --global user.email "p2perrault@gmail.com" && '
+        f'cd .. && git init . && git branch -M main && '
+        f'{untrack_cmds}'
+        f'git add . && git commit -m "Initial commit: enigmas processing + tags.txt" && '
+        f'git push --force https://{token}@github.com/p2perrault/enigmath.git'
+    )
