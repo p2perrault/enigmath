@@ -185,7 +185,56 @@ class Focus(Animation):
         self.mobject.left_eye.sclera.scale([1,(1 - self.amplitude * self.rate_func(alpha)) / (1 - self.amplitude * self.rate_func(self._prev_alpha)),1])
         self._prev_alpha = alpha
 
-# other utils
+class NumberSequence(Animation):
+    def __init__(self, mobject, start, target_string, run_time=1, **tex_kwargs):
+        self.numbers = self.integer_sequence(
+            start,
+            target_string,
+            mobject,
+            **tex_kwargs
+        )
+        super().__init__(mobject, run_time=run_time)
+
+    def interpolate_mobject(self, alpha):
+        index = min(
+            1 + int(alpha * (len(self.numbers) - 1)),
+            len(self.numbers) - 1
+        )
+        self.mobject.become(self.numbers[index])
+
+    def make_digit_tex(self, number, **tex_kwargs):
+        return Tex(
+            "{{" + "}}{{".join(str(number)) + "}}",
+            **tex_kwargs
+        )
+
+    def integer_sequence(self, start, target_string, current_tex, **tex_kwargs):
+        end = int(target_string)
+        step = 1 if end > start else -1
+
+        # Normalize: don't assume current_tex's internal digit-grouping.
+        # Rebuild it the same way make_digit_tex builds every other frame.
+        normalized_start = self.make_digit_tex(start, **tex_kwargs)
+        normalized_start.move_to(current_tex)
+
+        news = [current_tex.copy()]  # what's actually on screen at alpha=0
+        current = normalized_start   # used only as an alignment reference
+
+        for n in range(start + step, end + step, step):
+            new = self.make_digit_tex(n, **tex_kwargs)
+            shared = min(len(current), len(new))
+            old_tail = list(current)[-shared:] if shared else []
+            new_tail = list(new)[-shared:] if shared else []
+            for old_digit, new_digit in zip(old_tail, new_tail):
+                new_digit.move_to(old_digit)
+            if len(new) > shared:
+                anchor = new[len(new) - shared] if shared else new[-1]
+                for digit in reversed(list(new)[: len(new) - shared]):
+                    digit.next_to(anchor, LEFT, buff=0)
+                    anchor = digit
+            news.append(new)
+            current = new
+        return news
 
 COLORS = {
     'blue' : "#4A90E2",
@@ -200,22 +249,6 @@ COLORS = {
     'blues' : ["#e1ebf3", "#7390a8", "#485b69"],
     'reds' : ["#8E0303", "#AE0A0A"],
 }
-
-def updater(meta=None):
-    meta = dict(meta or {})
-    meta.setdefault("t", 0.0)
-
-    def deco(fn):
-        fn.meta = meta
-
-        def wrapped(mob, dt):
-            fn.meta["t"] += dt
-            return fn(mob, dt, fn.meta["t"])
-
-        wrapped.meta = fn.meta
-        return wrapped
-    
-    return deco
 
 def svg_from_path(path_data):
     svg_content = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
@@ -232,8 +265,3 @@ def svg_from_path(path_data):
     return output
 
 
-    local_t = (t - start) / run_time
-    local_dt = dt / run_time
-    if (0 < local_t < 1):
-        mob.shift([amplitude * (rate_func(local_t) - rate_func(local_t - local_dt)), 0, 0])
-    return run_time

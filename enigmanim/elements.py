@@ -250,7 +250,6 @@ class HeadCaption(Caption):
         self.add_updater(_follow)
         return self
 
-
 class Teacher(Character):
     def __init__(self, stroke_width=6, color=COLORS['purple'], *args, **kwargs):
         super().__init__(stroke_width=stroke_width, color=color, *args, **kwargs)
@@ -284,6 +283,9 @@ class AliceBob(VMobject):
             for i in range(2)
         ]
         self.add(self.alice, self.bob)
+
+
+
 
 
 

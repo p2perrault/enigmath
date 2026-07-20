@@ -20,6 +20,8 @@ Before the game begins, the players may agree on a common strategy. Then, each p
 Find a strategy that guarantees this victory.
 
 \item\indicators{1.9}{0.0} Can we show that, if hats can take $k$ distinct values, there exists a strategy guaranteeing at least $\left\lfloor \frac{n}{k} \right\rfloor$ correct answers? Is this strategy optimal?
+
+\item\indicators{1.9}{0.0} Consider now a variant of the game with $k=2$ (so each hat is labelled by a number in $\{0,1\}$). The $n$ players now stand in a line, one behind another: the first player sees the hats of the other $n-1$ players, the second player sees the hats of the $n-2$ players in front of him (but not the first player's hat, which is behind him), and so on, until the last player, who sees no hats at all. Starting with the first player, each player must announce aloud, one after another, the color that they believe their own hat has (thus, each subsequent player hears all the previous announcements, but not whether they were correct). What strategy can the players adopt to minimize, in the worst case, the number of players who guess incorrectly?
 \end{enumerate}
 
 \subsection*{Solution}
@@ -53,6 +55,58 @@ $
 $
 
 It follows that there exists at least one configuration in which the number of correct answers is at most $\left\lfloor \frac{n}{k} \right\rfloor$. Therefore, no strategy can guarantee strictly more than $\left\lfloor \frac{n}{k} \right\rfloor$ correct answers in the worst case. The previous strategy is thus optimal.
+
+\item ```latex
+Number the players $1, \dots, n$ according to the order in which they answer (player $1$ sees everyone else, whereas player $n$ sees no one), and identify the two possible hat colors with the elements $0$ and $1$ of $\mathbb{Z}/2\mathbb{Z}$. Let $c_i \in \{0,1\}$ denote the color of player $i$'s hat, and let $r_i \in \{0,1\}$ denote the answer announced by player $i$.
+
+The players agree beforehand on the following strategy. Player $1$ observes the hats of players $2, \dots, n$ and computes
+\[
+S=\sum_{i=2}^{n} c_i \pmod 2.
+\]
+He then announces $r_1=S$. His answer is not intended to identify his own hat color, but rather to communicate to the remaining players the parity of the colors he sees.
+
+Each subsequent player $i\ge2$ proceeds as follows. Having heard the answers $r_1,\dots,r_{i-1}$ of the previous players and seeing the hats of players $i+1,\dots,n$, player $i$ computes
+\[
+r_i=S-\sum_{j=2}^{i-1}r_j-\sum_{j=i+1}^{n}c_j\pmod2,
+\]
+and announces this value as the color of his own hat.
+
+We prove by induction on $i\ge2$ that $r_j=c_j$ for every $2\le j\le i$, that is, every player from the second onward answers correctly.
+
+For the base case, player $2$ computes
+\[
+r_2=S-\sum_{j=3}^{n}c_j\pmod2.
+\]
+Since
+\[
+S=c_2+\sum_{j=3}^{n}c_j\pmod2,
+\]
+it follows that
+\[
+c_2=S-\sum_{j=3}^{n}c_j\pmod2=r_2.
+\]
+Hence player $2$ answers correctly.
+
+Now suppose that $r_j=c_j$ for every $2\le j\le i-1$. Then player $i$ computes
+\[
+r_i=S-\sum_{j=2}^{i-1}r_j-\sum_{j=i+1}^{n}c_j\pmod2
+   =S-\sum_{j=2}^{i-1}c_j-\sum_{j=i+1}^{n}c_j\pmod2,
+\]
+using the induction hypothesis. On the other hand,
+\[
+S=\sum_{j=2}^{n}c_j
+  =c_i+\sum_{j=2}^{i-1}c_j+\sum_{j=i+1}^{n}c_j
+  \pmod2,
+\]
+so that $r_i=c_i$. Thus player $i$ also answers correctly, completing the induction.
+
+Finally, this strategy is optimal: no strategy can guarantee zero errors. Indeed, the first player's answer $r_1$ must be a deterministic function $g$ of the hat colors $c_2,\dots,c_n$ that he observes, since he cannot see his own hat and has no other information when making his announcement. Knowing the players' strategy in advance, the devil may first choose the colors $c_2,\dots,c_n$ arbitrarily and then set
+\[
+c_1=1-g(c_2,\dots,c_n),
+\]
+thereby forcing player $1$ to answer incorrectly. Consequently, no strategy can guarantee fewer than one error in the worst case, and the strategy described above is optimal.
+```
+
 \end{enumerate}
 
 \subsection*{Notes and references}

@@ -46,14 +46,166 @@ Le lendemain, il se rend dans le bureau de l'inspecteur Poncelet et s'exclame :
 
 \subsection*{Solution}
 \begin{enumerate}
-    \item ...
+    \item Si l'on suppose que tous les suspects disent la vérité, alors chacun d'entre eux est resté dans le salon pendant un unique intervalle de temps (puisque personne ne se souvient d'un départ suivi d'un retour). Associons donc à chaque suspect $v$ un intervalle $I_v$ représentant la durée de sa présence dans le salon. Deux suspects se sont rencontrés si et seulement si leurs intervalles de présence s'intersectent : le graphe $G$ des rencontres déclarées devrait donc être, sous cette hypothèse, un \emph{graphe d'intervalles}.
+
+     \begin{definition}[Graphe d'intervalles]
+Un graphe $G$ est un \emph{graphe d'intervalles} s'il existe une famille d'intervalles réels
+$(I_v)_{v \in V(G)}$ telle que deux sommets $u,v$ sont adjacents si et seulement si
+$I_u \cap I_v \neq \emptyset$. 
+\end{definition}
+
+Or, d'après le théorème suivant, tout graphe d'intervalles est triangulé et sans triplet astéroïdal. 
+
+\begin{definition}[Graphe triangulé]
+Un graphe est \emph{triangulé} (ou \emph{chordal}) si tout cycle de longueur au moins $4$ possède
+une corde. 
+\end{definition}
+ 
+\begin{definition}[Triplet astéroïdal]
+Un \emph{triplet astéroïdal} dans un graphe $G$ est un ensemble de trois sommets deux à deux
+non adjacents $x,y,z$ tel que, pour toute paire de ces sommets, il existe une chaîne les reliant
+qui n'utilise ni le troisième sommet, ni aucun de ses voisins.
+\end{definition}
+ 
+\begin{theorem}
+Si un graphe $G$ est un graphe d'intervalles, alors il est triangulé et ne contient
+aucun triplet astéroïdal.
+\end{theorem}
+ 
+\begin{proof}
+Supposons que $G$ soit un graphe d'intervalles. Supposons, par l'absurde, que $G$ ne soit pas triangulé. Alors il existe un cycle induit $C=(v_1,\dots,v_k)$, $k\geq 4,$ sans corde. Soient $I_i=[a_i,b_i]$ les intervalles correspondant aux sommets $v_i$. On a $I_i\cap I_{i+1}\neq \emptyset$ (indices pris modulo $k$). Soit $b_j=\min(b_1,\dots,b_k).$
+Comme $I_{j}$ rencontre $I_{{j-1}}$ et $I_{j+1}$, on a
+$a_{j-1} \le b_j \le b_{j-1}$ et $a_{j+1} \le b_j \le b_{j+1},$
+donc $b_j\in I_{{j-1}}\cap I_{j+1}.$
+L'arête $v_{j-1}v_{j+1}$ est donc une corde du cycle $C$, ce qui est contradictoire.
+Supposons, par l'absurde, que $G$ possède un triplet astéroïdal $x,y,z$. Soient $I_x, I_y, I_z$ les intervalles correspondant à ces trois sommets, respectivement. $I_x, I_y, I_z$ sont deux à deux disjoints, et apparaissent donc, quitte à réordonner, dans l'ordre $I_x, I_y, I_z$. Mais alors, tout chemin $C$ de $G$ reliant $x$ à $z$ doit correspondre à une suite d'intervalles $I_x=I_0,\dots,I_{\ell}=I_z$ avec $I_{i}\cap I_{i+1}\neq \emptyset$. Ainsi, $\cup_{i=0}^{\ell} I_i$ est un intervalle, et contient donc $I_y$. On a donc qu'il existe un indice $j\in \{0,\dots,m\}$ tel que $I_j\cap I_y\neq \emptyset.$ Si $I_j=I_y,$ alors $C$ passe par $y$, sinon, $C$ passe par un voisin de $y$.
+Ceci
+contredit la définition d'un triplet astéroïdal. 
+\end{proof}
+
+Il suffit donc à Ilyès de vérifier si le graphe $G$ obtenu à partir des témoignages possède l'une de ces deux propriétés en défaut. Traçons le graphe $G$ à partir des témoignages recueillis.
+    
+\begin{center}
+\begin{tikzpicture}[
+    suspect/.style={circle, draw, fill=blue!10, minimum size=8mm, inner sep=1pt, font=\small},
+    scale=.8
+]
+    % Positions (disposition circulaire)
+    \node[suspect] (A) at (90:2.5)   {A};
+    \node[suspect] (Q) at (45:2)   {Q};
+    \node[suspect] (M) at (0:3)    {M};
+    \node[suspect] (R) at (90:0)  
+    {R};
+    \node[suspect] (L) at (-135:2)  {L};
+    \node[suspect] (C) at (180:6)
+    {C};
+    \node[suspect] (I) at (180:3)  {I};
+    \node[suspect] (V) at (135:2)  {V};
+
+    % Arêtes (union des déclarations, sans doublons)
+    \draw (A) -- (V);
+    \draw (A) -- (Q);
+    \draw (Q) -- (V);
+    \draw (Q) -- (M);
+    \draw (Q) -- (R);
+    \draw (V) -- (I);
+    \draw (V) -- (R);
+    \draw (V) -- (C);
+    \draw (R) -- (M);
+    \draw (R) -- (I);
+    \draw (R) -- (L);
+    \draw (I) -- (L);
+    \draw (L) -- (C);
+\end{tikzpicture}
+\end{center}
+    
+On constate que ce graphe n'est pas triangulé, puisque le cycle $CVIL$ ne possède aucune corde. Par ailleurs, il admet plusieurs triplets astéroïdaux, par exemple le triplet $\{I,A,M\}$ ou le triplet $\{C,A,M\}$. Le menteur correspond donc à un n\oe ud dont la suppression permet d'obtenir un graphe vérifiant les deux propriétés. Le menteur appartient nécessairement à l'ensemble $\{C,V,I,L\}$, car, dans le cas contraire, le cycle induit $CVIL$ subsisterait et le graphe ne serait donc toujours pas triangulé. Par ailleurs, la suppression du sommet $C$ (resp. $L$) ne permet pas d'éliminer le triplet astéroïdal $\{I,A,M\}$. Les seuls suspects restants sont donc les sommets $V$ et $I$. La suppression du sommet $I$ ne permet pas d'éliminer le triplet astéroïdal $\{C,A,M\}$. En conclusion, Vadim est le coupable. On vérifie que sans lui, le graphe est triangulé et ne contient
+aucun triplet astéroïdal.
+    
+\begin{center}
+\begin{tikzpicture}[
+    suspect/.style={circle, draw, fill=blue!10, minimum size=8mm, inner sep=1pt, font=\small},
+    scale=.8
+]
+    % Positions (disposition circulaire)
+    \node[suspect] (A) at (90:2.5)   {A};
+    \node[suspect] (Q) at (45:2)   {Q};
+    \node[suspect] (M) at (0:3)    {M};
+    \node[suspect] (R) at (90:0)  
+    {R};
+    \node[suspect] (L) at (-135:2)  {L};
+    \node[suspect] (C) at (180:6)
+    {C};
+    \node[suspect] (I) at (180:3)  {I};
+
+    % Arêtes (union des déclarations, sans doublons)
+    \draw (A) -- (Q);
+    \draw (Q) -- (M);
+    \draw (Q) -- (R);
+    \draw (R) -- (M);
+    \draw (R) -- (I);
+    \draw (R) -- (L);
+    \draw (I) -- (L);
+    \draw (L) -- (C);
+\end{tikzpicture}
+\end{center}
+    
+    
+    
+\begin{center}
+\begin{tikzpicture}[scale=.5]
+    \def\y#1{9-#1} % ligne verticale par personne
+
+    \draw[->] (0,0) -- (14,0) node[right] {temps};
+
+    % Armand
+    \draw[very thick, red!70!black] (1,\y{2}) -- (4,\y{2});
+    \node[left] at (1,\y{2}) {Armand};
+
+    % Quentin
+    \draw[very thick, red!70!black] (2,\y{3}) -- (6,\y{3});
+    \node[left] at (2,\y{3}) {Quentin};
+
+    % Manon
+    \draw[very thick, blue!70!black] (5,\y{4}) -- (7,\y{4});
+    \node[left] at (5,\y{4}) {Manon};
+
+    % Rebecca
+    \draw[very thick, red!70!black] (5.5,\y{5}) -- (10,\y{5});
+    \node[left] at (5.5,\y{5}) {Rebecca};
+
+    % Isaure
+    \draw[very thick, red!70!black] (8,\y{6}) -- (11,\y{6});
+    \node[left] at (8,\y{6}) {Isaure};
+
+    % Lisa
+    \draw[very thick, blue!70!black] (9.5,\y{7}) -- (12.5,\y{7});
+    \node[left] at (9.5,\y{7}) {Lisa};
+
+    % Coline
+    \draw[very thick, red!70!black] (11.5,\y{8}) -- (13,\y{8});
+    \node[left] at (10.5,\y{8}) {Coline};
+
+    % graduations
+    \foreach \x in {1,2,...,13}
+        \draw (\x,0.1) -- (\x,-0.1);
+\end{tikzpicture}
+\end{center}
+    
+En rouge sont représentés, sur la représentation en intervalles du graphe privé de Vadim, les témoins affirmant avoir vu Vadim. On constate que ni Manon ni Lisa n'ont vu Vadim, et qu'elles ne se sont pas vues non plus. Cela induit deux séparations dans la représentation en intervalles. Par conséquent, la présence de Vadim dans le salon doit nécessairement être répartie sur au moins trois intervalles disjoints. On en déduit que Vadim s'est absenté à deux reprises (au minimum).
+   
 
 \end{enumerate}
 
 
 
 \subsection*{Notes et références}
-...
+La caractérisation utilisée pour résoudre ce problème --- à savoir qu'un graphe est un graphe d'intervalles si et seulement s'il est cordal et ne contient aucun triplet astéroïdal --- est le théorème classique de \cite{lekkerkerker1962}, qui en donne une démonstration complète dans les deux sens (seule la direction «~seulement si~», c'est-à-dire les conditions nécessaires, est démontrée ci-dessus, puisqu'il s'agit de la seule nécessaire ici).
+
+La condition de cordalité, prise isolément, remonte à \cite{dirac1961}, qui fut le premier à étudier les graphes dans lesquels tout cycle de longueur au moins égale à~$4$ possède une corde (``rigid circuit graphs''), dans le cadre de ses travaux sur les graphes parfaits.
+
+D'autres caractérisations des graphes d'intervalles, fondées sur la propriété des uns consécutifs de la matrice d'incidence sommets-cliques, ont été proposées indépendamment par \cite{fulkersongross1965} et par \cite{gilmorehoffman1964}. Bien qu'elles ne soient pas utilisées directement dans la solution présentée ci-dessus, elles fournissent des critères équivalents, purement combinatoires, qu'Ilyès aurait tout aussi bien pu appliquer.
+
 
 
 

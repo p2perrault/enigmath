@@ -1,0 +1,85 @@
+%logique épistémique
+\mysection{Boules noires et blanches}{Enigmath}{20 juillet 2026}
+\begin{center}
+\includegraphics[width=\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Énoncé}
+Un roi souhaite choisir son premier ministre parmi trois candidats,
+notés $C_1$, $C_2$ et $C_3$.
+Pour les départager, il propose un test de logique. Il
+dispose de 5 boules~: 3 boules noires et 2 boules
+blanches. Les trois candidats connaissent le nombre total de boules ainsi que
+leurs couleurs. Le roi pose alors une boule sur la tête de
+chaque candidat, sans qu'aucun d'eux ne puisse voir la couleur de sa
+propre boule. Chaque candidat peut cependant voir la couleur des
+boules posées sur les têtes des deux autres.
+Le roi interroge les trois candidats l'un après l'autre, dans
+l'ordre $C_1$, puis $C_2$, puis $C_3$, en leur demandant de donner
+une réponse à voix haute~: ils doivent annoncer la couleur de la
+boule posée sur leur propre tête, ou répondre
+« Je ne sais pas » s'ils sont incapables de la déterminer
+avec certitude. Si la réponse donnée est correcte, le candidat est
+immédiatement nommé premier ministre.
+
+\medskip
+\textbf{Questions~:}
+\begin{enumerate}
+    \item \indicators{0.9}{0} Quelle est la couleur de la boule du futur premier ministre ?
+    \item \indicators{0.9}{0} Généralisez pour $n$ candidats ($n$ boules noires,
+    $n-1$ boules blanches).
+\end{enumerate}
+
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item  $C_1$ répond et devient premier ministre si et seulement s'il voit deux boules blanches sur les têtes des deux autres candidats~; il possède alors nécessairement une boule noire. Sinon (c'est-à-dire s'il y a au moins une boule noire parmi celles de $C_2$ et $C_3$), $C_1$ répond « Je ne sais pas », et $C_2$ répond à son tour. $C_2$ devient alors premier ministre si et seulement si $C_3$ porte une boule blanche~: en effet, $C_2$ sait désormais qu'il y a au moins une boule noire parmi celles de $C_2$ et $C_3$, donc si $C_3$ a une boule blanche, $C_2$ en déduit avec certitude que sa propre boule est noire. Sinon (c'est-à-dire si $C_3$ porte une boule noire), $C_2$ ne peut pas conclure et répond « Je ne sais pas ». C'est alors au tour de $C_3$, qui a pu observer les réponses de $C_1$ et $C_2$, et qui peut à son tour déduire avec certitude la couleur de sa propre boule, qui est alors noire (sans même avoir besoin de connaître les couleurs des boules de $C_1$ et $C_2$).
+    \item $C_i$ répond et devient premier ministre si et seulement si $C_1,\dots,C_{i-1}$ répondent « Je ne sais pas », et $C_{i+1},\dots, C_n$ portent une boule blanche. Si c'est le cas, $C_i$ en déduit qu'il possède une boule noire, et n'a pas besoin de regarder les boules de $C_1,\dots,C_{i-1}$. Le futur premier ministre est donc le dernier a avoir une boule noire.
+\end{enumerate}
+
+
+
+\subsection*{Notes et références}
+
+Ce problème est une variante « en file » (les joueurs répondent \emph{séquentiellement}, chacun observant les réponses précédentes) d'une famille classique d'énigmes de \emph{connaissance commune}, rendue célèbre notamment par les énigmes des \emph{enfants boueux} (\emph{muddy children}) et des \emph{maris infidèles}, popularisées par Gamow et Stern~\cite{gamow1958puzzle} et étudiées de façon systématique par Fagin, Halpern, Moses et Vardi~\cite{fagin1995reasoning} (voir aussi Littlewood~\cite{littlewood1953miscellany} pour une formulation ancienne). Dans chaque cas, un protagoniste manque d'information \emph{privée} sur lui-même (par exemple, la couleur de sa propre boule) tout en disposant d'une information \emph{publique} complète sur les autres. L'annonce initiale — qu'il existe au moins un cas « défavorable » — semble ne rien ajouter, puisque tout le monde le savait déjà dès lors qu'au moins deux personnes étaient impliquées~; mais elle rend ce fait \emph{connaissance commune} (c'est-à-dire que non seulement tout le monde le sait, mais tout le monde sait que tout le monde le sait, et ainsi de suite à tout ordre), et ce passage d'une connaissance individuelle partagée à une connaissance commune déclenche la récurrence qui aboutit à une conclusion après un nombre fini d'étapes.
+
+\bibliography{\currfiledir../sources.bib}
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

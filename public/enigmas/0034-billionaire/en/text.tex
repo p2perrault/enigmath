@@ -1,81 +1,208 @@
-% graph theory
+%graph theory
 \mysection{The Billionaire}{Enigmath}{}
 \begin{center}
-    \includegraphics[width=\textwidth]{\currfiledir../image.png}
+\includegraphics[width=\textwidth]{\currfiledir../image.png}
 \end{center}
-
 \subsection*{Statement}
-Mr.~Hottelard, a wealthy billionaire, is found dead one evening in the cellar of his mansion. Near his body, investigators discover the remains of a homemade bomb.
+Mr. Hottelard, a wealthy man of independent means, is found dead one evening in the cellar of his mansion. Near his body, the remains of a homemade bomb are discovered.
 
-After several months of investigation, Inspector Poncelet identifies eight suspects: Armand, Quentin, Vadim, Lisa, Rebecca, Manon, Isaure, and Coline.
+After several months of investigation, Inspector Poncelet, in charge of the case, identifies eight suspects: Armand, Quentin, Vadim, Lisa, Rebecca, Manon, Isaure, and Coline.
 
-It is known that exactly one of these suspects is guilty and that they acted alone in constructing the bomb. Each of the eight suspects visited the billionaire on the day of his death, arriving and leaving at different times throughout the day. Since the events took place long ago, none of them remembers their exact arrival or departure time. However, they all claim to have arrived once, spent their entire visit in the living room, and then left.
+It is known that one of these suspects is the culprit and that they acted alone in building the bomb. These eight people came to visit the billionaire on the day of his death, at different times of the day. Since the events go back a long time, none of them remembers exactly what time they arrived or what time they left. All of them state, however, that they arrived at some point, spent their entire visit in the living room, and then left.
 
-Inspector Poncelet knows that one of them must be lying. His consultant, the weapons expert Mr.~Artis, explains that constructing such a bomb would have required several hours of work, so the culprit must have left the living room several times to prepare it.
+Inspector Poncelet knows that one of them lied, because his advisor, a weapons expert, Mr. Artis, states that building such a bomb required several hours of preparation and that the culprit most likely had to leave the room several times.
 
-During the interrogations, the inspector records the following statements:
+During the questioning of the various suspects, Inspector Poncelet collects the following testimonies:
 
 \begin{itemize}
-    \item Armand claims to have met Vadim and Quentin.
-    \item Quentin claims to have met Armand, Vadim, Manon, and Rebecca.
-    \item Vadim claims to have met Armand, Quentin, Isaure, Rebecca, and Coline.
-    \item Rebecca claims to have met Quentin, Manon, Vadim, Isaure, and Lisa.
-    \item Isaure claims to have met Vadim, Rebecca, and Lisa.
-    \item Manon claims to have met Quentin and Rebecca.
-    \item Lisa claims to have met Isaure, Coline, and Rebecca.
-    \item Coline claims to have met Lisa and Vadim.
+    \item Armand states he saw Vadim and Quentin.
+    \item Quentin states he saw Armand, Vadim, Manon, and Rebecca.
+    \item Vadim states he saw Armand, Quentin, Isaure, Rebecca, and Coline.
+    \item Rebecca states she saw Quentin, Manon, Vadim, Isaure, and Lisa.
+    \item Isaure states she saw Vadim, Rebecca, and Lisa.
+    \item Manon states she saw Quentin and Rebecca.
+    \item Lisa states she saw Isaure, Coline, and Rebecca.
+    \item Coline states she saw Lisa and Vadim.
 \end{itemize}
 
-Furthermore, every suspect insists that they do not remember seeing anyone leave the living room and later return.
+Each person also states that they do not recall seeing anyone leave the living room and then return some time later.
 
-Convinced that all the testimonies are mutually consistent, Inspector Poncelet closes the case.
+Inspector Poncelet concludes that the testimonies are consistent and closes the case.
 
-Later that day, his intern, Ilyès, who is passionate about mathematics, finds the sheet containing the suspects' statements on the inspector's desk. Believing the mystery may yet be solved, he takes out a sheet of paper and a pencil and begins to think.
+That same day, his intern, a certain Ilyès, who has a passion for mathematics, finds the sheet containing the suspects' testimonies on the inspector's desk. He tells himself that all may not be lost, takes out a sheet of paper and a pencil, and starts thinking.
 
-The next morning, he bursts into Inspector Poncelet's office and exclaims:
+The next day, he goes to Inspector Poncelet's office and exclaims:
 
-\emph{"I know who murdered Mr.~Hottelard! I even know the minimum number of times they must have left the living room to prepare the bomb."}
+\emph{"I've found who murdered Mr. Hottelard! I even know the minimum number of times he must have left the room to build the bomb."}
 
 
 \medskip
 \textbf{Questions}:
 \begin{enumerate}
-    \item \indicators{1.9}{0} Explain how Ilyès reached this conclusion. Who is the culprit? What is the minimum number of times the culprit must have left the living room to prepare the bomb?
+    \item \indicators{1.9}{0} How did Ilyès reach this conclusion? Who is the culprit? At minimum, how many times did they have to leave the living room to build the bomb?
 \end{enumerate}
+
 
 \subsection*{Solution}
 \begin{enumerate}
-    \item We .
+    \item If we assume that all suspects are telling the truth, then each of them stayed in the living room for a single, unique time interval (since no one recalls a departure followed by a return). Let us therefore associate to each suspect $v$ an interval $I_v$ representing the length of time they spent in the living room. Two suspects met if and only if their presence intervals intersect: the graph $G$ of declared encounters should therefore, under this hypothesis, be an \emph{interval graph}.
+
+     \begin{definition}[Interval graph]
+A graph $G$ is an \emph{interval graph} if there exists a family of real
+intervals $(I_v)_{v \in V(G)}$ such that two vertices $u,v$ are adjacent if and only if
+$I_u \cap I_v \neq \emptyset$.
+\end{definition}
+
+Now, according to the following theorem, every interval graph is chordal and has no asteroidal triple.
+
+\begin{definition}[Chordal graph]
+A graph is \emph{chordal} (or \emph{triangulated}) if every cycle of length at least $4$ has
+a chord.
+\end{definition}
+
+\begin{definition}[Asteroidal triple]
+An \emph{asteroidal triple} in a graph $G$ is a set of three pairwise
+non-adjacent vertices $x,y,z$ such that, for every pair of these vertices, there exists a path
+connecting them that uses neither the third vertex nor any of its neighbors.
+\end{definition}
+
+\begin{theorem}
+If a graph $G$ is an interval graph, then it is chordal and contains
+no asteroidal triple.
+\end{theorem}
+
+\begin{proof}
+Suppose $G$ is an interval graph. Suppose, for contradiction, that $G$ is not chordal. Then there exists an induced cycle $C=(v_1,\dots,v_k)$, $k\geq 4,$ with no chord. Let $I_i=[a_i,b_i]$ be the intervals corresponding to the vertices $v_i$. We have $I_i\cap I_{i+1}\neq \emptyset$ (indices taken modulo $k$). Let $b_j=\min(b_1,\dots,b_k).$
+Since $I_{j}$ meets $I_{{j-1}}$ and $I_{j+1}$, we have
+$a_{j-1} \le b_j \le b_{j-1}$ and $a_{j+1} \le b_j \le b_{j+1},$
+so $b_j\in I_{{j-1}}\cap I_{j+1}.$
+The edge $v_{j-1}v_{j+1}$ is therefore a chord of the cycle $C$, which is a contradiction.
+Suppose, for contradiction, that $G$ has an asteroidal triple $x,y,z$. Let $I_x, I_y, I_z$ be the intervals corresponding to these three vertices, respectively. $I_x, I_y, I_z$ are pairwise disjoint, and therefore appear, up to reordering, in the order $I_x, I_y, I_z$. But then, any path $C$ in $G$ connecting $x$ to $z$ must correspond to a sequence of intervals $I_x=I_0,\dots,I_{\ell}=I_z$ with $I_{i}\cap I_{i+1}\neq \emptyset$. Thus, $\cup_{i=0}^{\ell} I_i$ is an interval, and therefore contains $I_y$. So there exists an index $j\in \{0,\dots,m\}$ such that $I_j\cap I_y\neq \emptyset.$ If $I_j=I_y,$ then $C$ passes through $y$; otherwise, $C$ passes through a neighbor of $y$.
+This
+contradicts the definition of an asteroidal triple.
+\end{proof}
+
+Ilyès therefore only needs to check whether the graph $G$ obtained from the testimonies fails to satisfy one of these two properties. Let us draw the graph $G$ from the testimonies collected.
+
+\begin{center}
+\begin{tikzpicture}[
+    suspect/.style={circle, draw, fill=blue!10, minimum size=8mm, inner sep=1pt, font=\small},
+    scale=.8
+]
+    % Positions (circular layout)
+    \node[suspect] (A) at (90:2.5)   {A};
+    \node[suspect] (Q) at (45:2)   {Q};
+    \node[suspect] (M) at (0:3)    {M};
+    \node[suspect] (R) at (90:0)  
+    {R};
+    \node[suspect] (L) at (-135:2)  {L};
+    \node[suspect] (C) at (180:6)
+    {C};
+    \node[suspect] (I) at (180:3)  {I};
+    \node[suspect] (V) at (135:2)  {V};
+
+    % Edges (union of testimonies, no duplicates)
+    \draw (A) -- (V);
+    \draw (A) -- (Q);
+    \draw (Q) -- (V);
+    \draw (Q) -- (M);
+    \draw (Q) -- (R);
+    \draw (V) -- (I);
+    \draw (V) -- (R);
+    \draw (V) -- (C);
+    \draw (R) -- (M);
+    \draw (R) -- (I);
+    \draw (R) -- (L);
+    \draw (I) -- (L);
+    \draw (L) -- (C);
+\end{tikzpicture}
+\end{center}
+
+We observe that this graph is not chordal, since the cycle $CVIL$ has no chord. Moreover, it has several asteroidal triples, for example the triple $\{I,A,M\}$ or the triple $\{C,A,M\}$. The liar must therefore be a vertex whose removal yields a graph satisfying both properties. The liar necessarily belongs to the set $\{C,V,I,L\}$, since otherwise the induced cycle $CVIL$ would remain and the graph would still not be chordal. Moreover, removing vertex $C$ (resp. $L$) does not eliminate the asteroidal triple $\{I,A,M\}$. The only remaining suspects are therefore vertices $V$ and $I$. Removing vertex $I$ does not eliminate the asteroidal triple $\{C,A,M\}$. In conclusion, Vadim is the culprit. We verify that without him, the graph is chordal and contains
+no asteroidal triple.
+
+\begin{center}
+\begin{tikzpicture}[
+    suspect/.style={circle, draw, fill=blue!10, minimum size=8mm, inner sep=1pt, font=\small},
+    scale=.8
+]
+    % Positions (circular layout)
+    \node[suspect] (A) at (90:2.5)   {A};
+    \node[suspect] (Q) at (45:2)   {Q};
+    \node[suspect] (M) at (0:3)    {M};
+    \node[suspect] (R) at (90:0)  
+    {R};
+    \node[suspect] (L) at (-135:2)  {L};
+    \node[suspect] (C) at (180:6)
+    {C};
+    \node[suspect] (I) at (180:3)  {I};
+
+    % Edges (union of testimonies, no duplicates)
+    \draw (A) -- (Q);
+    \draw (Q) -- (M);
+    \draw (Q) -- (R);
+    \draw (R) -- (M);
+    \draw (R) -- (I);
+    \draw (R) -- (L);
+    \draw (I) -- (L);
+    \draw (L) -- (C);
+\end{tikzpicture}
+\end{center}
+
+
+
+\begin{center}
+\begin{tikzpicture}[scale=.5]
+    \def\y#1{9-#1} % vertical line per person
+
+    \draw[->] (0,0) -- (14,0) node[right] {time};
+
+    % Armand
+    \draw[very thick, red!70!black] (1,\y{2}) -- (4,\y{2});
+    \node[left] at (1,\y{2}) {Armand};
+
+    % Quentin
+    \draw[very thick, red!70!black] (2,\y{3}) -- (6,\y{3});
+    \node[left] at (2,\y{3}) {Quentin};
+
+    % Manon
+    \draw[very thick, blue!70!black] (5,\y{4}) -- (7,\y{4});
+    \node[left] at (5,\y{4}) {Manon};
+
+    % Rebecca
+    \draw[very thick, red!70!black] (5.5,\y{5}) -- (10,\y{5});
+    \node[left] at (5.5,\y{5}) {Rebecca};
+
+    % Isaure
+    \draw[very thick, red!70!black] (8,\y{6}) -- (11,\y{6});
+    \node[left] at (8,\y{6}) {Isaure};
+
+    % Lisa
+    \draw[very thick, blue!70!black] (9.5,\y{7}) -- (12.5,\y{7});
+    \node[left] at (9.5,\y{7}) {Lisa};
+
+    % Coline
+    \draw[very thick, red!70!black] (11.5,\y{8}) -- (13,\y{8});
+    \node[left] at (10.5,\y{8}) {Coline};
+
+    % tick marks
+    \foreach \x in {1,2,...,13}
+        \draw (\x,0.1) -- (\x,-0.1);
+\end{tikzpicture}
+\end{center}
+
+Shown in red, on the interval representation of the graph without Vadim, are the witnesses who state they saw Vadim. We observe that neither Manon nor Lisa saw Vadim, and that they did not see each other either. This creates two separations in the interval representation. Consequently, Vadim's presence in the living room must necessarily be split across at least three disjoint intervals. We conclude that Vadim left the room twice (at minimum).
+
 \end{enumerate}
 
+
+
 \subsection*{Notes and references}
-...
+The characterization used to solve this problem --- that a graph is an interval graph if and only if it is chordal and contains no asteroidal triple --- is the classical theorem of \cite{lekkerkerker1962}, which gives the full proof of both directions (only the ``only if'' direction, i.e. the necessary conditions, is proved above, since it is the only one needed here).
+ 
+The chordality condition on its own traces back to \cite{dirac1961}, who first studied graphs in which every cycle of length at least $4$ has a chord (``rigid circuit graphs'') in connection with perfect graphs.
+ 
+Alternative characterizations of interval graphs, via consecutive-ones properties of the vertex-clique incidence matrix, were given independently by \cite{fulkersongross1965} and by \cite{gilmorehoffman1964}; these are not used directly in the solution above but provide equivalent, purely combinatorial tests that Ilyès could equally well have applied.
 
 \bibliography{\currfiledir../sources.bib}
 \newpage
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,0 +1,47 @@
+%epistemic logic
+\mysection{Black and white balls}{Enigmath}{July 20, 2026}
+\begin{center}
+\includegraphics[width=\textwidth]{\currfiledir../image.png}
+\end{center}
+\subsection*{Statement}
+A king wishes to choose his prime minister among three candidates,
+denoted $C_1$, $C_2$ and $C_3$.
+
+To decide between them, he proposes a logic test. He
+has 5 balls: 3 black balls and 2 white balls. The
+three candidates know the total number of balls as well as
+their colors. The king then places a ball on the head of
+each candidate, without any of them being able to see the color of their
+own ball. Each candidate can however see the color of the
+balls placed on the heads of the other two.
+
+The king questions the three candidates one by one, in
+the order $C_1$, then $C_2$, then $C_3$, asking them to give
+an answer out loud: they must announce the color of the
+ball on their own head, or answer
+"I don't know" if they are unable to determine it
+with certainty. If the answer given is correct, the candidate is
+immediately appointed prime minister.
+
+\medskip
+\textbf{Questions:}
+\begin{enumerate}
+    \item \indicators{0.9}{0} What color is the ball of the future prime minister?
+    \item \indicators{0.9}{0} Generalize for $n$ candidates ($n$ black balls,
+    $n-1$ white balls).
+\end{enumerate}
+
+
+\subsection*{Solution}
+\begin{enumerate}
+    \item $C_1$ answers and becomes prime minister if and only if he sees two white balls on the heads of the other two candidates; he then necessarily has a black ball. Otherwise (that is, if there is at least one black ball among those of $C_2$ and $C_3$), $C_1$ answers "I don't know", and $C_2$ answers in turn. $C_2$ then becomes prime minister if and only if $C_3$ wears a white ball: indeed, $C_2$ now knows that there is at least one black ball among those of $C_2$ and $C_3$, so if $C_3$ has a white ball, $C_2$ deduces with certainty that his own ball is black. Otherwise (that is, if $C_3$ wears a black ball), $C_2$ cannot conclude and answers "I don't know". It is then $C_3$'s turn, who has been able to observe the answers of $C_1$ and $C_2$, and who can in turn deduce with certainty the color of his own ball, which is then black (without even needing to know the colors of the balls of $C_2$ and $C_3$).
+    \item $C_i$ answers and becomes prime minister if and only if $C_1,\dots,C_{i-1}$ answer "I don't know", and $C_{i+1},\dots, C_n$ have a white ball. If this is the case, $C_i$ deduces that he has a black ball, and does not need to look at the balls of $C_1,\dots,C_{i-1}$. Therefore, the future prime minister is the last candidate having a black ball.
+\end{enumerate}
+
+
+
+\subsection*{Notes and references}
+This problem is a "queue" variant (players answer \emph{sequentially}, each observing prior answers) of a classic family of \emph{common knowledge} puzzles, best known through the \emph{muddy children} and \emph{unfaithful husbands} puzzles popularized by Gamow and Stern~\cite{gamow1958puzzle} and studied systematically by Fagin, Halpern, Moses and Vardi~\cite{fagin1995reasoning} (see also Littlewood~\cite{littlewood1953miscellany} for an early formulation). In each case, a protagonist lacks \emph{private} information about himself (e.g., his own ball's color) while having full \emph{public} information about the others. The initial announcement — that at least one "unfavorable" case exists — seems to add nothing, since everyone already knew it once at least two people were involved; but it makes the fact \emph{common knowledge} (i.e., not only does everyone know it, but everyone knows that everyone knows it, and so on to any order), and this shift from shared individual knowledge to common knowledge triggers the recursion that yields a conclusion after finitely many steps. 
+
+\bibliography{\currfiledir../sources.bib}
+\newpage

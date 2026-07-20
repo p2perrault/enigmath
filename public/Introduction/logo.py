@@ -5,64 +5,40 @@ STROKE_WIDTH = 10
 
 
 class LogoIntro(Scene):
-    """Playful camera intro: the logo is already there, the camera discovers it
-    through a bouncy swoop — far away & tilted → overshoots → settles.
-    """
-
     def construct(self):
-        # ── Background + logo sitting quietly in place ───────────────────────
         bg = Rectangle(
-            width=32, height=18,
-            fill_color=COLORS["darkcream"],
+            width=150, height=80,
+            fill_color=WHITE,
             fill_opacity=1,
             stroke_width=0,
         )
         self.add(bg)
+        self.camera.frame.reorient(0.0, 0.0, 0.0, (0, 0.0, 0.0), 30.0)
+        logo = ImageMobject(os.path.join(os.path.dirname(__file__), "logo.png"))
+        self.add(logo.set_opacity(0))
+        self.play(logo.animate.set_opacity(1), self.camera.frame.animate.reorient(0.0, 0.0, 0.0, (0, 0.0, 0.0), 8.0), run_time=.4, rate_func=lambda t: 1-running_start(1-t))
+        self.play(logo.animate.move_to((1,1,0)), run_time=.4, rate_func=lambda t: wiggle(t, 4))
+        self.play(logo.animate.move_to((-1,1,0)), run_time=.4, rate_func=lambda t: wiggle(t, 4))
+        self.wait(.1)
+        self.play(self.camera.frame.animate.reorient(0.0, 0.0, 0.0, (0, 0.0, 0.0), 0.03), run_time=.5, rate_func=running_start)
+        self.wait(1)
+        
+class LogoIntro_slow(Scene):
+    def construct(self):
+        bg = Rectangle(
+            width=150, height=80,
+            fill_color=WHITE,
+            fill_opacity=1,
+            stroke_width=0,
+        )
+        self.add(bg)
+        self.camera.frame.reorient(0.0, 0.0, 0.0, (0, 0.0, 0.0), 30.0)
+        logo = ImageMobject(os.path.join(os.path.dirname(__file__), "logo.png"))
+        self.add(logo.set_opacity(0))
+        self.play(logo.animate.set_opacity(1), self.camera.frame.animate.reorient(0.0, 0.0, 0.0, (0, 0.0, 0.0), 8.0), run_time=.4*1.5, rate_func=lambda t: 1-running_start(1-t))
+        self.play(logo.animate.move_to((1,1,0)), run_time=.4*1.5, rate_func=lambda t: wiggle(t, 4))
+        self.play(logo.animate.move_to((-1,1,0)), run_time=.4*1.5, rate_func=lambda t: wiggle(t, 4))
+        self.wait(.1*1.5)
+        self.play(self.camera.frame.animate.reorient(0.0, 0.0, 0.0, (0, 0.0, 0.0), 0.03), run_time=.5*1.5, rate_func=running_start)
+        self.wait(1*1.5)
 
-        logo_path = os.path.join(os.path.dirname(__file__), "logo.svg")
-        logo = SVGMobject(logo_path)
-        logo.set_fill(BLACK, opacity=1)
-        logo.set_stroke(BLACK, width=0)
-        w = logo.get_width()
-        logo.scale(5.5 / w if (w and w > 0) else 0.018)
-        logo.move_to(ORIGIN + 0.4 * UP)
-        self.add(logo)
-        brand = Tex(
-            r"\textbf{enigmath}",
-            color=BLACK,
-            fill_color=BLACK,
-            font_size=72,
-        ).next_to(logo, DOWN, buff=0.35)
-        self.add(brand)
-        self.camera.frame.set_focal_distance(20)
-        self.camera.frame.reorient(0.0, 0.0, 25.0, (5.0, -3.0, 0.0), 22.0)
-        self.play(
-            self.camera.frame.animate
-                .reorient(0.0, 0.0, -18.0, (-2.5, 2.2, 0.0), 11.0)
-                .build()
-                .set_run_time(1.1),
-            rate_func=rush_into,
-        )
-        self.play(
-            self.camera.frame.animate
-                .reorient(0.0, 0.0, 8.0, (0.6, 0.6, 0.0), 8.8)
-                .build()
-                .set_run_time(0.55),
-            rate_func=rush_from,
-        )
-        self.play(
-            self.camera.frame.animate
-                .reorient(0.0, 0.0, 0.0, (0.0, 0.4, 0.0), 8.0)
-                .build()
-                .set_run_time(0.35),
-            rate_func=there_and_back_with_pause,
-        )
-        brand.set_opacity(0)
-        self.play(
-            FadeIn(brand, shift=0.1 * UP, run_time=0.4, rate_func=smooth),
-        )
-        self.wait(1.0)
-        self.play(
-            FadeOut(VGroup(logo, brand), run_time=0.5, rate_func=smooth),
-        )
-        self.wait(0.1)
