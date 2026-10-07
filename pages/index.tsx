@@ -398,13 +398,17 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     (diffRange === null || inRange(q.difficulty, diffRange)) &&
     (compRange === null || inRange(q.computer, compRange));
 
-  // Lines (1-based) of text.md whose question is in range → highlighted in the overlay.
-  const highlightedLines = new Set<number>();
+  // For each question line (1-based) of text.md: true if in range (highlighted),
+  // false if out of range (greyed out). Empty when no filter is active.
+  const questionLines = new Map<number, boolean>();
   if (activeEnigma && filtersActive) {
     activeEnigma.text.split(/\r?\n/).forEach((line, i) => {
       const m = line.match(QUESTION_SCORES_LINE);
-      if (m && questionMatches({ difficulty: Number(m[1]), computer: Number(m[2]) })) {
-        highlightedLines.add(i + 1);
+      if (m) {
+        questionLines.set(
+          i + 1,
+          questionMatches({ difficulty: Number(m[1]), computer: Number(m[2]) })
+        );
       }
     });
   }
@@ -743,14 +747,17 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                   ol: ({ node, ...props }) => <ol className="list-decimal ml-6 space-y-3" {...props} />,
                   li: ({ node, ...props }) => {
                     const line = node?.position?.start.line;
-                    const highlighted = line !== undefined && highlightedLines.has(line);
+                    const inRangeQuestion = line !== undefined ? questionLines.get(line) : undefined;
+                    // Highlight uses a box-shadow (no padding/border) so the text never shifts.
+                    const stateClass =
+                      inRangeQuestion === true
+                        ? "bg-yellow-100 rounded shadow-[0_0_0_6px_#fef9c3]"
+                        : inRangeQuestion === false
+                        ? "opacity-40 grayscale"
+                        : "";
                     return (
                       <li
-                        className={`leading-relaxed ${
-                          highlighted
-                            ? "bg-yellow-100 ring-4 ring-yellow-100 rounded border-l-4 border-yellow-400 pl-2"
-                            : ""
-                        }`}
+                        className={`leading-relaxed transition-opacity ${stateClass}`}
                         {...props}
                       />
                     );
