@@ -54,6 +54,33 @@ class BobScene(InteractiveScene):
         self._bob_t[id(mob)] = t
         return anims
 
+    def set_audio(self, path):
+        self.audio = AudioSync(path)
+        self.add_sound(path)
+
+    def on_mouse_motion(self, point, d_point):
+        assert self.window is not None
+        self.mouse_point.move_to(point)
+
+        event_data = {"point": point, "d_point": d_point}
+        propagate_event = EVENT_DISPATCHER.dispatch(EventType.MouseMotionEvent, **event_data)
+        if propagate_event is not None and propagate_event is False:
+            return
+
+        frame = self.camera.frame
+
+        if self.window.is_key_pressed(ord(manim_config.key_bindings.pan_3d)):
+            ff_d_point = frame.to_fixed_frame_point(d_point, relative=True)
+            ff_d_point *= self.pan_sensitivity
+            frame.increment_theta(-ff_d_point[0])
+            frame.increment_phi(ff_d_point[1])
+        elif self.window.is_key_pressed(ord("f")):
+            ff_d_point = frame.to_fixed_frame_point(d_point, relative=True)
+            ff_d_point *= self.pan_sensitivity
+            frame.increment_gamma(ff_d_point[0])
+        else:
+            pass  # left-drag still handles panning via on_mouse_drag
+
 class Together(Animation):
     def __init__(self, *animations, **kwargs):
         mob = animations[0].mobject
@@ -264,4 +291,27 @@ def svg_from_path(path_data):
 
     return output
 
+# audio_sync.py
+import subprocess
+
+class AudioSync:
+    def __init__(self, path):
+        self.path = path
+        self.proc = None
+
+    def play_from(self, t: float):
+        self.stop()
+        t = max(t, 0)
+        self.proc = subprocess.Popen(
+            [
+                "ffplay", "-ss", str(t),
+                "-nodisp", "-autoexit", "-loglevel", "quiet",
+                self.path,
+            ]
+        )
+
+    def stop(self):
+        if self.proc and self.proc.poll() is None:
+            self.proc.terminate()
+            self.proc = None
 

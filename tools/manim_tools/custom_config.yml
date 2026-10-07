@@ -9,4 +9,18 @@ camera:
   resolution: (3840, 2160)
   fps: 60
 
+key_bindings:
+  pan_3d: 'd'
+  cursor: 'k'
+  pan: 'f'
+  reset: 'r'
+  quit: 'q'  # Together with command
+  select: 's'
+  unselect: 'u'
+  grab: 'g'
+  x_grab: 'h'
+  y_grab: 'v'
+  resize: 't'
+  color: 'c'
+  information: 'i'
 
