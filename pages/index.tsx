@@ -4,7 +4,7 @@ import Head from "next/head";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import getBase64ImageUrl from "../utils/generateBlurPlaceholder";
-import type { ImageProps } from "../utils/types";
+import type { ImageProps, QuestionScore } from "../utils/types";
 import { useLastViewedPhoto } from "../utils/useLastViewedPhoto";
 import getResults from "../utils/cachedImages";
 import ReactMarkdown from "react-markdown";
@@ -22,6 +22,12 @@ interface EnigmaData {
 }
 
 type Range = [number, number];
+
+// Matches a question line of text.md such as:
+//   1. 🌶️${}^{\color{red}1.8}$💻${}^{\color{blue}2.7}$ Quels sont ces deux nombres ?
+// and captures difficulty (1.8) and computer (2.7).
+const QUESTION_SCORES_LINE =
+  /^\s*\d+\.\s*\u{1F336}️?\s*\$\{\}\^\{\\color\{red\}\s*(\d+(?:\.\d+)?)\s*\}\$\s*\u{1F4BB}\s*\$\{\}\^\{\\color\{blue\}\s*(\d+(?:\.\d+)?)\s*\}\$/u;
 
 const SCORE_BOUNDS: Range = [0, 5];
 const STEP = 0.1;
@@ -387,16 +393,25 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     setCompRange(null);
   };
 
+  // A question matches when it satisfies every active range.
+  const questionMatches = (q: QuestionScore) =>
+    (diffRange === null || inRange(q.difficulty, diffRange)) &&
+    (compRange === null || inRange(q.computer, compRange));
+
+  // Lines (1-based) of text.md whose question is in range → highlighted in the overlay.
+  const highlightedLines = new Set<number>();
+  if (activeEnigma && filtersActive) {
+    activeEnigma.text.split(/\r?\n/).forEach((line, i) => {
+      const m = line.match(QUESTION_SCORES_LINE);
+      if (m && questionMatches({ difficulty: Number(m[1]), computer: Number(m[2]) })) {
+        highlightedLines.add(i + 1);
+      }
+    });
+  }
+
   const filteredImages = images.filter((img) => {
-    // ---- difficulty / computer range: a single question must satisfy every active range ----
-    if (filtersActive) {
-      const scoreMatch = (img.questions ?? []).some(
-        (q) =>
-          (diffRange === null || inRange(q.difficulty, diffRange)) &&
-          (compRange === null || inRange(q.computer, compRange))
-      );
-      if (!scoreMatch) return false;
-    }
+    // ---- difficulty / computer range: at least one question must match ----
+    if (filtersActive && !(img.questions ?? []).some(questionMatches)) return false;
 
     // ---- text search ----
     if (!normalizedQuery) return true;
@@ -726,7 +741,20 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                 rehypePlugins={[rehypeKatex]}
                 components={{
                   ol: ({ node, ...props }) => <ol className="list-decimal ml-6 space-y-3" {...props} />,
-                  li: ({ node, ...props }) => <li className="leading-relaxed" {...props} />,
+                  li: ({ node, ...props }) => {
+                    const line = node?.position?.start.line;
+                    const highlighted = line !== undefined && highlightedLines.has(line);
+                    return (
+                      <li
+                        className={`leading-relaxed ${
+                          highlighted
+                            ? "bg-yellow-100 ring-4 ring-yellow-100 rounded border-l-4 border-yellow-400 pl-2"
+                            : ""
+                        }`}
+                        {...props}
+                      />
+                    );
+                  },
                   p: ({ node, ...props }) => <p className="mb-3" {...props} />,
                 }}
               >
