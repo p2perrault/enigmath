@@ -5,13 +5,6 @@ export interface LangContent {
   tags: string[];
 }
 
-// Rating of a single question of an enigma
-export interface QuestionMeta {
-  number: number;            // 1-based, in order of appearance in text.md
-  difficulty: number | null; // null = not rated
-  computer: number | null;   // null = not rated
-}
-
 export interface ImageProps {
   id: number;
   src: string;
@@ -21,10 +14,10 @@ export interface ImageProps {
   blurDataUrl?: string;
   folderName?: string;
 
-  author?: string | null;
+  difficulty?: number;
+  computer?: number;
 
-  // Per-question ratings (used by the difficulty / computer range filters)
-  questions: QuestionMeta[];
+  author?: string | null;
 
   // 🇫🇷 / 🇬🇧 multilingual content
   fr: LangContent;
