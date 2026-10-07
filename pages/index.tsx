@@ -748,13 +748,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
                   li: ({ node, ...props }) => {
                     const line = node?.position?.start.line;
                     const inRangeQuestion = line !== undefined ? questionLines.get(line) : undefined;
-                    // Highlight uses a box-shadow (no padding/border) so the text never shifts.
-                    const stateClass =
-                      inRangeQuestion === true
-                        ? "bg-yellow-100 rounded shadow-[0_0_0_6px_#fef9c3]"
-                        : inRangeQuestion === false
-                        ? "opacity-40 grayscale"
-                        : "";
+                    // Out-of-range questions are greyed out; in-range ones are left untouched.
+                    const stateClass = inRangeQuestion === false ? "opacity-40 grayscale" : "";
                     return (
                       <li
                         className={`leading-relaxed transition-opacity ${stateClass}`}
