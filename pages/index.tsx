@@ -24,16 +24,17 @@ interface EnigmaData {
 type Range = [number, number];
 
 // Classes applied to the questions matching the active filters (in the overlay)
-const HIGHLIGHT_CLASSES = [
-  "bg-yellow-100",
-  "rounded",
-  "ring-2",
-  "ring-yellow-300",
-  "px-2",
-  "-mx-2",
-];
+const HIGHLIGHT_CLASSES =
+  "bg-yellow-100 rounded ring-2 ring-yellow-300 px-2 -mx-2";
 
-// Min/max of a per-question value across every enigma (used as slider bounds)
+// Tolerance for float comparisons between slider values and question scores
+const EPS = 1e-6;
+
+const fmt = (n: number) =>
+  Math.abs(n * 10 - Math.round(n * 10)) < 1e-6 ? n.toFixed(1) : n.toFixed(2);
+
+// Exact min/max of a per-question value across every enigma (slider bounds).
+// [0, 0] when no question has a value for this score.
 const getBounds = (
   images: ImageProps[],
   key: "difficulty" | "computer"
@@ -43,11 +44,24 @@ const getBounds = (
     .map((q) => q[key])
     .filter((v): v is number => typeof v === "number");
 
-  if (values.length === 0) return [0, 10];
+  if (values.length === 0) return [0, 0];
+  return [Math.min(...values), Math.max(...values)];
+};
 
-  const lo = Math.floor(Math.min(...values));
-  const hi = Math.ceil(Math.max(...values));
-  return [lo, hi === lo ? lo + 1 : hi];
+// rehype plugin: number the items of the top-level ordered lists (1, 2, 3...)
+// as `data-question`, so questions can be matched with `questions[].number`
+// declaratively (no DOM manipulation that React could wipe on re-render).
+const rehypeNumberQuestions = () => (tree: any) => {
+  let n = 0;
+  for (const child of tree.children ?? []) {
+    if (child.type === "element" && child.tagName === "ol") {
+      for (const li of child.children ?? []) {
+        if (li.type === "element" && li.tagName === "li") {
+          li.properties = { ...(li.properties ?? {}), dataQuestion: ++n };
+        }
+      }
+    }
+  }
 };
 
 // ---------------- Dual-thumb range slider ----------------
@@ -68,12 +82,21 @@ const RangeFilter = ({
 }) => {
   const [min, max] = bounds;
   const [lo, hi] = value;
-  const pct = (v: number) => (max === min ? 0 : ((v - min) / (max - min)) * 100);
+  const noData = max - min < EPS;
+  const active = lo > min + EPS || hi < max - EPS;
+  const pct = (v: number) => (noData ? 0 : ((v - min) / (max - min)) * 100);
+
+  // Round to 0.1, but let the thumbs reach the exact data bounds
+  const snap = (v: number) =>
+    v <= min + 0.05 ? min : v >= max - 0.05 ? max : Math.round(v * 10) / 10;
 
   return (
     <div className="flex items-center gap-2 text-sm" title={title}>
       <span>{icon}</span>
-      <span className="w-8 text-right tabular-nums">{lo.toFixed(1)}</span>
+      {/* Actual lowest score found in the data */}
+      <span className="w-9 text-right tabular-nums text-gray-500" title="min">
+        {noData ? "–" : fmt(min)}
+      </span>
       <div className="dual-range relative h-6 w-40">
         {/* Track */}
         <div className="absolute top-1/2 h-1 w-full -translate-y-1/2 rounded bg-gray-300" />
@@ -91,11 +114,12 @@ const RangeFilter = ({
           aria-label={`${title} min`}
           min={min}
           max={max}
-          step={0.1}
+          step="any"
           value={lo}
+          disabled={noData}
           style={{ zIndex: lo > (min + max) / 2 ? 5 : 3 }}
           onChange={(e) =>
-            onChange([Math.min(Number(e.target.value), hi), hi])
+            onChange([Math.min(snap(Number(e.target.value)), hi), hi])
           }
         />
         <input
@@ -103,15 +127,25 @@ const RangeFilter = ({
           aria-label={`${title} max`}
           min={min}
           max={max}
-          step={0.1}
+          step="any"
           value={hi}
+          disabled={noData}
           style={{ zIndex: 4 }}
           onChange={(e) =>
-            onChange([lo, Math.max(Number(e.target.value), lo)])
+            onChange([lo, Math.max(snap(Number(e.target.value)), lo)])
           }
         />
       </div>
-      <span className="w-8 tabular-nums">{hi.toFixed(1)}</span>
+      {/* Actual highest score found in the data */}
+      <span className="w-9 tabular-nums text-gray-500" title="max">
+        {noData ? "–" : fmt(max)}
+      </span>
+      {/* Current selection, shown only when narrower than the full range */}
+      {active && (
+        <span className="whitespace-nowrap font-semibold tabular-nums">
+          [{fmt(lo)} – {fmt(hi)}]
+        </span>
+      )}
     </div>
   );
 };
@@ -137,33 +171,20 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
   // A filter is only "active" once its range is narrower than the full bounds
   const difficultyActive =
-    difficultyRange[0] > difficultyBounds[0] ||
-    difficultyRange[1] < difficultyBounds[1];
+    difficultyRange[0] > difficultyBounds[0] + EPS ||
+    difficultyRange[1] < difficultyBounds[1] - EPS;
   const computerActive =
-    computerRange[0] > computerBounds[0] ||
-    computerRange[1] < computerBounds[1];
+    computerRange[0] > computerBounds[0] + EPS ||
+    computerRange[1] < computerBounds[1] - EPS;
   const filtersActive = difficultyActive || computerActive;
 
+  const inRange = (v: number | null | undefined, [lo, hi]: Range) =>
+    typeof v === "number" && v >= lo - EPS && v <= hi + EPS;
+
   // A question matches when it satisfies every active filter at the same time
-  const questionMatches = (q: QuestionMeta) => {
-    if (difficultyActive) {
-      if (
-        typeof q.difficulty !== "number" ||
-        q.difficulty < difficultyRange[0] ||
-        q.difficulty > difficultyRange[1]
-      )
-        return false;
-    }
-    if (computerActive) {
-      if (
-        typeof q.computer !== "number" ||
-        q.computer < computerRange[0] ||
-        q.computer > computerRange[1]
-      )
-        return false;
-    }
-    return true;
-  };
+  const questionMatches = (q: QuestionMeta) =>
+    (!difficultyActive || inRange(q.difficulty, difficultyRange)) &&
+    (!computerActive || inRange(q.computer, computerRange));
 
   const resetFilters = () => {
     setDifficultyRange(difficultyBounds);
@@ -384,36 +405,79 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     };
   }, [activeEnigma]);
 
-  // ---------------- Highlight the questions matching the filters ----------------
+  // ---------------- Markdown rendering: highlight + score badges ----------------
   // Questions are the items of the top-level ordered list(s) of the markdown,
-  // numbered from 1 in document order (same numbering as `questions[].number`).
+  // numbered from 1 in document order (see rehypeNumberQuestions), matching
+  // `questions[].number`. Highlighting is done while rendering, so it can never
+  // be lost when the component re-renders.
+  const activeQuestions = useMemo(
+    () =>
+      activeEnigma
+        ? images.find((img) => img.folderName === activeEnigma.folderName)
+            ?.questions ?? []
+        : [],
+    [images, activeEnigma?.folderName]
+  );
+
+  const markdownComponents = useMemo(() => {
+    const byNumber = new Map(activeQuestions.map((q) => [q.number, q]));
+
+    return {
+      ol: ({ node, ...props }: any) => (
+        <ol className="list-decimal ml-6 space-y-3" {...props} />
+      ),
+      li: ({ node, ...props }: any) => {
+        const n = Number(props["data-question"]);
+        const q = Number.isNaN(n) ? undefined : byNumber.get(n);
+        const highlighted = !!q && filtersActive && questionMatches(q);
+
+        return (
+          <li
+            {...props}
+            className={`leading-relaxed ${highlighted ? HIGHLIGHT_CLASSES : ""}`}
+            data-highlighted={highlighted ? "true" : undefined}
+          >
+            {q && (typeof q.difficulty === "number" || typeof q.computer === "number") && (
+              <span className="float-right ml-3 flex gap-2 whitespace-nowrap text-xs font-semibold tabular-nums">
+                {typeof q.difficulty === "number" && (
+                  <span
+                    className={
+                      difficultyActive && inRange(q.difficulty, difficultyRange)
+                        ? "rounded bg-red-100 px-1 text-red-600 ring-1 ring-red-300"
+                        : "text-gray-400"
+                    }
+                  >
+                    🌶️ {fmt(q.difficulty)}
+                  </span>
+                )}
+                {typeof q.computer === "number" && (
+                  <span
+                    className={
+                      computerActive && inRange(q.computer, computerRange)
+                        ? "rounded bg-blue-100 px-1 text-blue-600 ring-1 ring-blue-300"
+                        : "text-gray-400"
+                    }
+                  >
+                    💻 {fmt(q.computer)}
+                  </span>
+                )}
+              </span>
+            )}
+            {props.children}
+          </li>
+        );
+      },
+      p: ({ node, ...props }: any) => <p className="mb-3" {...props} />,
+    };
+  }, [activeQuestions, difficultyRange, computerRange]);
+
+  // Bring the first highlighted question into view when an enigma is opened
   useEffect(() => {
-    const root = markdownRef.current;
-    if (!root) return;
-
-    const items = Array.from(
-      root.querySelectorAll<HTMLElement>(":scope > ol > li")
-    );
-    items.forEach((li) => li.classList.remove(...HIGHLIGHT_CLASSES));
-
     if (!activeEnigma || !filtersActive) return;
-
-    const meta = images.find((img) => img.folderName === activeEnigma.folderName);
-    const matching = new Set(
-      (meta?.questions ?? []).filter(questionMatches).map((q) => q.number)
-    );
-
-    let firstMatch: HTMLElement | null = null;
-    for (let i = 0; i < items.length; i++) {
-      if (matching.has(i + 1)) {
-        items[i].classList.add(...HIGHLIGHT_CLASSES);
-        if (!firstMatch) firstMatch = items[i];
-      }
-    }
-
-    // Bring the first matching question into view
-    (firstMatch as HTMLElement | null)?.scrollIntoView({ block: "center" });
-  }, [activeEnigma, difficultyRange, computerRange]);
+    markdownRef.current
+      ?.querySelector<HTMLElement>('[data-highlighted="true"]')
+      ?.scrollIntoView({ block: "center" });
+  }, [activeEnigma]);
 
   // ---------------- Back navigation ----------------
   useEffect(() => {
@@ -815,12 +879,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
             <div ref={markdownRef} className="markdown-body w-full break-words whitespace-normal overflow-x-auto">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm, remarkMath]}
-                rehypePlugins={[rehypeKatex]}
-                components={{
-                  ol: ({ node, ...props }) => <ol className="list-decimal ml-6 space-y-3" {...props} />,
-                  li: ({ node, ...props }) => <li className="leading-relaxed" {...props} />,
-                  p: ({ node, ...props }) => <p className="mb-3" {...props} />,
-                }}
+                rehypePlugins={[rehypeNumberQuestions, rehypeKatex]}
+                components={markdownComponents}
               >
                 {activeEnigma.text}
               </ReactMarkdown>
