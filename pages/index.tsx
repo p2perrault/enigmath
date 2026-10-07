@@ -2,7 +2,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import getBase64ImageUrl from "../utils/generateBlurPlaceholder";
 import type { ImageProps } from "../utils/types";
 import { useLastViewedPhoto } from "../utils/useLastViewedPhoto";
@@ -23,6 +23,7 @@ interface EnigmaData {
 
 type Range = [number, number];
 
+const SCORE_BOUNDS: Range = [0, 5];
 const STEP = 0.1;
 const EPS = 1e-9;
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -112,20 +113,9 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const [progress, setProgress] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Slider bounds are derived from the data (rounded outwards to whole numbers).
-  const { diffBounds, compBounds } = useMemo(() => {
-    const bounds = (values: number[]): Range => {
-      if (values.length === 0) return [0, 5];
-      const lo = Math.floor(Math.min(...values));
-      const hi = Math.ceil(Math.max(...values));
-      return [lo, hi === lo ? lo + 1 : hi];
-    };
-    const all = images.flatMap((img) => img.questions ?? []);
-    return {
-      diffBounds: bounds(all.map((q) => q.difficulty).filter((v): v is number => v !== null)),
-      compBounds: bounds(all.map((q) => q.computer).filter((v): v is number => v !== null)),
-    };
-  }, [images]);
+  // Scores range from 0 to 5 for both difficulty and computer.
+  const diffBounds: Range = SCORE_BOUNDS;
+  const compBounds: Range = SCORE_BOUNDS;
 
   // null = filter inactive (full range)
   const [diffRange, setDiffRange] = useState<Range | null>(null);
