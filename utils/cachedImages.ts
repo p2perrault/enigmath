@@ -1,7 +1,7 @@
 // utils/cachedImages.ts
 import fs from "fs";
 import path from "path";
-import type { ImageProps } from "./types";
+import type { ImageProps, QuestionMeta } from "./types";
 import publishedEnigmas from "../tools/published-enigmas.json";
 
 let cachedResults: ImageProps[] | null = null;
@@ -47,6 +47,45 @@ export default async function getResults(): Promise<ImageProps[]> {
     }
   }
 
+  // ---------------- PER-QUESTION RATINGS ----------------
+  // File: public/enigmas/<folder>/questions.txt
+  // One line per question, in the order of the questions in text.md:
+  //
+  //   <difficulty> <computer>
+  //
+  // Values are separated by spaces or ";". Use "-" for "not rated".
+  // Decimal comma ("2,5") and decimal point ("2.5") are both accepted.
+  // Empty lines and lines starting with "#" are ignored.
+  function parseQuestions(filePath: string): QuestionMeta[] {
+    if (!fs.existsSync(filePath)) return [];
+
+    const toNumber = (s?: string): number | null => {
+      if (s === undefined || s === "" || s === "-") return null;
+      const n = Number(s.replace(",", "."));
+      return Number.isNaN(n) ? null : n;
+    };
+
+    try {
+      const lines = fs
+        .readFileSync(filePath, "utf8")
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l !== "" && !l.startsWith("#"));
+
+      return lines.map((line, i) => {
+        const [difficulty, computer] = line.split(/[\s;]+/);
+        return {
+          number: i + 1,
+          difficulty: toNumber(difficulty),
+          computer: toNumber(computer),
+        };
+      });
+    } catch (err) {
+      console.error(`Cannot read ${filePath}`, err);
+      return [];
+    }
+  }
+
   cachedResults = folderNames.map((folder, idx) => {
     const folderPath = path.join(enigmasDir, folder);
 
@@ -61,11 +100,9 @@ export default async function getResults(): Promise<ImageProps[]> {
       ? `/enigmas/${encodeURIComponent(folder)}/${encodeURIComponent(imageFile)}`
       : "";
 
-    // ---------------- SHARED METADATA (difficulty/computer/author still global) ----------------
+    // ---------------- SHARED METADATA (author is still global) ----------------
     const tagsFile = path.join(folderPath, "fr", "tags.txt");
 
-    let computer = 0;
-    let difficulty = 0;
     let author: string | undefined;
 
     if (fs.existsSync(tagsFile)) {
@@ -77,9 +114,6 @@ export default async function getResults(): Promise<ImageProps[]> {
           .map((t) => t.trim())
           .filter(Boolean);
 
-        if (!isNaN(Number(parts[0]))) difficulty = Number(parts[0]);
-        if (!isNaN(Number(parts[1]))) computer = Number(parts[1]);
-
         author = parts[3];
       } catch (err) {
         console.error(`Cannot read tags.txt in "${folder}"`, err);
@@ -90,6 +124,9 @@ export default async function getResults(): Promise<ImageProps[]> {
     const fr: LangBlock = parseLang(path.join(folderPath, "fr", "tags.txt"));
     const en: LangBlock = parseLang(path.join(folderPath, "en", "tags.txt"));
 
+    // ---------------- PER-QUESTION RATINGS ----------------
+    const questions = parseQuestions(path.join(folderPath, "questions.txt"));
+
     return {
       id: idx + 1,
       folderName: folder,
@@ -97,9 +134,8 @@ export default async function getResults(): Promise<ImageProps[]> {
       width: 640,
       height: 360,
 
-      difficulty,
-      computer,
       author,
+      questions,
 
       fr,
       en,
