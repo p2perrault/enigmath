@@ -5,6 +5,12 @@ export interface LangContent {
   tags: string[];
 }
 
+/** Scores of a single question of an enigma (one line "difficulty computer" in tags.txt). */
+export interface QuestionScore {
+  difficulty: number | null;
+  computer: number | null;
+}
+
 export interface ImageProps {
   id: number;
   src: string;
@@ -14,8 +20,8 @@ export interface ImageProps {
   blurDataUrl?: string;
   folderName?: string;
 
-  difficulty?: number;
-  computer?: number;
+  // One entry per question, in order (question 1 first).
+  questions: QuestionScore[];
 
   author?: string | null;
 

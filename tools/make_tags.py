@@ -31,7 +31,7 @@ def extract_indicators(text):
             difficulty, computer = m.groups()
             difficulties.append(float(difficulty))
             computers.append(float(computer))
-    return max(difficulties), max(computers)
+    return difficulties, computers
 
 def main():
     parser = argparse.ArgumentParser(description="Extract tags from enigmas")
@@ -65,8 +65,8 @@ def main():
         hotpep, laptop = extract_indicators(text)
         
         out_lines = []
-        out_lines.append(format_number(hotpep))
-        out_lines.append(format_number(laptop))
+        out_lines.append(' '.join([format_number(h) for h in hotpep]))
+        out_lines.append(' '.join(format_number(l) for l in laptop))
         out_lines.extend(tags)
 
         out_path.write_text("\n".join(out_lines) + "\n", encoding='utf-8')

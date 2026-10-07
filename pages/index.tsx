@@ -2,7 +2,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import getBase64ImageUrl from "../utils/generateBlurPlaceholder";
 import type { ImageProps } from "../utils/types";
 import { useLastViewedPhoto } from "../utils/useLastViewedPhoto";
@@ -19,9 +19,88 @@ interface EnigmaData {
   title: string;
   author: string;
   date: string;
-  difficulty: number | null;
-  computer: number | null;
 }
+
+type Range = [number, number];
+
+const STEP = 0.1;
+const EPS = 1e-9;
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+// ---------------- Dual-thumb range slider ----------------
+const thumbClasses =
+  "absolute inset-0 w-full h-full m-0 appearance-none bg-transparent pointer-events-none " +
+  "[&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none " +
+  "[&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full " +
+  "[&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow " +
+  "[&::-webkit-slider-thumb]:bg-gray-700 [&::-webkit-slider-thumb]:cursor-pointer " +
+  "[&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:appearance-none " +
+  "[&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full " +
+  "[&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:shadow " +
+  "[&::-moz-range-thumb]:bg-gray-700 [&::-moz-range-thumb]:cursor-pointer";
+
+const RangeSlider = ({
+  label,
+  min,
+  max,
+  value,
+  onChange,
+  accent,
+}: {
+  label: string;
+  min: number;
+  max: number;
+  value: Range;
+  onChange: (v: Range) => void;
+  accent: string; // tailwind bg class for the selected segment
+}) => {
+  const [lo, hi] = value;
+  const pct = (v: number) => ((v - min) / (max - min)) * 100;
+
+  return (
+    <div className="flex items-center gap-3 min-w-[280px] flex-1">
+      <span className="text-sm font-semibold whitespace-nowrap w-28">{label}</span>
+
+      <div className="relative h-6 flex-1">
+        {/* track */}
+        <div className="absolute top-1/2 -translate-y-1/2 h-1 w-full rounded bg-gray-300" />
+        {/* selected segment */}
+        <div
+          className={`absolute top-1/2 -translate-y-1/2 h-1 rounded ${accent}`}
+          style={{ left: `${pct(lo)}%`, width: `${pct(hi) - pct(lo)}%` }}
+        />
+        {/* lower thumb — raised above the upper one when near the right end so it stays grabbable */}
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={STEP}
+          value={lo}
+          aria-label={`${label} min`}
+          onChange={(e) => onChange([Math.min(round1(Number(e.target.value)), hi), hi])}
+          className={thumbClasses}
+          style={{ zIndex: lo > (min + max) / 2 ? 5 : 3 }}
+        />
+        {/* upper thumb */}
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={STEP}
+          value={hi}
+          aria-label={`${label} max`}
+          onChange={(e) => onChange([lo, Math.max(round1(Number(e.target.value)), lo)])}
+          className={thumbClasses}
+          style={{ zIndex: 4 }}
+        />
+      </div>
+
+      <span className="text-xs tabular-nums w-20 text-right">
+        {lo.toFixed(1)} – {hi.toFixed(1)}
+      </span>
+    </div>
+  );
+};
 
 const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const [lastViewedPhoto, setLastViewedPhoto] = useLastViewedPhoto();
@@ -32,11 +111,35 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   const [downloading, setDownloading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
+
+  // Slider bounds are derived from the data (rounded outwards to whole numbers).
+  const { diffBounds, compBounds } = useMemo(() => {
+    const bounds = (values: number[]): Range => {
+      if (values.length === 0) return [0, 5];
+      const lo = Math.floor(Math.min(...values));
+      const hi = Math.ceil(Math.max(...values));
+      return [lo, hi === lo ? lo + 1 : hi];
+    };
+    const all = images.flatMap((img) => img.questions ?? []);
+    return {
+      diffBounds: bounds(all.map((q) => q.difficulty).filter((v): v is number => v !== null)),
+      compBounds: bounds(all.map((q) => q.computer).filter((v): v is number => v !== null)),
+    };
+  }, [images]);
+
+  // null = filter inactive (full range)
+  const [diffRange, setDiffRange] = useState<Range | null>(null);
+  const [compRange, setCompRange] = useState<Range | null>(null);
+
   const [toast, setToast] = useState<string | null>(null);
   const [toastVisible, setToastVisible] = useState(false);
   const t = {
     fr: {
       search: "Rechercher...",
+      filters: "Filtres",
+      difficulty: "Difficulté",
+      computer: "Informatique",
+      resetFilters: "Réinitialiser",
       downloadSolution: "Télécharger la solution",
       downloadTemplate: "Télécharger le template",
       submitEnigma: "Soumettre une énigme",
@@ -49,6 +152,10 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
     },
     en: {
       search: "Search...",
+      filters: "Filters",
+      difficulty: "Difficulty",
+      computer: "Computer",
+      resetFilters: "Reset",
       downloadSolution: "Download solution",
       downloadTemplate: "Download template",
       submitEnigma: "Submit an enigma",
@@ -203,8 +310,6 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
         title: isIntro ? "" : meta![lang].title ?? "",
         author: isIntro ? "" : meta!.author ?? "",
         date: isIntro ? "" : meta![lang].date ?? "",
-        difficulty: isIntro ? null : meta!.difficulty ?? null,
-        computer: isIntro ? null : meta!.computer ?? null,
       });
 
       if (pushHistory) {
@@ -282,9 +387,30 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
   // ---------------- Filter images ----------------
   const normalizedQuery = normalize(searchQuery);
   const lang = getLanguageFromURL();
+  const inRange = (v: number | null, [lo, hi]: Range) =>
+    v !== null && v >= lo - EPS && v <= hi + EPS;
+
+  const filtersActive = diffRange !== null || compRange !== null;
+
+  const resetFilters = () => {
+    setDiffRange(null);
+    setCompRange(null);
+  };
+
   const filteredImages = images.filter((img) => {
+    // ---- difficulty / computer range: a single question must satisfy every active range ----
+    if (filtersActive) {
+      const scoreMatch = (img.questions ?? []).some(
+        (q) =>
+          (diffRange === null || inRange(q.difficulty, diffRange)) &&
+          (compRange === null || inRange(q.computer, compRange))
+      );
+      if (!scoreMatch) return false;
+    }
+
+    // ---- text search ----
     if (!normalizedQuery) return true;
-    
+
     const titleMatch =
       img[lang].title && normalize(img[lang].title).includes(normalizedQuery);
 
@@ -401,6 +527,43 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
 
         </div>
 
+        {/* ---------------- Range filters ---------------- */}
+        <details className="mb-4 rounded border border-gray-300 bg-white text-gray-800" open={filtersActive || undefined}>
+          <summary className="cursor-pointer select-none px-3 py-2 text-sm font-semibold">
+            {t[lang].filters}
+            {filtersActive && <span className="ml-2 text-blue-600">●</span>}
+          </summary>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 px-3 pb-3">
+            <RangeSlider
+              label={`🌶️ ${t[lang].difficulty}`}
+              min={diffBounds[0]}
+              max={diffBounds[1]}
+              value={diffRange ?? diffBounds}
+              accent="bg-red-500"
+              onChange={(v) =>
+                setDiffRange(v[0] <= diffBounds[0] + EPS && v[1] >= diffBounds[1] - EPS ? null : v)
+              }
+            />
+            <RangeSlider
+              label={`💻 ${t[lang].computer}`}
+              min={compBounds[0]}
+              max={compBounds[1]}
+              value={compRange ?? compBounds}
+              accent="bg-blue-500"
+              onChange={(v) =>
+                setCompRange(v[0] <= compBounds[0] + EPS && v[1] >= compBounds[1] - EPS ? null : v)
+              }
+            />
+            <button
+              onClick={resetFilters}
+              disabled={!filtersActive}
+              className="px-3 py-1 text-sm rounded border border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent"
+            >
+              {t[lang].resetFilters}
+            </button>
+          </div>
+        </details>
+
         {/* ---------------- Gallery ---------------- */}
       <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(320px,1fr))]">
         {filteredImages
@@ -413,22 +576,8 @@ const Home: NextPage<{ images: ImageProps[] }> = ({ images }) => {
               onClick={() => img.folderName && loadEnigma(img.folderName)}
             >
               <div className="bg-gray-700 text-white py-2 px-3 z-10">
-                <div className="relative">
-                  <div className="absolute top-0 right-0 flex gap-0 whitespace-nowrap text-sm font-semibold">
-                    {typeof img.difficulty === "number" && (
-                      <span className="text-red-500">
-                        🌶️<sup>{img.difficulty.toFixed(1)}</sup>
-                      </span>
-                    )}
-                    {typeof img.computer === "number" && (
-                      <span className="text-blue-500">
-                        💻<sup>{img.computer.toFixed(1)}</sup>
-                      </span>
-                    )}
-                  </div>
-                  <div className="pr-20 text-lg font-semibold leading-tight line-clamp-1">
-                    {img[lang].title}
-                  </div>
+                <div className="text-lg font-semibold leading-tight line-clamp-1">
+                  {img[lang].title}
                 </div>
               </div>
               <Image
@@ -623,8 +772,7 @@ export async function getStaticProps() {
       height: img.height,
       folderName: img.folderName,
 
-      difficulty: img.difficulty ?? 0,
-      computer: img.computer ?? 0,
+      questions: img.questions ?? [],
       author: img.author ?? null,
 
       fr: {
