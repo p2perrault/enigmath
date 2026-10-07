@@ -63,10 +63,11 @@ def main():
 
         # indicators
         hotpep, laptop = extract_indicators(text)
-        
+
         out_lines = []
-        out_lines.append(' '.join([format_number(h) for h in hotpep]))
-        out_lines.append(' '.join(format_number(l) for l in laptop))
+
+        for h,l in zip(hotpep, laptop):
+            out_lines.append(f'{format_number(h)} {format_number(l)}')
         out_lines.extend(tags)
 
         out_path.write_text("\n".join(out_lines) + "\n", encoding='utf-8')
