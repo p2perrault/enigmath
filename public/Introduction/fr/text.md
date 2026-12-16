@@ -15,17 +15,4 @@ Chaque énigme possède des **tags** permettant de les classer selon les branche
 
 Les **questions** affichent :  
 - 🌶️${}^{\color{red}x}$ pour indiquer la **difficulté** (avec $x \in [0,5]$)
-- 💻${}^{\color{blue}x}$ pour signaler que **l’utilisation de l’ordinateur peut aider** à résoudre l’énigme (avec $x\in [0,5]$), 
-
-
-## Citer Enigmath
-Si vous utilisez Enigmath dans vos travaux de recherche, merci de citer le projet à l'aide de l'entrée BibTeX suivante :
-
-```bibtex
-@misc{Enigmath,
-  title        = {<NOM DE L'ÉNIGME>},
-  author       = {<AUTEUR DE L'ÉNIGME>},
-  date         = {<DATE DE L'ÉNIGME>},
-  url          = {<URL DE L'ÉNIGME, par exemple https://enigmath.vercel.app/#0001-freudenthal>}
-}
-```
+- 💻${}^{\color{blue}x}$ pour signaler que **l’utilisation de l’ordinateur peut aider** à résoudre l’énigme (avec $x\in [0,5]$)

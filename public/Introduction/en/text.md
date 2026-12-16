@@ -16,16 +16,3 @@ Each puzzle has **tags** used to classify it by the mathematical fields involved
 Each **question** displays:  
 - 🌶️${}^{\color{red}x}$ to indicate **difficulty** (with $x \in [0,5]$)  
 - 💻${}^{\color{blue}x}$ to indicate that **using a computer may help** solve the puzzle (with $x \in [0,5]$)
-
-## Citing Enigmath
-
-If you use Enigmath in your research work, please cite the project using the following BibTeX entry:
-
-```bibtex
-@misc{Enigmath,
-  title        = {<ENIGMA NAME>},
-  author       = {<ENIGMA AUTHOR>},
-  date         = {<ENIGMA DATE>},
-  url          = {<ENIGMA URL, e.g., https://enigmath.vercel.app/#0001-freudenthal>}
-}
-```

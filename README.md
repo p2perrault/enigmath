@@ -7,7 +7,7 @@ cd tools; python main.py -p
 ## push a specific enigma
 
 ```
-cd tools; python main.py -e 2026-01-02-freudenthal
+cd tools; python main.py -e 0001-freudenthal
 ```
 
 ## push all enigmas
