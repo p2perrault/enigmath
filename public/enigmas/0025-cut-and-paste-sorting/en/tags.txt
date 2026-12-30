@@ -1,5 +1,5 @@
-3.4
-0.4
+2.6 0.4
+3.4 0.2
 Card sorting
 Enigmath
 

@@ -1,36 +1,36 @@
 ## Statement
 
 
-Mr. Hottelard, a wealthy billionaire, is found dead one evening in the cellar of his mansion. Near his body, investigators discover the remains of a homemade bomb.
+Mr. Hottelard, a wealthy man of independent means, is found dead one evening in the cellar of his mansion. Near his body, the remains of a homemade bomb are discovered.
 
-After several months of investigation, Inspector Poncelet identifies eight suspects: Armand, Quentin, Vadim, Lisa, Rebecca, Manon, Isaure, and Coline.
+After several months of investigation, Inspector Poncelet, in charge of the case, identifies eight suspects: Armand, Quentin, Vadim, Lisa, Rebecca, Manon, Isaure, and Coline.
 
-It is known that exactly one of these suspects is guilty and that they acted alone in constructing the bomb. Each of the eight suspects visited the billionaire on the day of his death, arriving and leaving at different times throughout the day. Since the events took place long ago, none of them remembers their exact arrival or departure time. However, they all claim to have arrived once, spent their entire visit in the living room, and then left.
+It is known that one of these suspects is the culprit and that they acted alone in building the bomb. These eight people came to visit the billionaire on the day of his death, at different times of the day. Since the events go back a long time, none of them remembers exactly what time they arrived or what time they left. All of them state, however, that they arrived at some point, spent their entire visit in the living room, and then left.
 
-Inspector Poncelet knows that one of them must be lying. His consultant, the weapons expert Mr. Artis, explains that constructing such a bomb would have required several hours of work, so the culprit must have left the living room several times to prepare it.
+Inspector Poncelet knows that one of them lied, because his advisor, a weapons expert, Mr. Artis, states that building such a bomb required several hours of preparation and that the culprit most likely had to leave the room several times.
 
-During the interrogations, the inspector records the following statements:
-
-
-   - Armand claims to have met Vadim and Quentin.
-   - Quentin claims to have met Armand, Vadim, Manon, and Rebecca.
-   - Vadim claims to have met Armand, Quentin, Isaure, Rebecca, and Coline.
-   - Rebecca claims to have met Quentin, Manon, Vadim, Isaure, and Lisa.
-   - Isaure claims to have met Vadim, Rebecca, and Lisa.
-   - Manon claims to have met Quentin and Rebecca.
-   - Lisa claims to have met Isaure, Coline, and Rebecca.
-   - Coline claims to have met Lisa and Vadim.
+During the questioning of the various suspects, Inspector Poncelet collects the following testimonies:
 
 
-   Furthermore, every suspect insists that they do not remember seeing anyone leave the living room and later return.
+   - Armand states he saw Vadim and Quentin.
+   - Quentin states he saw Armand, Vadim, Manon, and Rebecca.
+   - Vadim states he saw Armand, Quentin, Isaure, Rebecca, and Coline.
+   - Rebecca states she saw Quentin, Manon, Vadim, Isaure, and Lisa.
+   - Isaure states she saw Vadim, Rebecca, and Lisa.
+   - Manon states she saw Quentin and Rebecca.
+   - Lisa states she saw Isaure, Coline, and Rebecca.
+   - Coline states she saw Lisa and Vadim.
 
-   Convinced that all the testimonies are mutually consistent, Inspector Poncelet closes the case.
 
-   Later that day, his intern, Ilyès, who is passionate about mathematics, finds the sheet containing the suspects' statements on the inspector's desk. Believing the mystery may yet be solved, he takes out a sheet of paper and a pencil and begins to think.
+   Each person also states that they do not recall seeing anyone leave the living room and then return some time later.
 
-   The next morning, he bursts into Inspector Poncelet's office and exclaims:
+   Inspector Poncelet concludes that the testimonies are consistent and closes the case.
 
-   *"I know who murdered Mr. Hottelard! I even know the minimum number of times they must have left the living room to prepare the bomb."*
+   That same day, his intern, a certain Ilyès, who has a passion for mathematics, finds the sheet containing the suspects' testimonies on the inspector's desk. He tells himself that all may not be lost, takes out a sheet of paper and a pencil, and starts thinking.
+
+   The next day, he goes to Inspector Poncelet's office and exclaims:
+
+   *"I've found who murdered Mr. Hottelard! I even know the minimum number of times he must have left the room to build the bomb."*
 
 
    
@@ -38,5 +38,5 @@ During the interrogations, the inspector records the following statements:
 
 **Questions :**
 
-1. 🌶️${}^{\color{red}1.9}$ Explain how Ilyès reached this conclusion. Who is the culprit? What is the minimum number of times the culprit must have left the living room to prepare the bomb?
+1. 🌶️${}^{\color{red}1.9}$ How did Ilyès reach this conclusion? Who is the culprit? At minimum, how many times did they have to leave the living room to build the bomb?
 

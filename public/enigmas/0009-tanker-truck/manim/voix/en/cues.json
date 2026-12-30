@@ -1,0 +1,61 @@
+{
+  "bonjour": {
+    "duration": 1.771,
+    "cues": {
+      "enigme": 0.59
+    }
+  },
+  "camion": {
+    "duration": 9.239,
+    "cues": {
+      "mille": 1.45,
+      "doit": 3.49,
+      "a": 5.1,
+      "b": 6.18,
+      "distance": 7.41
+    }
+  },
+  "consomme": {
+    "duration": 6.485,
+    "cues": {
+      "roule": 1.58,
+      "litre": 4.54
+    }
+  },
+  "bidons": {
+    "duration": 7.381,
+    "cues": {
+      "bidons": 0.0,
+      "route": 2.25,
+      "autant": 3.62,
+      "gros": 4.68,
+      "reprendre": 6.03
+    }
+  },
+  "q1": {
+    "duration": 8.419,
+    "cues": {
+      "depot": 1.3,
+      "max": 4.61,
+      "arrive": 6.44
+    }
+  },
+  "q2": {
+    "duration": 7.054,
+    "cues": {
+      "q2": 1.49,
+      "apporte": 3.74
+    }
+  },
+  "q3": {
+    "duration": 8.374,
+    "cues": {
+      "q3": 1.25,
+      "fonction": 5.92
+    }
+  },
+  "fin": {
+    "duration": 0.685,
+    "cues": {}
+  }
+}

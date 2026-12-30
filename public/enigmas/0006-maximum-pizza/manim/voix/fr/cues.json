@@ -1,0 +1,95 @@
+{
+  "bonjour": {
+    "duration": 1.771,
+    "cues": {
+      "enigme": 0.6
+    }
+  },
+  "partage": {
+    "duration": 4.993,
+    "cues": {
+      "alice": 0.01,
+      "bob": 0.46,
+      "pizza": 1.44,
+      "protocole": 2.55
+    }
+  },
+  "decoupe": {
+    "duration": 6.408,
+    "cues": {
+      "coupe": 0.0,
+      "n": 1.86,
+      "tailles": 3.7
+    }
+  },
+  "alice": {
+    "duration": 2.672,
+    "cues": {
+      "alice": 0.0,
+      "choix": 1.03
+    }
+  },
+  "tour": {
+    "duration": 7.145,
+    "cues": {
+      "tour": 0.0,
+      "politesse": 3.12,
+      "voisine": 4.4
+    }
+  },
+  "deux": {
+    "duration": 5.416,
+    "cues": {
+      "deux": 0.0,
+      "choix": 3.59
+    }
+  },
+  "but": {
+    "duration": 2.66,
+    "cues": {
+      "but": 0.01,
+      "max": 1.14
+    }
+  },
+  "q1": {
+    "duration": 6.951,
+    "cues": {
+      "q1": 1.28,
+      "moitie": 2.68,
+      "pair": 4.89
+    }
+  },
+  "q2": {
+    "duration": 10.45,
+    "cues": {
+      "q2": 1.43,
+      "suivre": 3.06,
+      "tiers": 7.22
+    }
+  },
+  "q3": {
+    "duration": 6.328,
+    "cues": {
+      "q3": 1.44,
+      "suivre": 4.1
+    }
+  },
+  "q4": {
+    "duration": 7.531,
+    "cues": {
+      "q4": 1.3,
+      "cinq": 4.14
+    }
+  },
+  "q5": {
+    "duration": 5.476,
+    "cues": {
+      "q5": 1.38,
+      "quatre": 3.38
+    }
+  },
+  "fin": {
+    "duration": 0.685,
+    "cues": {}
+  }
+}

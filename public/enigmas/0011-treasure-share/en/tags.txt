@@ -1,5 +1,6 @@
-2.3
-0
+1.4 0
+1.9 0
+2.3 0
 The share of the treasure
 Enigmath
 

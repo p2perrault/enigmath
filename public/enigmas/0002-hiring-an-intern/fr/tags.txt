@@ -1,7 +1,8 @@
-2.2
-0.9
+1.6 0.9
+1.4 0
+2.2 0
 Recruter un stagiaire
 Enigmath
-10 juillet 2026
+20 janvier 2027
 probabilités
 optimisation

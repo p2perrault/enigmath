@@ -1,8 +1,11 @@
-4.4
-2.2
+1 0
+2.1 0
+1.8 0
+1 2.2
+4.4 0
 Eating as much pizza as possible
 Enigmath
-
+January 20, 2027
 optimization
 graph theory
 game theory

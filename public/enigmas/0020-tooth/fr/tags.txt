@@ -1,5 +1,5 @@
-0.8
-2.9
+0.8 2.9
+0.8 2.9
 Le problème de Tooth
 Enigmath
 

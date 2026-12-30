@@ -1,7 +1,8 @@
-2.2
-0.9
+1.6 0.9
+1.4 0
+2.2 0
 Hiring an intern
 Enigmath
-July 10, 2026
+January 20, 2027
 probability
 optimization

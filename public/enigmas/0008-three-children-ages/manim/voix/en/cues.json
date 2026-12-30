@@ -1,0 +1,114 @@
+{
+  "bonjour": {
+    "duration": 1.771,
+    "cues": {
+      "enigme": 0.59
+    }
+  },
+  "fin": {
+    "duration": 0.685,
+    "cues": {}
+  },
+  "rencontre": {
+    "duration": 6.406,
+    "cues": {
+      "ami": 1.02,
+      "salut": 4.48
+    }
+  },
+  "enfants": {
+    "duration": 4.841,
+    "cues": {
+      "b1": 0.03,
+      "a1": 1.32,
+      "b2": 3.72
+    }
+  },
+  "produit": {
+    "duration": 9.972,
+    "cues": {
+      "aime": 0.0,
+      "produit": 3.13,
+      "b3": 6.17
+    }
+  },
+  "panneau": {
+    "duration": 10.729,
+    "cues": {
+      "montre": 0.01,
+      "somme": 2.79,
+      "pense": 5.18,
+      "b4": 7.88
+    }
+  },
+  "aine": {
+    "duration": 5.042,
+    "cues": {
+      "ajoute": 0.0,
+      "aine": 1.23,
+      "trouve": 3.04,
+      "dit": 4.42
+    }
+  },
+  "q1": {
+    "duration": 2.737,
+    "cues": {
+      "q1": 1.32
+    }
+  },
+  "q2": {
+    "duration": 10.074,
+    "cues": {
+      "autre": 1.39,
+      "n36": 3.57,
+      "meme": 5.24,
+      "liste": 7.04
+    }
+  },
+  "ntc": {
+    "duration": 10.19,
+    "cues": {
+      "ntc": 0.01,
+      "triplets": 2.8,
+      "a": 4.02,
+      "b": 4.28,
+      "c": 4.68,
+      "d": 5.38,
+      "e": 6.08,
+      "f": 6.36,
+      "vaut": 7.03,
+      "nom": 8.78
+    }
+  },
+  "q3": {
+    "duration": 5.595,
+    "cues": {
+      "q3": 1.42,
+      "commun": 4.03
+    }
+  },
+  "q4": {
+    "duration": 6.029,
+    "cues": {
+      "q4": 1.51,
+      "puissance": 3.32
+    }
+  },
+  "q5": {
+    "duration": 7.227,
+    "cues": {
+      "q5": 1.63,
+      "quatre": 2.92,
+      "distincts": 5.9
+    }
+  },
+  "q6": {
+    "duration": 13.077,
+    "cues": {
+      "q6": 1.84,
+      "deux": 2.98,
+      "n": 6.38,
+      "curieux": 11.64
+    }
+  }
+}

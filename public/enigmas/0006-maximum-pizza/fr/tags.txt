@@ -1,8 +1,11 @@
-4.4
-2.2
+1 0
+2.1 0
+1.8 0
+1 2.2
+4.4 0
 Manger un max de pizza
 Enigmath
-
+20 janvier 2027
 optimisation
 théorie des graphes
 théorie des jeux

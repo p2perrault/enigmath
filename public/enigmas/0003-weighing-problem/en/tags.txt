@@ -1,6 +1,7 @@
-3.4
-0
+1.2 0
+2.7 0
+3.4 0
 Weighing problem
 Enigmath
-July 10, 2026
+January 20, 2027
 logic

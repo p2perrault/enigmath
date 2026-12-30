@@ -1,0 +1,64 @@
+{
+  "bonjour": {
+    "duration": 1.771,
+    "cues": {
+      "enigme": 0.6
+    }
+  },
+  "billes": {
+    "duration": 8.649,
+    "cues": {
+      "billes": 0.44,
+      "poids": 2.71,
+      "sauf": 4.57,
+      "intruse": 5.68
+    }
+  },
+  "balance": {
+    "duration": 11.198,
+    "cues": {
+      "but": 0.99,
+      "balance": 2.56,
+      "plateaux": 4.7,
+      "egal": 6.11,
+      "meme": 8.3,
+      "penche": 9.33
+    }
+  },
+  "question_1": {
+    "duration": 7.488,
+    "cues": {
+      "legere": 1.33,
+      "vingt_sept": 3.98,
+      "trois": 6.13
+    }
+  },
+  "question_2": {
+    "duration": 10.08,
+    "cues": {
+      "inconnu": 1.45,
+      "lourde": 4.31,
+      "legere": 5.13,
+      "treize": 6.33,
+      "trois": 8.26
+    }
+  },
+  "question_3": {
+    "duration": 16.867,
+    "cues": {
+      "general": 1.72,
+      "p": 3.24,
+      "n": 5.0,
+      "max": 7.13,
+      "strategie": 9.326,
+      "au_plus": 12.516,
+      "deux_sens": 14.136,
+      "lourde": 14.706,
+      "legere": 15.636
+    }
+  },
+  "fin": {
+    "duration": 0.685,
+    "cues": {}
+  }
+}

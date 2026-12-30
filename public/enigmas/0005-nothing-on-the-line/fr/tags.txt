@@ -1,6 +1,15 @@
-2.4
-0
+0.4 0
+0.5 0
+0.7 0
+1 0
+1.5 0
+1.5 0
+1.9 0
+2.4 0
+1.9 0
+1.5 0
+1.4 0
 Plus rien sur la ligne
 Enigmath
-
+20 janvier 2027
 algèbre

@@ -1,7 +1,8 @@
-2.5
-0
+0.4 0
+2.1 0
+2.5 0
 Quadrivillage
 Enigmath
-
+January 20, 2027
 geometry
 optimization

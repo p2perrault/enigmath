@@ -1,0 +1,65 @@
+{
+  "bonjour": {
+    "duration": 1.771,
+    "cues": {
+      "enigme": 0.58
+    }
+  },
+  "village": {
+    "duration": 12.979,
+    "cues": {
+      "rues": 1.52,
+      "maisons": 4.81,
+      "n": 7.79,
+      "habitant": 9.9
+    }
+  },
+  "allee": {
+    "duration": 14.775,
+    "cues": {
+      "echarpe": 0.42,
+      "maire": 1.13,
+      "route": 3.52,
+      "droite": 5.46,
+      "but": 8.72,
+      "trajet": 11.97
+    }
+  },
+  "question_1": {
+    "duration": 10.228,
+    "cues": {
+      "rues": 1.44,
+      "long": 4.19,
+      "temps": 5.45,
+      "trajet": 7.27
+    }
+  },
+  "question_2": {
+    "duration": 12.618,
+    "cues": {
+      "algo": 1.32,
+      "position": 2.78,
+      "somme": 6.11,
+      "tous": 9.02,
+      "temps": 10.38
+    }
+  },
+  "question_3": {
+    "duration": 28.943,
+    "cues": {
+      "voisins": 1.46,
+      "veulent": 4.9,
+      "paralleles": 9.73,
+      "toutes": 11.69,
+      "maires": 14.86,
+      "meilleure": 17.2,
+      "d": 19.64,
+      "algo": 22.56,
+      "grand_o": 23.88
+    }
+  },
+  "fin": {
+    "duration": 0.685,
+    "cues": {}
+  }
+}

@@ -1,0 +1,11 @@
+# manimgl de pip, ou celui de GitHub : git+https://github.com/3b1b/manim.git
+manimgl
+setuptools<81          # manimgl 1.7.2 en a besoin
+
+# la musique (outils/compose.py), quand la durée d'une vidéo change
+soundfile
+pyloudnorm
+
+# les voix (outils/fabrique.py), seulement pour en refaire
+# supertonic
+# faster-whisper

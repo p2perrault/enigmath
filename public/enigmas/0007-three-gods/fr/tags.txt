@@ -1,6 +1,7 @@
-2.5
-0
+1.9 0
+0.5 0
+2.5 0
 Les trois dieux
 Enigmath
-
+20 janvier 2027
 logique

@@ -1,0 +1,75 @@
+{
+  "bonjour": {
+    "duration": 1.771,
+    "cues": {
+      "enigme": 0.59
+    }
+  },
+  "fin": {
+    "duration": 0.685,
+    "cues": {}
+  },
+  "dieux": {
+    "duration": 13.538,
+    "cues": {
+      "verite": 2.67,
+      "mensonge": 5.38,
+      "aleatoire": 9.28
+    }
+  },
+  "but": {
+    "duration": 4.691,
+    "cues": {
+      "but": 0.0,
+      "pareils": 2.45
+    }
+  },
+  "questions": {
+    "duration": 12.418,
+    "cues": {
+      "total": 0.0,
+      "meme": 2.61,
+      "ouinon": 5.36,
+      "oui": 6.53,
+      "suite": 8.57
+    }
+  },
+  "langue": {
+    "duration": 9.06,
+    "cues": {
+      "francais": 0.0,
+      "daja": 4.39,
+      "sens": 6.49
+    }
+  },
+  "savent": {
+    "duration": 5.655,
+    "cues": {
+      "savent": 0.0,
+      "anticipe": 3.0
+    }
+  },
+  "q1": {
+    "duration": 5.724,
+    "cues": {
+      "q1": 1.66,
+      "qui": 3.22
+    }
+  },
+  "q2": {
+    "duration": 7.084,
+    "cues": {
+      "q2": 1.42,
+      "connu": 4.35
+    }
+  },
+  "q3": {
+    "duration": 16.198,
+    "cues": {
+      "autoref": 1.52,
+      "bloque": 3.52,
+      "droit": 8.56,
+      "deux": 12.5
+    }
+  }
+}

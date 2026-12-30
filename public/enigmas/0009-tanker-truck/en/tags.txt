@@ -1,6 +1,7 @@
-2.3
-0
+2.3 0
+2.1 0
+2.1 0
 The tanker truck problem
 Enigmath
-
+January 20, 2027
 optimization

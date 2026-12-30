@@ -1,0 +1,110 @@
+{
+  "bonjour": {
+    "duration": 1.771,
+    "cues": {
+      "enigme": 0.6
+    }
+  },
+  "entreprise": {
+    "duration": 7.017,
+    "cues": {
+      "stage": 0.72,
+      "entretiens": 2.76,
+      "un": 6.04
+    }
+  },
+  "releve": {
+    "duration": 6.189,
+    "cues": {
+      "releve": 0.7,
+      "moyenne": 2.82,
+      "note": 4.44
+    }
+  },
+  "decision": {
+    "duration": 11.263,
+    "cues": {
+      "vite": 2.8,
+      "oui": 4.08,
+      "stop": 6.16,
+      "non": 7.58,
+      "suivant": 9.89
+    }
+  },
+  "note_seule": {
+    "duration": 2.777,
+    "cues": {
+      "note": 1.0
+    }
+  },
+  "tours": {
+    "duration": 4.927,
+    "cues": {
+      "n": 0.26,
+      "deux": 1.37,
+      "connu": 3.44
+    }
+  },
+  "tirage": {
+    "duration": 9.875,
+    "cues": {
+      "tirage": 1.64,
+      "remise": 5.95,
+      "revient": 7.34
+    }
+  },
+  "question_1": {
+    "duration": 10.969,
+    "cues": {
+      "strategie": 1.44,
+      "meilleur": 4.79,
+      "proba": 8.38
+    }
+  },
+  "archives": {
+    "duration": 8.187,
+    "cues": {
+      "archives": 1.43,
+      "loi": 4.24
+    }
+  },
+  "protocole": {
+    "duration": 24.887,
+    "cues": {
+      "raison": 3.53,
+      "excellent": 5.1,
+      "moyens": 6.88,
+      "tire": 9.63,
+      "intervalle": 13.23,
+      "suites": 19.71,
+      "connues": 23.71
+    }
+  },
+  "moitie": {
+    "duration": 9.214,
+    "cues": {
+      "moitie": 2.46,
+      "max": 6.18
+    }
+  },
+  "mieux": {
+    "duration": 0.895,
+    "cues": {
+      "mieux": 0.01
+    }
+  },
+  "ordre": {
+    "duration": 16.304,
+    "cues": {
+      "ordre": 1.33,
+      "ranger": 4.94,
+      "optimal": 7.38,
+      "question": 10.4,
+      "pour": 12.18
+    }
+  },
+  "fin": {
+    "duration": 0.685,
+    "cues": {}
+  }
+}
